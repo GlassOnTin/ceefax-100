@@ -1,0 +1,283 @@
+{
+  "service": "CEEFAX 1",
+  "generated_at": "2026-12-06T19:02:32Z",
+  "page_count": 23,
+  "pages": [
+    {
+      "page": "100",
+      "file": "P100.tti",
+      "description": "Ceefax Main Index",
+      "subpages": 1,
+      "fastext": [
+        "101",
+        "302",
+        "401",
+        "550"
+      ]
+    },
+    {
+      "page": "101",
+      "file": "P101.tti",
+      "description": "News Headlines Index",
+      "subpages": 1,
+      "fastext": [
+        "102",
+        "302",
+        "401",
+        "100"
+      ]
+    },
+    {
+      "page": "102",
+      "file": "P102.tti",
+      "description": "News Story 102 - ECONOMY",
+      "subpages": 1,
+      "fastext": [
+        "103",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "103",
+      "file": "P103.tti",
+      "description": "News Story 103 - POLITICS",
+      "subpages": 1,
+      "fastext": [
+        "104",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "104",
+      "file": "P104.tti",
+      "description": "News Story 104 - SCI-TECH",
+      "subpages": 1,
+      "fastext": [
+        "105",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "105",
+      "file": "P105.tti",
+      "description": "News Story 105 - HOME NEWS",
+      "subpages": 1,
+      "fastext": [
+        "106",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "106",
+      "file": "P106.tti",
+      "description": "News Story 106 - HOME NEWS",
+      "subpages": 1,
+      "fastext": [
+        "107",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "107",
+      "file": "P107.tti",
+      "description": "News Story 107 - POLITICS",
+      "subpages": 1,
+      "fastext": [
+        "108",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "108",
+      "file": "P108.tti",
+      "description": "News Story 108 - HOME NEWS",
+      "subpages": 1,
+      "fastext": [
+        "109",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "109",
+      "file": "P109.tti",
+      "description": "News Story 109 - WORLD",
+      "subpages": 1,
+      "fastext": [
+        "110",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "110",
+      "file": "P110.tti",
+      "description": "News Story 110 - ECONOMY",
+      "subpages": 1,
+      "fastext": [
+        "102",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "199",
+      "file": "P199.tti",
+      "description": "A-Z Page Directory",
+      "subpages": 1,
+      "fastext": [
+        "100",
+        "101",
+        "302",
+        "401"
+      ]
+    },
+    {
+      "page": "300",
+      "file": "P300.tti",
+      "description": "Sport Main Index",
+      "subpages": 1,
+      "fastext": [
+        "302",
+        "316",
+        "324",
+        "100"
+      ]
+    },
+    {
+      "page": "302",
+      "file": "P302.tti",
+      "description": "Football Headlines",
+      "subpages": 2,
+      "fastext": [
+        "316",
+        "324",
+        "339",
+        "100"
+      ]
+    },
+    {
+      "page": "316",
+      "file": "P316.tti",
+      "description": "Football Latest Scores",
+      "subpages": 1,
+      "fastext": [
+        "302",
+        "324",
+        "339",
+        "100"
+      ]
+    },
+    {
+      "page": "324",
+      "file": "P324.tti",
+      "description": "Football League Tables",
+      "subpages": 2,
+      "fastext": [
+        "316",
+        "339",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "339",
+      "file": "P339.tti",
+      "description": "Saturday Football Pools Check",
+      "subpages": 1,
+      "fastext": [
+        "316",
+        "324",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "400",
+      "file": "P400.tti",
+      "description": "Weather and Travel Index",
+      "subpages": 1,
+      "fastext": [
+        "401",
+        "402",
+        "101",
+        "100"
+      ]
+    },
+    {
+      "page": "401",
+      "file": "P401.tti",
+      "description": "UK Weather Map (6 regional temperature slots)",
+      "subpages": 1,
+      "fastext": [
+        "402",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "402",
+      "file": "P402.tti",
+      "description": "UK Regional Weather Summary",
+      "subpages": 1,
+      "fastext": [
+        "401",
+        "101",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "500",
+      "file": "P500.tti",
+      "description": "Entertainment and Features Index",
+      "subpages": 1,
+      "fastext": [
+        "550",
+        "888",
+        "101",
+        "100"
+      ]
+    },
+    {
+      "page": "550",
+      "file": "P550.tti",
+      "description": "Daily Horoscopes (12-sign carousel)",
+      "subpages": 12,
+      "fastext": [
+        "101",
+        "302",
+        "401",
+        "100"
+      ]
+    },
+    {
+      "page": "888",
+      "file": "P888.tti",
+      "description": "1980 Intel 8080/85 Tribute & Live Bus Monitor",
+      "subpages": 2,
+      "fastext": [
+        "100",
+        "101",
+        "401",
+        "302"
+      ]
+    }
+  ]
+}

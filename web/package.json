@@ -1,0 +1,17 @@
+{
+  "name": "ceefax-100-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-pages": "node scripts/sync-pages.mjs",
+    "dev": "npm run sync-pages && vite",
+    "test": "node scripts/smoke-wasm.mjs",
+    "build": "npm run sync-pages && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}

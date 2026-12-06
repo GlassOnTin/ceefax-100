@@ -1,0 +1,26 @@
+DE,UK Regional Weather Summary
+DS,inserter
+SP,P402.tti
+PN,40200
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P402  CEEFAX 1 402 Sun 06 DecC16:05/42
+OL,1,D]CBBC WEATHER   UK REGIONAL SUMMARY    
+OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,3,CCITY        NOW MAX MIN  CONDITIONS    
+OL,4,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,5,GInverness    2C  4C  0C  Overcast      
+OL,7,GEdinburgh    6C  6C  2C  Overcast      
+OL,9,GBelfast     10C 11C  8C  Overcast      
+OL,11,GManchester  10C 11C  9C  Overcast      
+OL,13,GCardiff      9C 10C  9C  Overcast      
+OL,15,GLondon       9C  9C  9C  Overcast      
+OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,19,FOUTLOOK: Atlantic fronts cross north;  
+OL,20,Fdrier bright spells across southern UK.
+OL,22,D]CUK WEATHER MAP ON PAGE 401           
+OL,23,D]GSOURCE: OPEN-METEO LIVE TELEMETRY    
+OL,24,AUK Map  BNews     CFootball FMain Index
+FL,401,101,302,100,8FF,100

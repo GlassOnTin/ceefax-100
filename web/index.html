@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BBC CEEFAX 1 — Page 100 (8085 WASM Teletext)</title>
+    <meta
+      name="description"
+      content="Live World System Teletext Level 1 BBC Ceefax viewer powered by Rust/WebAssembly, an emulated Intel 8085A VRAM compositor, and VBIT2 .tti pages."
+    />
+    <link rel="preload" href="./fonts/bedstead.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="studio-shell">
+      <section class="tv-cabinet" aria-label="1980s Teletext Television">
+        <div class="tv-bezel" id="tv-bezel">
+          <div class="crt-glass crt-fx-on" id="crt-glass">
+            <canvas
+              id="teletext-canvas"
+              width="960"
+              height="750"
+              aria-label="40 by 25 Teletext Display"
+            ></canvas>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-vignette" aria-hidden="true"></div>
+          </div>
+
+          <footer class="bezel-chin">
+            <div class="badge-plate">
+              <span class="brand-mark">TRINITRON-85</span>
+              <span class="model-sub">SAA5050 TELETEXT</span>
+            </div>
+
+            <div class="bezel-leds" role="status" aria-live="polite">
+              <span class="led-indicator active" id="led-power"><i></i>ON AIR</span>
+              <span class="led-indicator" id="led-hold"><i></i>HOLD</span>
+              <span class="led-indicator" id="led-reveal"><i></i>REVEAL</span>
+              <span class="led-indicator active" id="led-8085"><i></i>8085 BUS</span>
+              <button
+                type="button"
+                class="bezel-pill"
+                id="btn-live-drawer"
+                title="Refresh live UK weather or run Chrome on-device Gemini Nano"
+              >
+                LIVE FEED
+              </button>
+              <button
+                type="button"
+                class="bezel-pill"
+                id="btn-8085-drawer"
+                title="Toggle Intel 8085A live register & VRAM bus monitor"
+              >
+                8085 MON
+              </button>
+              <button
+                type="button"
+                class="bezel-pill active"
+                id="btn-crt-fx"
+                title="Toggle CRT scanlines, phosphor bloom, and vignette"
+              >
+                CRT FX
+              </button>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Collapsible Intel 8085A Hardware Bus Monitor -->
+        <section class="hw-drawer" id="drawer-8085" hidden aria-label="Intel 8085A Bus Monitor">
+          <div class="drawer-header">
+            <strong>INTEL 8085A COMPOSITOR BUS (3.072 MHz -> SAA5050 VRAM 8000H)</strong>
+            <div class="drawer-actions">
+              <label class="bus-toggle">
+                <input type="checkbox" id="chk-bus-enable" checked />
+                Route frames via 8085 ROM
+              </label>
+              <button type="button" class="mini-btn" id="btn-replay-8085">Replay 960B Copy</button>
+            </div>
+          </div>
+          <div class="reg-grid" id="reg-readout">
+            <div><span>PC</span><code id="reg-pc">0100</code></div>
+            <div><span>SP</span><code id="reg-sp">FFFE</code></div>
+            <div><span>A</span><code id="reg-a">20</code></div>
+            <div><span>PSW</span><code id="reg-psw">02</code></div>
+            <div><span>BC</span><code id="reg-bc">03C0</code></div>
+            <div><span>DE</span><code id="reg-de">8000</code></div>
+            <div><span>HL</span><code id="reg-hl">4000</code></div>
+            <div><span>ALE</span><code id="reg-ale">0</code></div>
+            <div><span>T-STATES</span><code id="reg-tstates">0</code></div>
+            <div><span>FRAMES</span><code id="reg-frames">0</code></div>
+          </div>
+        </section>
+
+        <!-- Collapsible Live Feed & Chrome Built-in AI Sub-Editor Drawer -->
+        <section class="hw-drawer" id="drawer-live" hidden aria-label="Live Refresh and Local AI">
+          <div class="drawer-header">
+            <strong id="live-ai-heading">LIVE UK DATA &amp; CHROME LOCAL AI</strong>
+            <span class="ai-badge" id="ai-availability-badge">Checking browser AI...</span>
+          </div>
+          <div class="live-controls">
+            <div class="live-row">
+              <button type="button" class="mini-btn accent" id="btn-refresh-weather">
+                Refresh Live UK Weather (P401)
+              </button>
+              <button type="button" class="mini-btn" id="btn-regen-horoscopes" hidden>
+                Regenerate P550 Stars (Local AI)
+              </button>
+              <span class="live-status" id="live-status-msg">
+                Click any 3-digit number on screen or use the keypad.
+              </span>
+            </div>
+            <div class="live-compose" id="live-compose-box" hidden>
+              <input
+                type="text"
+                id="input-custom-headline"
+                maxlength="180"
+                placeholder="Paste a headline or rough note for Gemini Nano to sub-edit onto P109..."
+              />
+              <button type="button" class="mini-btn accent" id="btn-compose-p109">
+                Sub-Edit to P109
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Tactile 1980s Infrared Handset -->
+      <aside class="remote-handset" aria-label="Teletext Remote Control">
+        <div class="remote-ir-window" aria-hidden="true"></div>
+        <div class="remote-brand">CEEFAX REMOTE</div>
+        <div class="remote-lcd" id="remote-lcd" aria-live="polite">P100 · 1/1</div>
+
+        <div class="fastext-row" role="group" aria-label="Fastext Colour Buttons">
+          <button type="button" class="ft-btn ft-red" data-action="fastext-0" title="Red Fastext (R)"></button>
+          <button type="button" class="ft-btn ft-green" data-action="fastext-1" title="Green Fastext (G)"></button>
+          <button type="button" class="ft-btn ft-yellow" data-action="fastext-2" title="Yellow Fastext (Y)"></button>
+          <button type="button" class="ft-btn ft-cyan" data-action="fastext-3" title="Cyan/Blue Fastext (B)"></button>
+        </div>
+
+        <div class="keypad-grid" role="group" aria-label="Numeric Page Keypad">
+          <button type="button" class="key-btn" data-digit="1">1</button>
+          <button type="button" class="key-btn" data-digit="2">2</button>
+          <button type="button" class="key-btn" data-digit="3">3</button>
+          <button type="button" class="key-btn" data-digit="4">4</button>
+          <button type="button" class="key-btn" data-digit="5">5</button>
+          <button type="button" class="key-btn" data-digit="6">6</button>
+          <button type="button" class="key-btn" data-digit="7">7</button>
+          <button type="button" class="key-btn" data-digit="8">8</button>
+          <button type="button" class="key-btn" data-digit="9">9</button>
+          <button type="button" class="key-btn fn-btn" data-action="index" title="Main Index 100 (I)">INDEX</button>
+          <button type="button" class="key-btn" data-digit="0">0</button>
+          <button type="button" class="key-btn fn-btn" data-action="reveal" id="btn-reveal" title="Reveal Concealed Text (V)">REVEAL</button>
+        </div>
+
+        <div class="transport-grid" role="group" aria-label="Page and Subpage Controls">
+          <button type="button" class="key-btn fn-btn" data-action="page-prev" title="Previous Page (Down Arrow)">P -</button>
+          <button type="button" class="key-btn fn-btn" data-action="hold" id="btn-hold" title="Hold Subpage (H)">HOLD</button>
+          <button type="button" class="key-btn fn-btn" data-action="page-next" title="Next Page (Up Arrow)">P +</button>
+
+          <button type="button" class="key-btn fn-btn" data-action="sub-prev" title="Previous Subpage ([)">SUB &lt;</button>
+          <button type="button" class="key-btn fn-btn" data-action="tribute" title="Jump to Page 888 Tribute">P888</button>
+          <button type="button" class="key-btn fn-btn" data-action="sub-next" title="Next Subpage (])">SUB &gt;</button>
+        </div>
+
+        <div class="audio-bar">
+          <button type="button" class="key-btn audio-btn" id="btn-music" data-action="music">
+            MUSIC: OFF
+          </button>
+          <button type="button" class="key-btn audio-btn active" id="btn-sfx" data-action="sfx">
+            BEEPS: ON
+          </button>
+        </div>
+
+        <p class="remote-hint">
+          Keys: <kbd>0-9</kbd> page · <kbd>R</kbd><kbd>G</kbd><kbd>Y</kbd><kbd>B</kbd> Fastext ·
+          <kbd>H</kbd> Hold · <kbd>V</kbd> Reveal · <kbd>[</kbd><kbd>]</kbd> Subpage
+        </p>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

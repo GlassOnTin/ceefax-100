@@ -1,0 +1,370 @@
+//! Client-side `.tti` compiler for Chrome Built-in AI (`LanguageModel`) and live feeds.
+//!
+//! Accepts structured JSON payloads constrained by JSON Schema in the browser and
+//! packages them into strict 40-column VBIT2 `.tti` pages with zero server dependency.
+
+use crate::tti_parser::{decode_ol_payload, encode_ol_payload, parse_tti, COLS};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct LiveNewsPayload {
+    pub page_number: u16,
+    pub category: String,
+    pub headline: String,
+    pub paragraphs: Vec<String>,
+    #[serde(default)]
+    pub fastext: Option<[u16; 4]>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct LiveWeatherPayload {
+    pub inverness: i16,
+    pub edinburgh: i16,
+    pub belfast: i16,
+    pub manchester: i16,
+    pub cardiff: i16,
+    pub london: i16,
+    pub summary: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct HoroscopeSignEntry {
+    pub sign: String,
+    pub dates: String,
+    pub prediction: String,
+    pub lucky_page: u16,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct LiveHoroscopePayload {
+    pub date_label: String,
+    pub signs: Vec<HoroscopeSignEntry>,
+}
+
+fn sanitize_uk_ascii(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for ch in input.chars() {
+        match ch {
+            '\u{00A3}' => out.push('#'), // £ -> 0x23 UK G0
+            '\u{00BD}' => out.push('\\'),
+            '\u{00BC}' => out.push('{'),
+            '\u{00BE}' => out.push('}'),
+            '\u{00F7}' => out.push('~'),
+            '\u{2014}' | '\u{2013}' => out.push('-'),
+            '\u{2018}' | '\u{2019}' => out.push('\''),
+            '\u{201C}' | '\u{201D}' => out.push('"'),
+            c if (' '..='~').contains(&c) => out.push(c),
+            c if c.is_whitespace() => out.push(' '),
+            _ => {} // Strip emojis / non-Teletext glyphs safely in live mode
+        }
+    }
+    out
+}
+
+pub fn wrap_words_38(text: &str, max_width: usize) -> Vec<String> {
+    let clean = sanitize_uk_ascii(text);
+    let mut lines: Vec<String> = Vec::new();
+    let mut current = String::new();
+
+    for raw_word in clean.split_whitespace() {
+        let mut word = raw_word;
+        while word.len() > max_width {
+            if !current.is_empty() {
+                lines.push(std::mem::take(&mut current));
+            }
+            lines.push(word[..max_width].to_string());
+            word = &word[max_width..];
+        }
+        if current.is_empty() {
+            current.push_str(word);
+        } else if current.len() + 1 + word.len() <= max_width {
+            current.push(' ');
+            current.push_str(word);
+        } else {
+            lines.push(std::mem::take(&mut current));
+            current.push_str(word);
+        }
+    }
+    if !current.is_empty() {
+        lines.push(current);
+    }
+    lines
+}
+
+fn make_row_with_colour(colour_code: u8, text: &str) -> String {
+    let mut row = [0x20u8; COLS];
+    row[0] = colour_code & 0x1F;
+    let clean = sanitize_uk_ascii(text);
+    for (i, b) in clean.bytes().take(COLS - 1).enumerate() {
+        row[1 + i] = b & 0x7F;
+    }
+    encode_ol_payload(&row)
+}
+
+fn make_banner_row(bg: u8, fg: u8, text: &str) -> String {
+    let mut row = [0x20u8; COLS];
+    row[0] = bg & 0x07;
+    row[1] = 0x1D; // New Background
+    row[2] = fg & 0x07;
+    let clean = sanitize_uk_ascii(text);
+    for (i, b) in clean.bytes().take(COLS - 3).enumerate() {
+        row[3 + i] = b & 0x7F;
+    }
+    encode_ol_payload(&row)
+}
+
+fn make_fastext_row(r: &str, g: &str, y: &str, c: &str) -> String {
+    let specs: [(u8, &str, usize); 4] = [(1, r, 8), (2, g, 9), (3, y, 9), (6, c, 10)];
+    let mut row = [0x20u8; COLS];
+    let mut pos = 0usize;
+    for (code, label, width) in specs {
+        row[pos] = code;
+        pos += 1;
+        let clean = sanitize_uk_ascii(label);
+        for (i, b) in clean.bytes().take(width).enumerate() {
+            row[pos + i] = b & 0x7F;
+        }
+        pos += width;
+    }
+    encode_ol_payload(&row)
+}
+
+/// Compile a `LiveNewsPayload` JSON string into a complete VBIT2 `.tti` news page.
+pub fn generate_news_tti_from_json(json_str: &str) -> Result<String, String> {
+    let payload: LiveNewsPayload =
+        serde_json::from_str(json_str).map_err(|e| format!("Invalid news JSON: {e}"))?;
+    let p_hex = format!("{:03X}", payload.page_number.clamp(0x100, 0x8FE));
+    let ft = payload.fastext.unwrap_or([0x101, 0x302, 0x401, 0x100]);
+
+    let mut lines: Vec<String> = vec![
+        format!("DE,Live AI News - {}", sanitize_uk_ascii(&payload.category)),
+        "DS,chrome-local-ai".to_string(),
+        format!("SP,P{p_hex}.tti"),
+        format!("PN,{p_hex}00"),
+        "SC,0000".to_string(),
+        "PS,8000".to_string(),
+        "CT,18,T".to_string(),
+        "RE,0".to_string(),
+        format!("OL,0,  P{p_hex}  CEEFAX 1 {p_hex} Sun 06 Dec\x1bC16:05/42"),
+        // BBC News 3-row masthead + category bar
+        "OL,1,\x1bWj#3kj#3kj#3k\x1bT\x1b]\x1bS   |h4h4|,|h<<|h<$    ".to_string(),
+        "OL,2,\x1bWj $kj $kj 'k\x1bT\x1b]\x1bS   \x7fj7k5\x7fp\x7fj55\x7fjw1    ".to_string(),
+        "OL,3,\x1bW\"###\"###\"###\x1bT//////-.-.,,,-..,-,.//////".to_string(),
+    ];
+
+    // Double-height headline on Row 4 (max 38 uppercase chars; Row 5 left blank)
+    let hl_lines = wrap_words_38(&payload.headline.to_uppercase(), 37);
+    let lead_hl = hl_lines.first().cloned().unwrap_or_else(|| "LATEST BULLETIN".to_string());
+    let mut r4 = [0x20u8; COLS];
+    r4[0] = 0x03; // Yellow
+    r4[1] = 0x0D; // Double Height
+    for (i, b) in lead_hl.bytes().take(38).enumerate() {
+        r4[2 + i] = b;
+    }
+    lines.push(format!("OL,4,{}", encode_ol_payload(&r4)));
+    lines.push(format!("OL,5,{}", " ".repeat(COLS)));
+
+    let mut cur_row = 7usize;
+    for (p_idx, para) in payload.paragraphs.iter().take(3).enumerate() {
+        let colour = if p_idx == 0 { 0x07 } else { 0x06 }; // White lead para, Cyan follow-ups
+        for wrapped in wrap_words_38(para, 38) {
+            if cur_row >= 22 {
+                break;
+            }
+            lines.push(format!("OL,{cur_row},{}", make_row_with_colour(colour, &wrapped)));
+            cur_row += 1;
+        }
+        if cur_row < 22 {
+            lines.push(format!("OL,{cur_row},{}", " ".repeat(COLS)));
+            cur_row += 1;
+        }
+    }
+
+    lines.push(format!(
+        "OL,22,{}",
+        make_banner_row(4, 3, &format!("{}   ON-DEVICE GEMINI NANO", payload.category.to_uppercase()))
+    ));
+    lines.push(format!(
+        "OL,23,{}",
+        make_banner_row(4, 7, "CEEFAX LOCAL AI   ZERO CLOUD API KEY")
+    ));
+    lines.push(format!(
+        "OL,24,{}",
+        make_fastext_row("News", "Football", "Weather", "Main Index")
+    ));
+    lines.push(format!(
+        "FL,{:03X},{:03X},{:03X},{:03X},8FF,100",
+        ft[0], ft[1], ft[2], ft[3]
+    ));
+
+    let out = lines.join("\n") + "\n";
+    parse_tti(&out)?;
+    Ok(out)
+}
+
+/// Patch the 6 fixed UK regional temperature coordinates + summary line on `P401.tti`.
+pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<String, String> {
+    let w: LiveWeatherPayload =
+        serde_json::from_str(json_str).map_err(|e| format!("Invalid weather JSON: {e}"))?;
+
+    let slots: [(usize, usize, i16); 6] = [
+        (5, 19, w.inverness),
+        (9, 22, w.edinburgh),
+        (12, 13, w.belfast),
+        (14, 24, w.manchester),
+        (18, 20, w.cardiff),
+        (19, 28, w.london),
+    ];
+
+    let mut out_lines: Vec<String> = Vec::new();
+    for raw_line in template_tti.lines() {
+        let line = raw_line.trim_end_matches('\r');
+        if let Some(rest) = line.strip_prefix("OL,") {
+            if let Some((row_str, payload)) = rest.split_once(',') {
+                if let Ok(row_num) = row_str.parse::<usize>() {
+                    if row_num == 21 && !w.summary.trim().is_empty() {
+                        let summary_wrapped = wrap_words_38(&w.summary, 38);
+                        if let Some(first) = summary_wrapped.first() {
+                            out_lines.push(format!("OL,21,{}", make_row_with_colour(0x06, first)));
+                            continue;
+                        }
+                    }
+                    let matching: Vec<(usize, i16)> = slots
+                        .iter()
+                        .filter(|(r, _, _)| *r == row_num)
+                        .map(|(_, c, t)| (*c, *t))
+                        .collect();
+                    if !matching.is_empty() {
+                        let mut cells = decode_ol_payload(payload)?;
+                        for (col, temp) in matching {
+                            let clamped = temp.clamp(-9, 99);
+                            let s = format!("{clamped:2}");
+                            let sb = s.as_bytes();
+                            cells[col] = sb[0];
+                            cells[col + 1] = sb[1];
+                        }
+                        out_lines.push(format!("OL,{row_num},{}", encode_ol_payload(&cells)));
+                        continue;
+                    }
+                }
+            }
+        }
+        out_lines.push(line.to_string());
+    }
+
+    let rendered = out_lines.join("\n") + "\n";
+    parse_tti(&rendered)?;
+    Ok(rendered)
+}
+
+/// Compile a `LiveHoroscopePayload` JSON string into a multi-subpage `P550.tti` carousel.
+pub fn generate_horoscopes_tti_from_json(json_str: &str) -> Result<String, String> {
+    let payload: LiveHoroscopePayload =
+        serde_json::from_str(json_str).map_err(|e| format!("Invalid horoscope JSON: {e}"))?;
+    if payload.signs.is_empty() {
+        return Err("Horoscope payload must include at least one sign".to_string());
+    }
+
+    let total = payload.signs.len().min(12);
+    let mut lines: Vec<String> = vec![
+        "DE,Daily Horoscopes Carousel".to_string(),
+        "DS,inserter".to_string(),
+        "SP,P550.tti".to_string(),
+    ];
+
+    let divider = format!("\x1bU\x1bZ{}", ",".repeat(38));
+
+    for (idx, item) in payload.signs.iter().take(total).enumerate() {
+        let sub_idx = idx + 1;
+        let bcd_sc = if total == 1 {
+            "0000".to_string()
+        } else {
+            format!("00{}{}", sub_idx / 10, sub_idx % 10)
+        };
+        let ss = if total == 1 { 0 } else { sub_idx };
+
+        lines.push(format!("PN,550{ss:02}"));
+        lines.push(format!("SC,{bcd_sc}"));
+        lines.push("PS,8000".to_string());
+        lines.push("CT,18,T".to_string());
+        lines.push("RE,0".to_string());
+        lines.push("OL,0,  P550  CEEFAX 1 550 Sun 06 Dec\x1bC16:05/42".to_string());
+        lines.push(format!(
+            "OL,1,{}",
+            make_banner_row(5, 3, &format!("CEEFAX MYSTIC STAR   {}", payload.date_label))
+        ));
+        lines.push(format!("OL,2,{divider}"));
+
+        // Sign header in Double-Height Yellow on Row 4 (Row 5 blank)
+        let mut r4 = [0x20u8; COLS];
+        r4[0] = 0x03; // Yellow
+        r4[1] = 0x0D; // Double Height
+        let title = format!(
+            "{} ({})",
+            sanitize_uk_ascii(&item.sign).to_uppercase(),
+            sanitize_uk_ascii(&item.dates)
+        );
+        for (i, b) in title.bytes().take(38).enumerate() {
+            r4[2 + i] = b;
+        }
+        lines.push(format!("OL,4,{}", encode_ol_payload(&r4)));
+        lines.push(format!("OL,5,{}", " ".repeat(COLS)));
+        lines.push(format!("OL,6,{divider}"));
+
+        let mut cur_row = 8usize;
+        for wline in wrap_words_38(&item.prediction, 38) {
+            if cur_row >= 18 {
+                break;
+            }
+            lines.push(format!("OL,{cur_row},{}", make_row_with_colour(0x07, &wline)));
+            cur_row += 1;
+        }
+
+        lines.push(format!(
+            "OL,19,{}",
+            make_row_with_colour(
+                0x06,
+                &format!("Lucky Ceefax page today: {:03X}", item.lucky_page.clamp(0x100, 0x888))
+            )
+        ));
+        lines.push(format!(
+            "OL,21,{}",
+            make_row_with_colour(0x03, &format!("Zodiac carousel {sub_idx}/{total}"))
+        ));
+        lines.push(format!(
+            "OL,23,{}",
+            make_banner_row(5, 7, "ENTERTAINMENT 500   DAILY STARS 550")
+        ));
+        lines.push(format!(
+            "OL,24,{}",
+            make_fastext_row("News", "Football", "Weather", "Main Index")
+        ));
+        lines.push("FL,101,302,401,100,8FF,100".to_string());
+    }
+
+    let out = lines.join("\n") + "\n";
+    parse_tti(&out)?;
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generates_valid_news_tti_from_json() {
+        let json = r#"{
+            "page_number": 257,
+            "category": "UK News",
+            "headline": "Rail upgrade budget reaches £4bn milestone",
+            "paragraphs": [
+                "Engineers completed overnight signalling tests across northern junctions ahead of winter timetable changes.",
+                "Ministers said the £4bn programme remains within its revised schedule."
+            ]
+        }"#;
+        let tti = generate_news_tti_from_json(json).unwrap();
+        let doc = parse_tti(&tti).unwrap();
+        assert_eq!(doc.page_number, 0x101);
+        assert_eq!(doc.subpages.len(), 1);
+    }
+}

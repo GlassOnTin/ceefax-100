@@ -1,0 +1,34 @@
+DE,Ceefax Main Index
+DS,inserter
+SP,P100.tti
+PN,10000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P100  CEEFAX 1 100 Sun 06 DecC16:05/42
+OL,1,W`ppp`ppp`pppT||,,,<,,<,,<,,|,,,|,l<,|||
+OL,2,Wj $zj $zj tzT]S7#jsjsjshs4ouz?T 
+OL,3,Wj %jj %jj 'kT]Supjpjpj j 55jT 
+OL,4,W"###"###"###T##########################
+OL,5,CNews                                   
+OL,6,MMAN CITY FUNDING ROW               C102
+OL,7,                                        
+OL,8,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,9,CNEWS HEADLINESG101CFOOTBALL        G302
+OL,10,CHOME NEWS     G102CLIVE SCORES     G316
+OL,11,CWORLD NEWS    G105CLEAGUE TABLES   G324
+OL,12,CPOLITICS      G108CFOOTBALL POOLS  G339
+OL,13,CFINANCE       G200CSPORT INDEX     G300
+OL,14,                                        
+OL,15,CWEATHER MAP   G401CHOROSCOPES      G550
+OL,16,CUK OUTLOOK    G402CENTERTAINMENT   G500
+OL,17,CTRAVEL NEWS   G430CTV LISTINGS     G600
+OL,18,CSCI-TECH      G154CRADIO           G640
+OL,19,CA-Z INDEX     G199C8085 TRIBUTE    G888
+OL,20,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,21,FBBC1 TELETEXT   G8085 LIVE CAROUSEL    
+OL,22,                                        
+OL,23,D]CCeefax: The world at your fingertips 
+OL,24,ANews    BFootball CWeather  FHoroscopes
+FL,101,302,401,550,8FF,100

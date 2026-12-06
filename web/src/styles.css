@@ -1,0 +1,467 @@
+/* Bedstead CC0 SAA5050 font is loaded deterministically via FontFace API in crtRenderer.ts
+   before initial canvas draw so the first teletext frame never renders with fallback glyphs. */
+
+:root {
+  --bg-room: #111215;
+  --cabinet-wood: #2a201b;
+  --cabinet-trim: #1c1d21;
+  --bezel-plastic: #16181c;
+  --remote-body: #23262c;
+  --remote-key: #32363f;
+  --remote-key-hi: #424753;
+  --text-light: #e7e9ee;
+  --text-dim: #9aa1ae;
+  --ttx-yellow: #ffff00;
+  --ttx-cyan: #00ffff;
+  --ttx-green: #00ff00;
+  --ttx-red: #ff2a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 42% 35%, #1e2128 0%, #0d0e11 78%);
+  color: var(--text-light);
+  font-family: "Bedstead", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.studio-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  gap: 22px;
+  align-items: start;
+}
+
+.tv-cabinet {
+  background: linear-gradient(180deg, #382920 0%, #241a15 100%);
+  border: 3px solid #4a372b;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tv-bezel {
+  background: var(--bezel-plastic);
+  border: 3px solid #0b0c0e;
+  border-radius: 14px;
+  padding: 16px 16px 12px;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.9);
+}
+
+.crt-glass {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000000;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #070809;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.95),
+    0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+#teletext-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  image-rendering: auto;
+}
+
+.crt-glass.crt-fx-on #teletext-canvas {
+  filter: contrast(1.06) brightness(1.03) drop-shadow(0 0 1.4px rgba(255, 255, 255, 0.18));
+  transform: scale(0.992);
+}
+
+.crt-scanlines,
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.crt-glass.crt-fx-on .crt-scanlines {
+  opacity: 0.34;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.55) 3px,
+    rgba(0, 0, 0, 0.55) 4px
+  );
+}
+
+.crt-glass.crt-fx-on .crt-vignette {
+  opacity: 1;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(0, 0, 0, 0) 68%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+  border-radius: 18px;
+}
+
+.bezel-chin {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge-plate {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-mark {
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: #d4c5a9;
+}
+
+.model-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.bezel-leds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.led-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: #777e8b;
+  padding: 2px 6px;
+}
+
+.led-indicator i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2d3138;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.led-indicator.active {
+  color: var(--text-light);
+}
+
+#led-power.active i {
+  background: #29e34a;
+  box-shadow: 0 0 7px #29e34a;
+}
+
+#led-hold.active i {
+  background: #ffaa00;
+  box-shadow: 0 0 7px #ffaa00;
+}
+
+#led-reveal.active i {
+  background: #00e5ff;
+  box-shadow: 0 0 7px #00e5ff;
+}
+
+#led-8085.active i {
+  background: #ff3b30;
+  box-shadow: 0 0 7px #ff3b30;
+}
+
+.bezel-pill,
+.mini-btn {
+  font-family: inherit;
+  font-size: 0.76rem;
+  background: #252932;
+  color: #cfd5e0;
+  border: 1px solid #3c4250;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.bezel-pill:hover,
+.mini-btn:hover {
+  background: #323845;
+}
+
+.bezel-pill.active,
+.mini-btn.accent {
+  background: #1d3942;
+  border-color: #00bcd4;
+  color: #84ffff;
+}
+
+.hw-drawer {
+  margin-top: 12px;
+  background: #13161b;
+  border: 1px solid #2e3440;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.drawer-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ttx-yellow);
+  margin-bottom: 8px;
+}
+
+.drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+  font-size: 0.78rem;
+}
+
+.bus-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 6px;
+}
+
+.reg-grid > div {
+  background: #0b0d10;
+  border: 1px solid #242933;
+  border-radius: 4px;
+  padding: 4px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.reg-grid span {
+  color: var(--text-dim);
+}
+
+.reg-grid code {
+  font-family: inherit;
+  color: var(--ttx-green);
+}
+
+.ai-badge {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #1f242d;
+  color: var(--ttx-cyan);
+  border: 1px solid #334155;
+}
+
+.live-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-status {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.live-compose {
+  display: flex;
+  gap: 8px;
+}
+
+.live-compose input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.82rem;
+  background: #0b0d10;
+  color: var(--text-light);
+  border: 1px solid #353c49;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+
+/* --- Infrared Remote Handset --- */
+.remote-handset {
+  background: linear-gradient(180deg, #292d35 0%, #1b1e24 100%);
+  border: 2px solid #3b404c;
+  border-radius: 16px;
+  padding: 14px 14px 16px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.remote-ir-window {
+  width: 44px;
+  height: 7px;
+  margin: 0 auto 8px;
+  border-radius: 4px;
+  background: #3d0c11;
+  border: 1px solid #160507;
+}
+
+.remote-brand {
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #cfd5e2;
+  margin-bottom: 8px;
+}
+
+.remote-lcd {
+  background: #0a140d;
+  border: 1px solid #26422e;
+  border-radius: 5px;
+  padding: 6px 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ttx-green);
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+}
+
+.fastext-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.ft-btn {
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.ft-btn:active,
+.key-btn:active {
+  transform: translateY(1px);
+}
+
+.ft-red {
+  background: #e52424;
+}
+.ft-green {
+  background: #1fb83b;
+}
+.ft-yellow {
+  background: #ebd316;
+}
+.ft-cyan {
+  background: #00b8e6;
+}
+
+.keypad-grid,
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.key-btn {
+  font-family: inherit;
+  font-size: 0.96rem;
+  background: var(--remote-key);
+  color: var(--text-light);
+  border: 1px solid #17191e;
+  border-radius: 6px;
+  padding: 9px 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #111317;
+}
+
+.key-btn:hover {
+  background: var(--remote-key-hi);
+}
+
+.key-btn.fn-btn {
+  font-size: 0.78rem;
+  background: #262a33;
+  color: #d7deeb;
+}
+
+.key-btn.active {
+  border-color: var(--ttx-yellow);
+  color: var(--ttx-yellow);
+}
+
+.audio-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.audio-btn {
+  font-size: 0.74rem;
+  padding: 7px 4px;
+}
+
+.remote-hint {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+kbd {
+  background: #14171d;
+  border: 1px solid #343946;
+  border-radius: 3px;
+  padding: 0 4px;
+  color: #dce2ee;
+}
+
+@media (max-width: 920px) {
+  .studio-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-handset {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}

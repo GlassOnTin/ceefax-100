@@ -1,0 +1,14 @@
+[package]
+name = "ceefax-wasm-core"
+version = "0.1.0"
+edition = "2021"
+description = "World System Teletext Level 1 (.tti) decoder, generator, and Intel 8085A compositor core"
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wasm-bindgen = "=0.2.129"

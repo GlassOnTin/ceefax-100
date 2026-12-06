@@ -1,0 +1,22 @@
+DE,Weather and Travel Index
+DS,inserter
+SP,P400.tti
+PN,40000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P400  CEEFAX 1 400 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   WEATHER & TRAVEL 400    
+OL,3,CMWEATHER & TRAVEL INDEX                
+OL,4,                                        
+OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,8,GUK WEATHER MAP (6 REGIONS) ..... 401   
+OL,10,GUK REGIONAL TEMPS & OUTLOOK .... 402   
+OL,12,FLIVE BROWSER REFRESH: CLICK LIVE AI    
+OL,13,FON BEZEL FOR ON-DEMAND OPEN-METEO.     
+OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,18,CUK range 0C to 11C; mean wind 4 km/h.  
+OL,23,D]GCEEFAX WEATHER   MET OFFICE / LIVE   
+OL,24,AUK Map  BOutlook  CNews     FMain Index
+FL,401,402,101,100,8FF,100

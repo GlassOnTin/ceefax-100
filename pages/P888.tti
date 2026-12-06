@@ -1,0 +1,65 @@
+DE,1980 Intel 8080/85 Tribute & Live Bus Monitor
+DS,inserter
+SP,P888.tti
+PN,88801
+SC,0001
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P888  CEEFAX 1 888 Sun 06 DecC16:05/42
+OL,1,SjcskjcskjcskT]V`<l0x,t`<l0|,$ |  x,th<t
+OL,2,Sj(,jj(,jj(,jT]V(w{$op?(w{$s{5 p0#jw=
+OL,3,SrsssrsssrsssVpppppppppppppppppppppppppp
+OL,4,CMINTEL 8080/85 TELETEXT TRIBUTE        
+OL,5,                                        
+OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,7,GIn memory of 1980 benchtop experiments 
+OL,8,Gcoupling an Intel 8080/8085 CPU bus to 
+OL,9,Ghome-built CRT character display logic.
+OL,10,                                        
+OL,11,F6.144 MHz crystal -> 3.072 MHz 8085A   
+OL,12,FAD0-AD7 demuxed via 8212 / 74LS373 ALE 
+OL,13,F960-byte static RAM -> SAA5050 video   
+OL,14,                                        
+OL,15,GEvery page in this service still fits  
+OL,16,Gthat 40x24 7-bit frame buffer so real  
+OL,17,GVBIT2 and 8085 hardware can drive it.  
+OL,18,                                        
+OL,19,CREVEAL:X76H HLT NEVER - STILL ON AIR   
+OL,20,WSVRUQT
+OL,21,FSUBPAGE 2: 8085A VRAM ROM MONITORG1/2  
+OL,22,                                        
+OL,23,D]CBBC ENGINEERING   1980-2026 TRIBUTE  
+OL,24,AMain IdxBNews     CWeather  FFootball  
+FL,100,101,401,302,8FF,100
+PN,88802
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P888  CEEFAX 1 888 Sun 06 DecC16:05/42
+OL,1,SjcskjcskjcskT]V`<l0x,t`<l0|,$ |  x,th<t
+OL,2,Sj(,jj(,jj(,jT]V(w{$op?(w{$s{5 p0#jw=
+OL,3,SrsssrsssrsssVpppppppppppppppppppppppppp
+OL,4,CM8085A LIVE BUS & 960-BYTE VRAM        
+OL,5,                                        
+OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,7,BPC:0100  SP:FFFE  A:20  SZ0A0P1C:04    
+OL,8,BBC:03C0  DE:8000  HL:4000  ALE:HIGH    
+OL,9,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,10,CROM 0100H: 24x40 PAGE -> SAA5050 RAM   
+OL,11,G0100  21 00 40   LXI  H,4000H ;SRC TTI 
+OL,12,G0103  11 00 80   LXI  D,8000H ;VRAM    
+OL,13,G0106  01 C0 03   LXI  B,03C0H ;960 BYT 
+OL,14,F0109  7E 12      MOV  A,M / STAX D     
+OL,15,F010B  23 13 0B   INX  H / INX D / DCX B
+OL,16,F010E  78 B1      MOV  A,B / ORA C      
+OL,17,G0110  C2 09 01   JNZ  0109H            
+OL,18,G0113  76         HLT          ;LOCKED  
+OL,19,                                        
+OL,20,WSVRUQT
+OL,21,FWASM 8085 COMPOSITOR READY       G2/2  
+OL,22,                                        
+OL,23,D]G8085A BUS MONITOR   VRAM 8000H-83BFH 
+OL,24,AMain IdxBNews     CWeather  FFootball  
+FL,100,101,401,302,8FF,100

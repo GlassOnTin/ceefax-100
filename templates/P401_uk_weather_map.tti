@@ -1,0 +1,34 @@
+DE,UK Weather Map (6 regional temperature slots)
+DS,inserter
+SP,P401.tti
+PN,40100
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
+OL,1,D]CBBC WEATHER   UK MAP  TODAY MAX C    
+OL,2,CSCOTLANDVZ      x||t  #        FNOON  
+OL,3,GGales N VZ  h? ~?           GMAX C 
+OL,4,GShowers VZ  " ~px||$              
+OL,5,         VZ   *G 5V?!              
+OL,6,         VZ   h%               
+OL,7,         VZ   ~?'!                
+OL,8,CBORDERS VZ   b|0                 
+OL,9,GBright  VZ    kG 7V              
+OL,10,         VZ`|}0+o~0              
+OL,11,CN.IRELNDVZ~?  j0             
+OL,12,GBlusteryVZ"G 8V  *             
+OL,13,         VZ     #  }            
+OL,14,CNORTH   VZ     `|vG 8V            
+OL,15,GSunny   VZ     +ux||         
+OL,16,         VZ      z5        
+OL,17,CWALES/SWVZ    (?         
+OL,18,GDry     VZ     "#{G10V~?op         
+OL,19,CSE & LONVZ    x~G 9V%        
+OL,20,GCrisp   VZ  x~?//'##!"#! "/'!   CP402> 
+OL,21,FStrong NW winds easing; frost tonight. 
+OL,22,GDetailed regional text forecast on 402 
+OL,23,D]GDATA: MET OFFICE / OPEN-METEO UK     
+OL,24,AOutlook BNews     CFootball FMain Index
+FL,402,101,302,100,8FF,100

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Rust / WASM
+wasm-core/target/
+wasm-core/pkg/
+web/src/wasm-pkg/
+
+# Node / Vite
+node_modules/
+web/dist/
+web/public/pages/
+docs/
+
+# OS / Editor
+.DS_Store
+*.swp
