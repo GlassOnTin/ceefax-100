@@ -1,6 +1,7 @@
 /**
  * Progressive-enhancement client-side live layer:
- * 1. Zero-key CORS live UK weather refresh directly from Open-Meteo -> WASM P401 compiler.
+ * 1. Zero-key CORS live UK weather (Open-Meteo) & live UK football scoreboard (ESPN)
+ *    refreshed automatically on startup and compiled into `.tti` via Rust/WASM.
  * 2. Feature-detected Chrome Built-in AI (`LanguageModel` / Gemini Nano) with strict
  *    JSON Schema `responseConstraint` -> WASM `.tti` compiler (zero cloud API keys).
  */
@@ -59,7 +60,7 @@ export async function detectChromeLocalAi(): Promise<AiAvailability> {
   }
 }
 
-/** Fetch live Celsius temperatures across the 6 P401 UK cities from Open-Meteo (CORS, zero key). */
+/** Fetch live current + overnight min Celsius across the 6 P401 UK cities from Open-Meteo. */
 export async function fetchLiveUkWeatherJson(): Promise<string> {
   const cities = [
     { key: "inverness", lat: 57.4778, lon: -4.2247 },
@@ -74,7 +75,8 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
   const lons = cities.map((c) => c.lon).join(",");
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}` +
-    `&current=temperature_2m,wind_speed_10m&timezone=Europe%2FLondon&forecast_days=1`;
+    `&current=temperature_2m,wind_speed_10m&daily=temperature_2m_min` +
+    `&timezone=Europe%2FLondon&forecast_days=1`;
 
   const resp = await fetch(url, { cache: "no-store" });
   if (!resp.ok) {
@@ -82,9 +84,11 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
   }
   const data = (await resp.json()) as Array<{
     current?: { temperature_2m?: number; wind_speed_10m?: number };
+    daily?: { temperature_2m_min?: number[] };
   }>;
 
   const temps: Record<string, number> = {};
+  const mins: Record<string, number> = {};
   let totalWind = 0;
   let minT = 99;
   let maxT = -99;
@@ -92,8 +96,10 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
   cities.forEach((city, idx) => {
     const cur = data[idx]?.current;
     const t = Math.round(cur?.temperature_2m ?? 8);
+    const tMin = Math.round(data[idx]?.daily?.temperature_2m_min?.[0] ?? t - 3);
     const w = Math.round(cur?.wind_speed_10m ?? 18);
     temps[city.key] = t;
+    mins[city.key] = tMin;
     totalWind += w;
     minT = Math.min(minT, t);
     maxT = Math.max(maxT, t);
@@ -113,8 +119,116 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
     manchester: temps.manchester,
     cardiff: temps.cardiff,
     london: temps.london,
+    min_inverness: mins.inverness,
+    min_edinburgh: mins.edinburgh,
+    min_belfast: mins.belfast,
+    min_manchester: mins.manchester,
+    min_cardiff: mins.cardiff,
+    min_london: mins.london,
     summary: `Live ${nowStr}: ${minT}C to ${maxT}C; wind ${meanWind} km/h.`,
   });
+}
+
+/** Fetch live Premier League & Championship match scores directly via CORS from ESPN. */
+export async function fetchLiveEspnScoresJson(): Promise<string | null> {
+  const endpoints = [
+    {
+      comp: "PREMIER LEAGUE",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+    },
+    {
+      comp: "CHAMPIONSHIP",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard",
+    },
+  ];
+
+  const items: Array<{
+    competition: string;
+    home: string;
+    away: string;
+    score: string;
+    status: string;
+    scorers: string;
+  }> = [];
+
+  for (const ep of endpoints) {
+    try {
+      const resp = await fetch(ep.url, { cache: "no-store" });
+      if (!resp.ok) {
+        continue;
+      }
+      const data = (await resp.json()) as {
+        events?: Array<{
+          competitions?: Array<{
+            status?: { type?: { state?: string; shortDetail?: string } };
+            competitors?: Array<{
+              homeAway?: string;
+              score?: string;
+              team?: { id?: string; shortDisplayName?: string };
+            }>;
+            details?: Array<{
+              scoreValue?: number;
+              team?: { id?: string };
+              clock?: { displayValue?: string };
+              athletesInvolved?: Array<{ shortName?: string }>;
+            }>;
+          }>;
+        }>;
+      };
+
+      for (const ev of data.events || []) {
+        const c = ev.competitions?.[0];
+        if (!c) continue;
+        const home = c.competitors?.find((x) => x.homeAway === "home");
+        const away = c.competitors?.find((x) => x.homeAway === "away");
+        if (!home || !away) continue;
+
+        const st = c.status?.type;
+        const state = st?.state || "pre";
+        const detail = st?.shortDetail || "";
+        const score =
+          state === "pre" ? " v " : `${home.score ?? "0"}-${away.score ?? "0"}`;
+        const status =
+          state === "post"
+            ? "FT"
+            : state === "pre"
+              ? (detail.split(" - ").pop() || "FIX").slice(0, 4)
+              : detail.slice(0, 4);
+
+        const homeId = home.team?.id;
+        const hG: string[] = [];
+        const aG: string[] = [];
+        for (const d of c.details || []) {
+          if ((d.scoreValue ?? 0) < 1) continue;
+          const min = (d.clock?.displayValue || "").replace("'", "");
+          const rawName = d.athletesInvolved?.[0]?.shortName || "";
+          const surname = rawName.split(".").pop()?.trim().slice(0, 10) || "";
+          const lbl = `${surname} ${min}`.trim();
+          if (d.team?.id === homeId) hG.push(lbl);
+          else aG.push(lbl);
+        }
+        const scorers =
+          hG.length || aG.length
+            ? `${hG.slice(0, 2).join(",").padEnd(19).slice(0, 19)} ${aG.slice(0, 2).join(",").slice(0, 18)}`.trimEnd()
+            : "";
+
+        items.push({
+          competition: ep.comp,
+          home: (home.team?.shortDisplayName || "Home").slice(0, 14),
+          away: (away.team?.shortDisplayName || "Away").slice(0, 13),
+          score,
+          status,
+          scorers,
+        });
+        if (items.length >= 15) break;
+      }
+    } catch {
+      // Ignore transient network errors
+    }
+    if (items.length >= 15) break;
+  }
+
+  return items.length > 0 ? JSON.stringify(items) : null;
 }
 
 const NEWS_JSON_SCHEMA: Record<string, unknown> = {

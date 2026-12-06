@@ -1,0 +1,29 @@
+DE,Channel 4 Listings
+DS,inserter
+SP,P604.tti
+PN,60400
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P604  CEEFAX 1 604 Sun 06 DecC16:05/42
+OL,1,S|,,,,,,l|4F````````````````````````````
+OL,2,S " ! j5j=5W +% p0  h4 C         SUNDAY 
+OL,3,S    +>!j 5W x4 j5 #k7  G   09:30-22:05 
+OL,4,S/,,,,,,.-%F````````````````````````````
+OL,5,G09:30 Sunday Brunch                    
+OL,6,G12:30 The Simpsons                     
+OL,7,G14:00 Four in a Bed                    
+OL,8,G16:35 Channel 4 News                   
+OL,9,G17:05 Time Team Special                
+OL,10,G17:30 Formula 1: F1 Abu Dhabi GP Highl 
+OL,11,G18:00 escape to the Chateau            
+OL,12,C19:00 Great Canal Journeys             
+OL,13,C20:00 Our Scottish Hotel               
+OL,14,C21:00 Stacey Dooley's Australia: Off t 
+OL,15,G22:05 8 Out of 10 Cats Does Countdown  
+OL,21,F888 SUBTITLES WHERE AVAILABLE     G1/1 
+OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
+OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,24,ABBC1    BBBC2     CITV1     FTV Index  
+FL,601,602,603,600,8FF,100

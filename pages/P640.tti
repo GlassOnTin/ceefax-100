@@ -1,0 +1,27 @@
+DE,BBC National Radio Schedule
+DS,inserter
+SP,P640.tti
+PN,64000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P640  CEEFAX 1 640 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   NATIONAL RADIO 640      
+OL,3,CBBC RADIO 4 (92-95 FM / 198 LW)        
+OL,4,G06:00 Today  09:00 Desert Island Discs 
+OL,5,F13:00 World at One   14:00 The Archers 
+OL,6,G17:00 PM     18:00 Six O'Clock News    
+OL,7,F00:48 Shipping Forecast (Met Office)   
+OL,9,CBBC RADIO 2 (88-91 FM)                 
+OL,10,G07:00 Morning Show  12:00 Pick of Pops 
+OL,11,F17:00 Sounds of 80s  21:00 Folk Show   
+OL,13,CBBC RADIO 3 & 5 LIVE                   
+OL,14,GRadio 3: 19:30 BBC Symphony Concert    
+OL,15,F5 Live:  14:00 Live Football Commentary
+OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,19,CTV Main Guide 600   BBC1 Schedule 601  
+OL,22,D]CTV GUIDE 600   ENTERTAINMENT 500     
+OL,23,D]GBBC RADIO   FM / LW / DIGITAL        
+OL,24,ATV GuideBBBC1     CEnt 500  FMain Index
+FL,600,601,500,100,8FF,100

@@ -1,5 +1,5 @@
 /**
- * Infrared TV Remote & Keyboard input binder.
+ * Infrared TV Remote & Keyboard input binder (includes MIX, POWER, Fastext, Hold, Reveal).
  */
 
 export type RemoteAction =
@@ -9,6 +9,8 @@ export type RemoteAction =
   | { type: "tribute" }
   | { type: "hold" }
   | { type: "reveal" }
+  | { type: "mix" }
+  | { type: "power" }
   | { type: "page-next" }
   | { type: "page-prev" }
   | { type: "sub-next" }
@@ -58,6 +60,12 @@ export function bindRemoteControls(
         break;
       case "reveal":
         onAction({ type: "reveal" });
+        break;
+      case "mix":
+        onAction({ type: "mix" });
+        break;
+      case "power":
+        onAction({ type: "power" });
         break;
       case "page-next":
         onAction({ type: "page-next" });
@@ -126,6 +134,14 @@ export function bindRemoteControls(
       case "?":
         ev.preventDefault();
         onAction({ type: "reveal" });
+        break;
+      case "x":
+        ev.preventDefault();
+        onAction({ type: "mix" });
+        break;
+      case "p":
+        ev.preventDefault();
+        onAction({ type: "power" });
         break;
       case "i":
       case "home":

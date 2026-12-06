@@ -289,13 +289,46 @@ class TestStarterTemplatesAndPages:
             assert f"{parsed.page_number:03X}" == entry["page"]
             assert len(parsed.subpages) == entry["subpages"]
 
-    def test_offline_broadcast_generates_23_valid_pages(self) -> None:
+    def test_offline_broadcast_generates_full_zero_dead_link_carousel(self) -> None:
+        import re
         from generator.broadcast import generate_full_carousel
 
         pages = generate_full_carousel(offline=True, use_llm=False)
-        assert len(pages) == 23
-        assert "P550.tti" in pages
+        assert len(pages) >= 60
+
+        available_hex = {
+            f"{parse_and_validate_tti(tti, source_name=name).page_number:03X}"
+            for name, tti in pages.items()
+        }
+
+        # Every Fastext link across all 62 pages must resolve to an existing page (or 8FF)
+        for name, tti in pages.items():
+            parsed = parse_and_validate_tti(tti, source_name=name)
+            for sub in parsed.subpages:
+                assert sub.fastext is not None
+                for link in sub.fastext[:4]:
+                    hex_code = f"{link:03X}"
+                    if hex_code != "8FF":
+                        assert hex_code in available_hex, (
+                            f"{name} Fastext link {hex_code} missing from carousel"
+                        )
+
+        # Every 3-digit page listed on P100 directory rows (9..21) and P199 A-Z rows (5..15) must exist
+        p100 = parse_and_validate_tti(pages["P100.tti"], source_name="P100.tti")
+        assert len(p100.subpages) == 6
+        for r in range(9, 22):
+            line = render_row_preview(p100.subpages[0].rows[r])
+            for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
+                assert m in available_hex, f"Dead P100 directory link: {m}"
+
+        p199 = parse_and_validate_tti(pages["P199.tti"], source_name="P199.tti")
+        for sub in p199.subpages:
+            for r in range(5, 16):
+                line = render_row_preview(sub.rows[r])
+                for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
+                    assert m in available_hex, f"Dead P199 A-Z link: {m}"
+
         p550 = parse_and_validate_tti(pages["P550.tti"], source_name="P550.tti")
         assert len(p550.subpages) == 12
-        assert p550.subpages[9].subcode == "0010"  # 10th sign Capricorn BCD!
-        assert p550.subpages[11].subcode == "0012"  # 12th sign Pisces BCD!
+        assert p550.subpages[9].subcode == "0010"
+        assert p550.subpages[11].subcode == "0012"

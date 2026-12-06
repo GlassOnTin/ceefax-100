@@ -1,0 +1,49 @@
+DE,BBC One Listings
+DS,inserter
+SP,P601.tti
+PN,60101
+SC,0001
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P601  CEEFAX 1 601 Sun 06 DecC16:05/42
+OL,1,S|,,,,,,l|4F````````````````````````````
+OL,2,S " ! j5j=5W {% {% +%( C         SUNDAY 
+OL,3,S    +>!j 5W z5 z5 z5` 0G   06:00-21:00 
+OL,4,S/,,,,,,.-%F````````````````````````````
+OL,5,G06:00 Breakfast                        
+OL,6,G09:00 Sunday with Laura Kuenssberg     
+OL,7,G10:00 Politics England                 
+OL,8,G10:30 My Life at Christmas with Anita  
+OL,9,G12:15 Bargain Hunt                     
+OL,10,G13:00 BBC News; Weather                
+OL,11,G13:15 Songs of Praise                  
+OL,12,G16:05 Points of View                   
+OL,13,G18:00 BBC News; Regional News          
+OL,14,G18:30 Countryfile                      
+OL,15,C19:15 Strictly Come Dancing: Week 11 R 
+OL,16,C19:30 Strictly Come Dancing Results    
+OL,17,C20:15 Antiques Roadshow                
+OL,18,C21:00  Drama: Wolf Hall                
+OL,21,F888 SUBTITLES WHERE AVAILABLE     G1/2 
+OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
+OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,24,ABBC1    BBBC2     CITV1     FTV Index  
+FL,601,602,603,600,8FF,100
+PN,60102
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P601  CEEFAX 1 601 Sun 06 DecC16:05/42
+OL,1,S|,,,,,,l|4F````````````````````````````
+OL,2,S " ! j5j=5W {% {% +%( C         SUNDAY 
+OL,3,S    +>!j 5W z5 z5 z5` 0G   22:00-22:30 
+OL,4,S/,,,,,,.-%F````````````````````````````
+OL,5,C22:00 BBC News at Ten                  
+OL,6,G22:30 Match of the Day: 06/12/2026     
+OL,21,F888 SUBTITLES WHERE AVAILABLE     G2/2 
+OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
+OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,24,ABBC1    BBBC2     CITV1     FTV Index  
+FL,601,602,603,600,8FF,100

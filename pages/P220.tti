@@ -1,0 +1,32 @@
+DE,Sterling Exchange Rates
+DS,inserter
+SP,P220.tti
+PN,22000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P220  CEEFAX 1 220 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]Vh<$|0|h4|h<$|h4|h<$|h<$ 
+OL,2,Wj $kj $kj 'kT]Vjw)j55jw1j55jwjw1 
+OL,3,W"###"###"###T///-.,/,-.,-.,-.,-.,-.,///
+OL,4,CSTERLING EXCHANGE RATES (2026-12-04)   
+OL,5,FCURRENCY         CODE   PER #1 STERLING
+OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,7,GUS Dollar        USD           1.2949  
+OL,8,FEuro             EUR           1.1989  
+OL,9,GJapanese Yen     JPY           208.54  
+OL,10,FSwiss Franc      CHF           1.1057  
+OL,11,GAustralian Dol   AUD           1.9714  
+OL,12,FCanadian Dol     CAD           1.8477  
+OL,13,GSwedish Krona    SEK          13.4703  
+OL,14,FNorwegian Krn    NOK          12.8859  
+OL,15,GNZ Dollar        NZD           2.4117  
+OL,16,FPolish Zloty     PLN           5.3337  
+OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,19,CECB reference mid-market rates via live
+OL,20,CFrankfurter feed; refreshed in browser.
+OL,22,D]CFINANCE INDEX 200   TRAVEL 430       
+OL,23,D]GHEADLINES 101   MAIN INDEX 100       
+OL,24,AFinance BBiz News CTravel   FMain Index
+FL,200,201,430,100,8FF,100

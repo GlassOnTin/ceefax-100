@@ -175,6 +175,11 @@ body {
   box-shadow: 0 0 7px #29e34a;
 }
 
+#led-mix.active i {
+  background: #d580ff;
+  box-shadow: 0 0 7px #d580ff;
+}
+
 #led-hold.active i {
   background: #ffaa00;
   box-shadow: 0 0 7px #ffaa00;
@@ -356,6 +361,24 @@ body {
   color: var(--ttx-green);
   margin-bottom: 12px;
   letter-spacing: 0.06em;
+}
+
+.remote-top-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.key-btn.power-btn {
+  font-size: 0.76rem;
+  background: #5a191d;
+  border-color: #29090b;
+  color: #ffdada;
+}
+
+.key-btn.power-btn:hover {
+  background: #732025;
 }
 
 .fastext-row {

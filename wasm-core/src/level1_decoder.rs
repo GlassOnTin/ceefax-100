@@ -15,6 +15,7 @@ pub const FLAG_MOSAIC: u8 = 1 << 0;
 pub const FLAG_SEPARATED: u8 = 1 << 1;
 pub const FLAG_FLASH: u8 = 1 << 2;
 pub const FLAG_CONCEAL: u8 = 1 << 3;
+pub const FLAG_BOXED: u8 = 1 << 4;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum DhPart {
@@ -99,6 +100,7 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
     let mut separated = false;
     let mut flash = false;
     let mut conceal = false;
+    let mut boxed = false;
     let mut double_height = false;
     let mut hold_mosaics = false;
     let mut held_mosaic_byte: u8 = 0x20;
@@ -112,6 +114,7 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
             // --- SET-AT attributes take effect on THIS spacing cell ---
             match b {
                 0x09 => flash = false, // Steady (Set-At)
+                0x0A => boxed = false, // End Box (Set-At)
                 0x0C => {
                     // Normal Size (Set-At)
                     if double_height {
@@ -147,6 +150,9 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                 if conceal {
                     flags |= FLAG_CONCEAL;
                 }
+                if boxed {
+                    flags |= FLAG_BOXED;
+                }
                 out[col] = DecodedCell {
                     raw_byte: held_mosaic_byte,
                     fg,
@@ -163,6 +169,9 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                 }
                 if conceal {
                     flags |= FLAG_CONCEAL;
+                }
+                if boxed {
+                    flags |= FLAG_BOXED;
                 }
                 out[col] = DecodedCell {
                     raw_byte: 0x20,
@@ -186,6 +195,7 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                     conceal = false;
                 }
                 0x08 => flash = true,
+                0x0B => boxed = true, // Start Box (Set-After)
                 0x0D => {
                     if !double_height {
                         held_mosaic_byte = 0x20;
@@ -224,6 +234,9 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                 if flash {
                     flags |= FLAG_FLASH;
                 }
+                if boxed {
+                    flags |= FLAG_BOXED;
+                }
                 out[col] = DecodedCell {
                     raw_byte: 0x20,
                     fg,
@@ -241,6 +254,9 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                 if flash {
                     flags |= FLAG_FLASH;
                 }
+                if boxed {
+                    flags |= FLAG_BOXED;
+                }
                 out[col] = DecodedCell {
                     raw_byte: b,
                     fg,
@@ -255,6 +271,9 @@ pub fn decode_single_row(raw: &[u8; COLS], reveal: bool) -> ([DecodedCell; COLS]
                 let mut flags = 0;
                 if flash {
                     flags |= FLAG_FLASH;
+                }
+                if boxed {
+                    flags |= FLAG_BOXED;
                 }
                 out[col] = DecodedCell {
                     raw_byte: b,

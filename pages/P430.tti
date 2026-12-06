@@ -1,0 +1,29 @@
+DE,UK Travel News
+DS,inserter
+SP,P430.tti
+PN,43000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P430  CEEFAX 1 430 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   UK TRAVEL BULLETIN 430  
+OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,3,CNATIONAL RAILWAYS                      
+OL,4,GEast Coast & West Coast Main Lines:    
+OL,5,FGood service; winter leaf-fall timings 
+OL,6,Fapply on exposed northern gradients.   
+OL,8,CSTRATEGIC ROAD NETWORK                 
+OL,9,GM25 / M1 / M6 / M4 / A9 corridors:     
+OL,10,FAdvisory crosswind matrix signs active 
+OL,11,Fon Forth, Severn, and Humber bridges.  
+OL,13,CUK AIRPORTS & FERRIES                  
+OL,14,GHeathrow, Gatwick, Manchester, Edin:   
+OL,15,FDepartures operating to schedule; check
+OL,16,FCalMac & NorthLink swells on West Coast
+OL,19,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,20,CUK Weather Map 401   Regional News 160 
+OL,22,D]CWEATHER 401  OUTLOOK 402  REGIONS 160
+OL,23,D]GCEEFAX TRAVEL   AA / NATIONAL RAIL   
+OL,24,AUK Map  BOutlook  CRegions  FMain Index
+FL,401,402,160,100,8FF,100

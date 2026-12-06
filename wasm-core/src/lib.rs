@@ -44,6 +44,7 @@ impl CeefaxEngine {
             "description": doc.description,
             "subpageCount": doc.subpages.len(),
             "cycleSeconds": doc.subpages.first().map(|s| s.cycle_seconds).unwrap_or(18),
+            "pageStatus": doc.subpages.first().map(|s| s.page_status).unwrap_or(0x8000),
             "fastext": doc.subpages.first().map(|s| {
                 s.fastext.iter().map(|v| format!("{v:03X}")).collect::<Vec<_>>()
             }).unwrap_or_default(),
@@ -211,4 +212,9 @@ pub fn compile_live_weather_tti(template_tti: &str, json_str: &str) -> Result<St
 #[wasm_bindgen(js_name = compileLiveHoroscopesTti)]
 pub fn compile_live_horoscopes_tti(json_str: &str) -> Result<String, JsValue> {
     tti_generator::generate_horoscopes_tti_from_json(json_str).map_err(|e| JsValue::from_str(&e))
+}
+
+#[wasm_bindgen(js_name = compileLiveScoresTti)]
+pub fn compile_live_scores_tti(json_str: &str) -> Result<String, JsValue> {
+    tti_generator::generate_scores_tti_from_json(json_str).map_err(|e| JsValue::from_str(&e))
 }

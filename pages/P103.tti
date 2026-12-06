@@ -1,4 +1,4 @@
-DE,News Story 103 - POLITICS
+DE,News Summary Digest
 DS,inserter
 SP,P103.tti
 PN,10300
@@ -10,16 +10,24 @@ OL,0,  P103  CEEFAX 1 103 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]S    h4h4|,|h<<|h<$      
 OL,2,Wj $kj $kj 'kT]S    j7k5pj55jw1      
 OL,3,W"###"###"###T//////-.-.,,,-..,-,.//////
-OL,4,CMBBC LICENCE FEE DEBATE                
-OL,5,                                        
-OL,6,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,GMinisters face growing criticism over  
-OL,8,Gpotential BBC funding models.          
-OL,9,                                        
-OL,10,FThe government insists it seeks a      
-OL,11,Fsustainable long-term solution.        
-OL,12,                                        
-OL,22,D]CPOLITICS           NEXT STORY 104    
-OL,23,D]GHEADLINES 101   SPORT 302   MAIN 100 
-OL,24,ANext    BHeadlinesCSport    FMain Index
-FL,104,101,302,100,8FF,100
+OL,4,CNEWS IN BRIEF   FIVE-MINUTE SUMMARY    
+OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,GManchester City chairman knew of       
+OL,7,Gdisguised funding according to a new   
+OL,8,                                        
+OL,9,FCriticism grows over potential funding 
+OL,10,Fproposals as a licence fee decision    
+OL,11,                                        
+OL,12,GBusiness Secretary Jonathan Reynolds   
+OL,13,Gwarns against laws to slow AI          
+OL,14,                                        
+OL,15,FMetropolitan Police are examining a    
+OL,16,Fspecific aspect of the original Lucy   
+OL,17,                                        
+OL,18,GTwo men aged 23 and 26 are being held  
+OL,19,Gon suspicion of manslaughter by Kent   
+OL,20,                                        
+OL,22,D]CFULL STORIES ON PAGES 104 TO 119     
+OL,23,D]GHEADLINES 101   INDEX 102   MAIN 100 
+OL,24,A1st PageBHeadlinesCWorld    FMain Index
+FL,104,101,115,100,8FF,100

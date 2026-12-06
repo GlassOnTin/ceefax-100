@@ -18,9 +18,9 @@ OL,11,GManchester  10C 11C  9C  Overcast
 OL,13,GCardiff      9C 10C  9C  Overcast      
 OL,15,GLondon       9C  9C  9C  Overcast      
 OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,19,FOUTLOOK: Atlantic fronts cross north;  
-OL,20,Fdrier bright spells across southern UK.
-OL,22,D]CUK WEATHER MAP ON PAGE 401           
+OL,19,F5-DAY CITY OUTLOOK ON PAGE 403         
+OL,20,GUK RAIL, ROADS & FERRIES ON PAGE 430   
+OL,22,D]CUK MAP 401   5-DAY 403   TRAVEL 430  
 OL,23,D]GSOURCE: OPEN-METEO LIVE TELEMETRY    
-OL,24,AUK Map  BNews     CFootball FMain Index
-FL,401,101,302,100,8FF,100
+OL,24,AUK Map  B5-Day    CTravel   FMain Index
+FL,401,403,430,100,8FF,100

@@ -1,4 +1,4 @@
-DE,News Story 107 - POLITICS
+DE,HOME NEWS - 107
 DS,inserter
 SP,P107.tti
 PN,10700
@@ -10,16 +10,18 @@ OL,0,  P107  CEEFAX 1 107 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]S    h4h4|,|h<<|h<$      
 OL,2,Wj $kj $kj 'kT]S    j7k5pj55jw1      
 OL,3,W"###"###"###T//////-.-.,,,-..,-,.//////
-OL,4,CMBURNHAM MAN CITY FILES                
+OL,4,CMLETBY POLICE PROBE                    
 OL,5,                                        
 OL,6,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,GRecords of mayoral meetings with       
-OL,8,GManchester City will be published.     
-OL,9,                                        
-OL,10,FAndy Burnham faced pressure following  
-OL,11,FPremier League charges.                
-OL,12,                                        
-OL,22,D]CPOLITICS           NEXT STORY 108    
-OL,23,D]GHEADLINES 101   SPORT 302   MAIN 100 
-OL,24,ANext    BHeadlinesCSport    FMain Index
-FL,108,101,302,100,8FF,100
+OL,7,GMetropolitan Police are examining a    
+OL,8,Gspecific aspect of the original Lucy   
+OL,9,GLetby case.                            
+OL,10,                                        
+OL,11,FThe convicted nurse is currently       
+OL,12,Fseeking to appeal against her prison   
+OL,13,Fsentences.                             
+OL,14,                                        
+OL,22,D]CHOME NEWS          NEXT STORY 108    
+OL,23,D]GHEADLINES 101  INDEX 102  MAIN 100   
+OL,24,ANext    BHeadlinesCSummary  FMain Index
+FL,108,101,103,100,8FF,100

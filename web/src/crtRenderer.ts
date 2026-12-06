@@ -1,21 +1,23 @@
 /**
- * Mullard SAA5050 40x25 Level 1 Canvas Renderer.
+ * Mullard SAA5050 40x25 Level 1 Canvas Renderer + BBC1 In-Vision Test Card / MIX / Static.
  *
- * Consumes the 8,000-byte (`25 x 40 x 8`) packed screen array emitted by
- * `ceefax-wasm-core` and renders pixel-exact 2x3 contiguous/separated sixel
- * mosaics, double-height stretched rows, flash duty-cycle, and CC0 Bedstead
- * alphanumeric glyphs onto a 960x750 (4:3) framebuffer.
+ * Supports:
+ * - Full opaque Teletext (`TXT` mode)
+ * - Transparent In-Vision `MIX` mode over a live BBC1 Test Card & Analogue Studio Clock
+ * - Automatic Boxed Newsflash/Subtitle cutout (`PS & 0x0030 != 0` with `FLAG_BOXED` `0x0B`)
+ * - PAL RF snow static burst & CRT beam collapse on TV standby/power toggle
  */
 
 export const COLS = 40;
 export const ROWS = 25;
 export const CELL_W = 24; // 40 * 24 = 960 px
-export const CELL_H = 30; // 25 * 30 = 750 px (exact 4:3 = 960:720..750)
+export const CELL_H = 30; // 25 * 30 = 750 px
 export const CELL_STRIDE = 8;
 
 const FLAG_MOSAIC = 1 << 0;
 const FLAG_SEPARATED = 1 << 1;
 const FLAG_FLASH = 1 << 2;
+const FLAG_BOXED = 1 << 4;
 
 const PALETTE: readonly string[] = [
   "#000000", // 0 Black
@@ -28,9 +30,19 @@ const PALETTE: readonly string[] = [
   "#ffffff", // 7 White
 ];
 
+export interface RenderOptions {
+  flashVisible: boolean;
+  mixMode: boolean;
+  boxedPageMode: boolean;
+  powerState: "on" | "static" | "off";
+  powerAnimProgress?: number;
+}
+
 export class CrtRenderer {
   private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
+  private readonly noiseCanvas: HTMLCanvasElement;
+  private readonly noiseCtx: CanvasRenderingContext2D;
   private lastFrame: Uint8Array | null = null;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -41,6 +53,15 @@ export class CrtRenderer {
     }
     this.ctx = ctx;
     this.ctx.imageSmoothingEnabled = false;
+
+    this.noiseCanvas = document.createElement("canvas");
+    this.noiseCanvas.width = 240;
+    this.noiseCanvas.height = 188;
+    const nctx = this.noiseCanvas.getContext("2d");
+    if (!nctx) {
+      throw new Error("Offscreen noise context unavailable");
+    }
+    this.noiseCtx = nctx;
   }
 
   async loadBedsteadFont(): Promise<void> {
@@ -56,17 +77,42 @@ export class CrtRenderer {
       document.fonts.add(loaded);
       await document.fonts.ready;
     } catch {
-      // Fallback monospace remains usable if offline font load is blocked
+      // Monospace fallback remains active
     }
   }
 
-  /** Render an 8,000-byte WASM frame (`flashVisible` implements ~1 Hz 3:1 SAA5050 flash). */
-  render(packed: Uint8Array, flashVisible: boolean): void {
+  render(packed: Uint8Array, opts: RenderOptions): void {
     this.lastFrame = packed;
     const ctx = this.ctx;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
 
-    ctx.fillStyle = PALETTE[0];
-    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    if (opts.powerState === "off") {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, W, H);
+      const p = Math.min(1, opts.powerAnimProgress ?? 1);
+      if (p < 1) {
+        // Classic horizontal CRT beam collapse into centre phosphor spot
+        const lineW = Math.max(6, W * (1 - p * 0.96));
+        const lineH = Math.max(3, H * Math.max(0.008, (1 - p) * 0.25));
+        ctx.fillStyle = `rgba(220, 245, 255, ${1 - p * 0.6})`;
+        ctx.fillRect((W - lineW) / 2, (H - lineH) / 2, lineW, lineH);
+      }
+      return;
+    }
+
+    if (opts.powerState === "static") {
+      this.drawRfStatic();
+      return;
+    }
+
+    const showVideoUnderlay = opts.mixMode || opts.boxedPageMode;
+    if (showVideoUnderlay) {
+      this.drawInVisionTestCard();
+    } else {
+      ctx.fillStyle = PALETTE[0];
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // Pass 1: Cell backgrounds
     for (let row = 0; row < ROWS; row++) {
@@ -74,7 +120,22 @@ export class CrtRenderer {
       for (let col = 0; col < COLS; col++) {
         const off = (row * COLS + col) * CELL_STRIDE;
         const bg = packed[off + 2] & 0x07;
-        if (bg !== 0) {
+        const flags = packed[off + 3];
+        const isBoxed = (flags & FLAG_BOXED) !== 0;
+
+        if (opts.boxedPageMode && !opts.mixMode) {
+          // On a Newsflash/Subtitle page (e.g. P150), only Row 24 or FLAG_BOXED cells
+          // paint an opaque background window over the TV picture!
+          if (isBoxed || row === 24) {
+            ctx.fillStyle = bg === 0 ? "rgba(0, 0, 0, 0.86)" : PALETTE[bg];
+            ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
+          }
+        } else if (opts.mixMode) {
+          if (bg !== 0) {
+            ctx.fillStyle = PALETTE[bg] + "bf";
+            ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
+          }
+        } else if (bg !== 0) {
           ctx.fillStyle = PALETTE[bg];
           ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
         }
@@ -94,10 +155,16 @@ export class CrtRenderer {
         const fg = packed[off + 1] & 0x07;
         const flags = packed[off + 3];
         const sixelMask = packed[off + 4];
-        const dhPart = packed[off + 5]; // 0 = Normal, 1 = Top, 2 = Bottom
+        const dhPart = packed[off + 5];
         const unicode = packed[off + 6] | (packed[off + 7] << 8);
 
-        if ((flags & FLAG_FLASH) !== 0 && !flashVisible) {
+        if (opts.boxedPageMode && !opts.mixMode && row > 0 && row < 24) {
+          if ((flags & FLAG_BOXED) === 0) {
+            continue;
+          }
+        }
+
+        if ((flags & FLAG_FLASH) !== 0 && !opts.flashVisible) {
           continue;
         }
 
@@ -117,18 +184,22 @@ export class CrtRenderer {
           );
         } else if (rawByte > 0x20 && unicode > 0x0020) {
           const ch = String.fromCharCode(unicode);
+          if (opts.mixMode) {
+            // Subtle drop-shadow in MIX mode so white/yellow text stays crisp over EBU bars
+            ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+            if (dhPart === 0 && rawByte !== 0x60) {
+              ctx.fillText(ch, x + 4, y + 5);
+            }
+          }
           ctx.fillStyle = PALETTE[fg];
 
           if (dhPart === 0) {
-            // Normal height
             if (rawByte === 0x60) {
-              // Crisp horizontal divider bar for UK G0 0x60
               ctx.fillRect(x, y + Math.floor(CELL_H / 2) - 2, CELL_W, 3);
             } else {
               ctx.fillText(ch, x + 2, y + 3);
             }
           } else {
-            // Double-height Top (1) or Bottom (2): clip to cell and stretch 2x vertically
             ctx.save();
             ctx.beginPath();
             ctx.rect(x, y, CELL_W, CELL_H);
@@ -144,6 +215,145 @@ export class CrtRenderer {
     }
   }
 
+  private drawRfStatic(): void {
+    const w = this.noiseCanvas.width;
+    const h = this.noiseCanvas.height;
+    const img = this.noiseCtx.createImageData(w, h);
+    const buf = img.data;
+    for (let i = 0; i < buf.length; i += 4) {
+      const v = (Math.random() * 235) | 0;
+      buf[i] = v;
+      buf[i + 1] = v;
+      buf[i + 2] = Math.min(255, v + 12);
+      buf[i + 3] = 255;
+    }
+    this.noiseCtx.putImageData(img, 0, 0);
+    this.ctx.imageSmoothingEnabled = false;
+    this.ctx.drawImage(this.noiseCanvas, 0, 0, this.canvas.width, this.canvas.height);
+  }
+
+  /** Authentic 1980s BBC1 In-Vision Test Card + live Europe/London studio clock for MIX / P150! */
+  private drawInVisionTestCard(): void {
+    const ctx = this.ctx;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+
+    ctx.fillStyle = "#16191f";
+    ctx.fillRect(0, 0, W, H);
+
+    // Crosshatch PAL geometry grid
+    ctx.strokeStyle = "rgba(180, 190, 205, 0.22)";
+    ctx.lineWidth = 2;
+    const step = 60;
+    for (let gx = step; gx < W; gx += step) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (let gy = step; gy < H; gy += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+
+    // Top 75% EBU colour-bar band
+    const ebu = ["#bfbfbf", "#bfbf00", "#00bfbf", "#00bf00", "#bf00bf", "#bf0000", "#0000bf"];
+    const barW = W / ebu.length;
+    ebu.forEach((c, idx) => {
+      ctx.fillStyle = c + "44";
+      ctx.fillRect(idx * barW, 60, barW + 1, 90);
+    });
+
+    // Central BBC1 circular studio clock
+    const cx = W / 2;
+    const cy = H / 2 - 10;
+    const radius = 165;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(10, 26, 52, 0.85)";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "rgba(230, 200, 90, 0.7)";
+    ctx.stroke();
+
+    // 12 hour markers
+    for (let i = 0; i < 12; i++) {
+      const ang = (i * Math.PI) / 6;
+      const rIn = i % 3 === 0 ? radius - 26 : radius - 16;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.sin(ang) * rIn, cy - Math.cos(ang) * rIn);
+      ctx.lineTo(cx + Math.sin(ang) * (radius - 6), cy - Math.cos(ang) * (radius - 6));
+      ctx.lineWidth = i % 3 === 0 ? 5 : 2.5;
+      ctx.strokeStyle = "rgba(235, 210, 110, 0.82)";
+      ctx.stroke();
+    }
+
+    // Compute Europe/London wall-clock hands
+    const now = new Date();
+    const ukStr = now.toLocaleTimeString("en-GB", {
+      timeZone: "Europe/London",
+      hour12: false,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    const [hhS, mmS, ssS] = ukStr.split(":");
+    const hh = (parseInt(hhS, 10) || 0) % 12;
+    const mm = parseInt(mmS, 10) || 0;
+    const ss = (parseInt(ssS, 10) || 0) + now.getMilliseconds() / 1000;
+
+    const hAng = ((hh + mm / 60) * Math.PI) / 6;
+    const mAng = ((mm + ss / 60) * Math.PI) / 30;
+    const sAng = (ss * Math.PI) / 30;
+
+    // Hour hand
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.sin(hAng) * 92, cy - Math.cos(hAng) * 92);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#e8edf5";
+    ctx.stroke();
+
+    // Minute hand
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.sin(mAng) * 134, cy - Math.cos(mAng) * 134);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#e8edf5";
+    ctx.stroke();
+
+    // Sweeping second hand
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.sin(sAng) * 24, cy + Math.cos(sAng) * 24);
+    ctx.lineTo(cx + Math.sin(sAng) * 144, cy - Math.cos(sAng) * 144);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffd54f";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffd54f";
+    ctx.fill();
+
+    // BBC 1 IN-VISION caption plate underneath clock
+    ctx.fillStyle = "rgba(8, 12, 20, 0.85)";
+    ctx.fillRect(cx - 145, cy + radius + 20, 290, 38);
+    ctx.strokeStyle = "rgba(235, 210, 110, 0.65)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx - 145, cy + radius + 20, 290, 38);
+
+    ctx.font = '24px "Bedstead", monospace';
+    ctx.fillStyle = "#ffd54f";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BBC 1  PAGES FROM CEEFAX", cx, cy + radius + 39);
+    ctx.restore();
+  }
+
   private drawMosaicCell(
     x: number,
     y: number,
@@ -154,10 +364,8 @@ export class CrtRenderer {
   ): void {
     const ctx = this.ctx;
     ctx.fillStyle = colour;
-
-    // 2 columns x 3 rows of sixels inside 24x30 cell -> each sixel is 12x10 px
-    const subW = CELL_W / 2; // 12
-    const subH = CELL_H / 3; // 10
+    const subW = CELL_W / 2;
+    const subH = CELL_H / 3;
     const inset = separated ? 2 : 0;
 
     if (dhPart === 0) {
@@ -175,13 +383,12 @@ export class CrtRenderer {
         }
       }
     } else {
-      // Double-height mosaic cell spans 60px across two rows
       ctx.save();
       ctx.beginPath();
       ctx.rect(x, y, CELL_W, CELL_H);
       ctx.clip();
       const baseY = dhPart === 1 ? y : y - CELL_H;
-      const dhSubH = subH * 2; // 20 px per sixel vertically
+      const dhSubH = subH * 2;
       for (let sy = 0; sy < 3; sy++) {
         for (let sx = 0; sx < 2; sx++) {
           const bit = sy * 2 + sx;
@@ -199,12 +406,10 @@ export class CrtRenderer {
     }
   }
 
-  /**
-   * Hit-test a click on the canvas:
-   * - Row 24 clicks trigger Fastext buttons 0..3!
-   * - Body clicks on any 3-digit page number (`100`..`899`) return that 3-digit page!
-   */
-  hitTest(clientX: number, clientY: number): { kind: "fastext"; index: number } | { kind: "page"; page: string } | null {
+  hitTest(
+    clientX: number,
+    clientY: number,
+  ): { kind: "fastext"; index: number } | { kind: "page"; page: string } | null {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) {
       return null;
@@ -218,7 +423,6 @@ export class CrtRenderer {
     }
 
     if (row === 24) {
-      // Fastext slots: [0..8], [9..18], [19..28], [29..39]
       if (col < 9) return { kind: "fastext", index: 0 };
       if (col < 19) return { kind: "fastext", index: 1 };
       if (col < 29) return { kind: "fastext", index: 2 };
@@ -229,7 +433,6 @@ export class CrtRenderer {
       return null;
     }
 
-    // Extract ASCII row text around clicked column to detect 3-digit page links (100..888)
     let line = "";
     for (let c = 0; c < COLS; c++) {
       const b = this.lastFrame[(row * COLS + c) * CELL_STRIDE];

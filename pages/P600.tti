@@ -1,0 +1,29 @@
+DE,TV and Radio Main Guide
+DS,inserter
+SP,P600.tti
+PN,60000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P600  CEEFAX 1 600 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   TV & RADIO GUIDE (SUN)  
+OL,3,CMTELEVISION & RADIO LISTINGS           
+OL,4,                                        
+OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,CBBC ONE SCHEDULE .............. 601    
+OL,7,CBBC TWO SCHEDULE .............. 602    
+OL,8,CITV1 SCHEDULE ................. 603    
+OL,9,CCHANNEL 4 SCHEDULE ............ 604    
+OL,10,CBBC NATIONAL RADIO ............ 640    
+OL,11,CSUBTITLING & 8085 LAB ......... 888    
+OL,13,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,14,FTONIGHT'S HIGHLIGHTS:                  
+OL,15,GBBC1 19:15  Strictly Come Dancing: Wee 
+OL,16,GBBC2 19:00  Live Snooker: Evening Sess 
+OL,17,GITV1 19:00   wheel of Fortune          
+OL,18,GCH4  19:00  Great Canal Journeys       
+OL,22,D]CBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,23,D]GRADIO 640   ENTERTAINMENT 500        
+OL,24,ABBC1    BBBC2     CITV1     FChannel 4 
+FL,601,602,603,604,8FF,100

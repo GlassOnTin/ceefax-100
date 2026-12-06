@@ -1,25 +1,63 @@
-DE,News Story 102 - ECONOMY
+DE,UK and World News Index
 DS,inserter
 SP,P102.tti
-PN,10200
-SC,0000
+PN,10201
+SC,0001
 PS,8000
-CT,18,T
+CT,15,T
 RE,0
 OL,0,  P102  CEEFAX 1 102 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]S    h4h4|,|h<<|h<$      
 OL,2,Wj $kj $kj 'kT]S    j7k5pj55jw1      
 OL,3,W"###"###"###T//////-.-.,,,-..,-,.//////
-OL,4,CMMAN CITY FUNDING ROW                  
-OL,5,                                        
-OL,6,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,GA new report details findings on       
-OL,8,GManchester City finances.              
-OL,9,                                        
-OL,10,FCommission documents allege senior     
-OL,11,Ffigures knew of hidden funding.        
-OL,12,                                        
-OL,22,D]CECONOMY            NEXT STORY 103    
-OL,23,D]GHEADLINES 101   SPORT 302   MAIN 100 
-OL,24,ANext    BHeadlinesCSport    FMain Index
-FL,103,101,302,100,8FF,100
+OL,4,CUK & WORLD NEWS INDEX              1/2 
+OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,F'No doubt' Man City chairman knew      
+OL,7,Fof disguised funding, says new     C104
+OL,8,GCriticism grows of potential BBC       
+OL,9,Gfunding proposal as licence fee    C105
+OL,10,                                        
+OL,11,GBusiness secretary warns against       
+OL,12,Glaws to slow AI development        C106
+OL,13,GPolice probe part of Lucy Letby        
+OL,14,Ginvestigation                      C107
+OL,15,GTwo men arrested after girl dies       
+OL,16,Gcrossing Channel                   C108
+OL,17,                                        
+OL,18,GBurnham's meetings with Man City       
+OL,19,Gto be published 'shortly',         C109
+OL,20,GBody of missing child found in         
+OL,22,D]CSUMMARY 103   FLASH 150   REGIONS 160
+OL,23,D]GSCI-TECH 154  FINANCE 200  SPORT 300 
+OL,24,ASummary B1st StoryCRegions  FMain Index
+FL,103,104,160,100,8FF,100
+PN,10202
+SC,0002
+PS,8000
+CT,15,T
+RE,0
+OL,0,  P102  CEEFAX 1 102 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]S    h4h4|,|h<<|h<$      
+OL,2,Wj $kj $kj 'kT]S    j7k5pj55jw1      
+OL,3,W"###"###"###T//////-.-.,,,-..,-,.//////
+OL,4,CUK & WORLD NEWS INDEX              2/2 
+OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,F#70m spend on scrapped rail            
+OL,7,Fproject should be investigated,    C112
+OL,8,GState-owned shipyard blocked from      
+OL,9,Gbidding for new Corran Ferry       C113
+OL,10,                                        
+OL,11,GTwo British men freed after 18         
+OL,12,Gyears in Dubai prison              C114
+OL,13,GCrowds gather on Bondi Beach to        
+OL,14,Gmark anniversary of mass shooting  C115
+OL,15,GDemocratic Senate leader Chuck         
+OL,16,GSchumer will not seek re-election  C116
+OL,17,                                        
+OL,18,GNew Yorkers march to honour            
+OL,19,Gimmigrant chef killed in subway    C117
+OL,20,GCriticism grows of potential BBC       
+OL,22,D]CSUMMARY 103   FLASH 150   REGIONS 160
+OL,23,D]GSCI-TECH 154  FINANCE 200  SPORT 300 
+OL,24,ASummary B1st StoryCRegions  FMain Index
+FL,103,104,160,100,8FF,100

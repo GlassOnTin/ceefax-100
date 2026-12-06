@@ -1,16 +1,13 @@
-"""BBC News RSS fetcher + Ceefax 101-110 story & index page builder."""
+"""BBC News, World, Politics, Sci-Tech, Regional UK, and Newsflash P150 builder."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-import urllib.error
-import urllib.request
-import xml.etree.ElementTree as ET
-
 from generator.sub_editor import (
+    WireArticle,
     call_gemini_json,
     compress_headline_35,
-    split_wire_paragraphs,
+    fetch_bbc_rss_articles,
+    shorten_index_title,
     to_ceefax_ascii,
 )
 from generator.tti_builder import (
@@ -30,18 +27,21 @@ from generator.tti_builder import (
 
 BBC_UK_RSS = "https://feeds.bbci.co.uk/news/uk/rss.xml"
 BBC_TOP_RSS = "https://feeds.bbci.co.uk/news/rss.xml"
+BBC_WORLD_RSS = "https://feeds.bbci.co.uk/news/world/rss.xml"
+BBC_POLITICS_RSS = "https://feeds.bbci.co.uk/news/politics/rss.xml"
+BBC_TECH_RSS = "https://feeds.bbci.co.uk/news/technology/rss.xml"
+BBC_SCI_RSS = "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
 
+BBC_REGIONS_RSS: list[tuple[str, str]] = [
+    ("SCOTLAND", "https://feeds.bbci.co.uk/news/scotland/rss.xml"),
+    ("WALES", "https://feeds.bbci.co.uk/news/wales/rss.xml"),
+    ("N. IRELAND", "https://feeds.bbci.co.uk/news/northern_ireland/rss.xml"),
+    ("ENGLAND", "https://feeds.bbci.co.uk/news/england/rss.xml"),
+]
 
-@dataclass
-class NewsStory:
-    headline_35: str
-    short_index_35: str
-    category: str
-    paragraphs: list[str]
-
-
-FALLBACK_STORIES: list[NewsStory] = [
-    NewsStory(
+FALLBACK_STORIES: list[WireArticle] = [
+    WireArticle(
+        title="Winter gales sweep northern Britain",
         headline_35="WINTER GALES SWEEP NORTHERN BRITAIN",
         short_index_35="Winter gales sweep northern Britain",
         category="HOME NEWS",
@@ -51,7 +51,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Network Rail speed restrictions remain in place on Highland lines overnight.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="Rail timetable adds extra weekday services",
         headline_35="RAIL TIMETABLE ADDS EXTRA SERVICES",
         short_index_35="Rail timetable adds extra services",
         category="TRANSPORT",
@@ -61,7 +62,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Ministers said punctuality targets will be reviewed again in the spring.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="Commons debates regional grid upgrade plan",
         headline_35="COMMONS DEBATES REGIONAL GRID PLAN",
         short_index_35="Commons debates regional grid plan",
         category="POLITICS",
@@ -71,7 +73,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Rural councils urged ministers to place new cables underground in scenic valleys.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="Bank holds steady on UK credit outlook",
         headline_35="BANK HOLDS STEADY ON CREDIT OUTLOOK",
         short_index_35="Bank holds steady on credit outlook",
         category="ECONOMY",
@@ -81,7 +84,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Sterling traded little changed against the dollar and euro in London.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="NHS mobile clinics expand town screening",
         headline_35="NHS MOBILE CLINICS EXPAND SCREENING",
         short_index_35="NHS mobile clinics expand screening",
         category="HEALTH",
@@ -91,7 +95,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Appointments will be offered directly through local GP practices.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="North Sea port secures wind turbine work",
         headline_35="NORTH SEA PORT SECURES TURBINE WORK",
         short_index_35="North Sea port secures turbine work",
         category="INDUSTRY",
@@ -101,7 +106,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "First quayside deliveries are scheduled for next autumn.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="Universities launch open chip lab scheme",
         headline_35="UNIVERSITIES LAUNCH CHIP LAB SCHEME",
         short_index_35="Universities launch chip lab scheme",
         category="SCI-TECH",
@@ -111,7 +117,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Industry sponsors pledged bursaries for laboratory placements.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="European ministers meet on customs rules",
         headline_35="EUROPEAN MINISTERS MEET ON TRADE",
         short_index_35="European ministers meet on trade",
         category="WORLD",
@@ -121,7 +128,8 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Further technical talks are scheduled next month.",
         ],
     ),
-    NewsStory(
+    WireArticle(
+        title="Rare winter geese arrive on Solway Firth",
         headline_35="RARE WINTER GEESE ARRIVE ON SOLWAY",
         short_index_35="Rare winter geese arrive on Solway",
         category="HOME NEWS",
@@ -131,127 +139,50 @@ FALLBACK_STORIES: list[NewsStory] = [
             "Counts remain in line with the five-year winter average.",
         ],
     ),
+    WireArticle(
+        title="Coastal flood defences completed in Kent",
+        headline_35="COASTAL DEFENCES COMPLETED IN KENT",
+        short_index_35="Coastal defences completed in Kent",
+        category="HOME NEWS",
+        paragraphs=[
+            "Engineers have finished reinforcing four miles of shingle sea wall along the Kent coastline.",
+            "Environment Agency teams placed granite rock armour ahead of the January spring tides.",
+            "Around 1,800 coastal homes gain improved storm-surge protection.",
+        ],
+    ),
+    WireArticle(
+        title="Scottish sleeper carriages finish refit",
+        headline_35="SLEEPER CARRIAGES FINISH REFIT",
+        short_index_35="Sleeper carriages finish refit",
+        category="TRANSPORT",
+        paragraphs=[
+            "Overnight rail carriages linking London Euston with Inverness and Fort William completed winter checks.",
+            "Depot engineers upgraded wheel-slide protection and cabin heating controls.",
+            "Bookings for late-December Highland services are near capacity.",
+        ],
+    ),
 ]
 
 
-def _fetch_rss_items(url: str, timeout: float = 10.0) -> list[tuple[str, str]]:
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Ceefax100-Broadcast/1.0 (+https://github.com/GlassOnTin/ceefax-100)"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        xml_bytes = resp.read()
-    root = ET.fromstring(xml_bytes)
-    items: list[tuple[str, str]] = []
-    for item in root.findall(".//item"):
-        title = (item.findtext("title") or "").strip()
-        desc = (item.findtext("description") or "").strip()
-        if title and desc and not title.upper().startswith("WATCH:"):
-            items.append((title, desc))
-    return items
-
-
-def fetch_news_stories(*, offline: bool = False, use_llm: bool = True) -> list[NewsStory]:
-    """Fetch up to 9 UK & World news stories for Pages 102..110 (plus 101 index)."""
-    if offline:
-        return list(FALLBACK_STORIES)
-
-    raw_items: list[tuple[str, str]] = []
-    for feed_url in (BBC_UK_RSS, BBC_TOP_RSS):
-        try:
-            for t, d in _fetch_rss_items(feed_url):
-                if all(existing_t != t for existing_t, _ in raw_items):
-                    raw_items.append((t, d))
-                if len(raw_items) >= 9:
-                    break
-        except (urllib.error.URLError, TimeoutError, ET.ParseError):
-            continue
-        if len(raw_items) >= 9:
-            break
-
-    if not raw_items:
-        return list(FALLBACK_STORIES)
-
-    if use_llm:
-        schema = {
-            "type": "OBJECT",
-            "properties": {
-                "stories": {
-                    "type": "ARRAY",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "headline_35": {"type": "STRING"},
-                            "short_index_35": {"type": "STRING"},
-                            "category": {"type": "STRING"},
-                            "paragraphs": {
-                                "type": "ARRAY",
-                                "items": {"type": "STRING"},
-                            },
-                        },
-                        "required": ["headline_35", "short_index_35", "category", "paragraphs"],
-                    },
-                }
-            },
-            "required": ["stories"],
+def _news_masthead(kind: str = "HOME") -> dict[int, str]:
+    # Authentic BBC [B][B][C] 3-box mosaic logo + section banner
+    if kind == "SCI-TECH":
+        return {
+            1: (
+                f"{esc(Ctrl.MOSAIC_WHITE)}j#3kj#3kj#3k"
+                f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.NEW_BACKGROUND)}{esc(Ctrl.MOSAIC_YELLOW)}"
+                " |,h<$|h<$|0|h<$|,      "
+            ),
+            2: (
+                f"{esc(Ctrl.MOSAIC_WHITE)}j $kj $kj 'k"
+                f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.NEW_BACKGROUND)}{esc(Ctrl.MOSAIC_YELLOW)}"
+                " s\x7fju0\x7fjw1\x7f)\x7fju0\x7fs      "
+            ),
+            3: (
+                f'{esc(Ctrl.MOSAIC_WHITE)}"###"###"###'
+                f"{esc(Ctrl.MOSAIC_BLUE)}///,,-,.,-,.,/,-,.,,//////"
+            ),
         }
-        prompt_lines = [
-            "Rewrite these 9 BBC RSS items into Ceefax stories (headline_35 ALL CAPS <=35 chars, "
-            "short_index_35 mixed-case <=35 chars, category in HOME NEWS/POLITICS/WORLD/ECONOMY/SCI-TECH, "
-            "and 2-3 crisp wire-service paragraphs each):"
-        ]
-        for idx, (t, d) in enumerate(raw_items[:9], start=1):
-            prompt_lines.append(f"{idx}. TITLE: {t}\n   SUMMARY: {d}")
-        llm_res = call_gemini_json("\n".join(prompt_lines), schema)
-        if llm_res and isinstance(llm_res.get("stories"), list) and len(llm_res["stories"]) >= 5:
-            built: list[NewsStory] = []
-            for item in llm_res["stories"][:9]:
-                paras = [to_ceefax_ascii(p) for p in item.get("paragraphs", [])[:3] if p.strip()]
-                if not paras:
-                    continue
-                built.append(
-                    NewsStory(
-                        headline_35=compress_headline_35(item.get("headline_35", "NEWS"), 35),
-                        short_index_35=to_ceefax_ascii(item.get("short_index_35", "News"))[:35],
-                        category=to_ceefax_ascii(item.get("category", "HOME NEWS")).upper()[:16],
-                        paragraphs=paras,
-                    )
-                )
-            if len(built) >= 5:
-                while len(built) < 9:
-                    built.append(FALLBACK_STORIES[len(built)])
-                return built
-
-    stories: list[NewsStory] = []
-    for idx, (title, desc) in enumerate(raw_items[:9]):
-        hl = compress_headline_35(title, 35)
-        short = to_ceefax_ascii(title.split(" - BBC")[0])
-        if len(short) > 35:
-            wrapped_s = wrap_ceefax_text(short, width=35)
-            short = wrapped_s[0] if wrapped_s else hl.title()[:35]
-        cat = "UK NEWS" if idx < 6 else "WORLD NEWS"
-        paras = split_wire_paragraphs(
-            desc,
-            extra_sentences=[
-                "Further updates follow on BBC1 Ceefax news pages 101-110."
-            ],
-        )
-        stories.append(
-            NewsStory(
-                headline_35=hl,
-                short_index_35=short[:35],
-                category=cat,
-                paragraphs=paras,
-            )
-        )
-
-    while len(stories) < 9:
-        stories.append(FALLBACK_STORIES[len(stories)])
-    return stories
-
-
-def _news_masthead() -> dict[int, str]:
-    # Authentic BBC [B][B][C] + NEWS mosaic masthead
     return {
         1: (
             f"{esc(Ctrl.MOSAIC_WHITE)}j#3kj#3kj#3k"
@@ -270,116 +201,507 @@ def _news_masthead() -> dict[int, str]:
     }
 
 
-def build_news_pages(stories: list[NewsStory]) -> dict[str, str]:
-    """Build P101 (Headlines Index) and P102..P110 (9 story pages)."""
-    mast = _news_masthead()
-    divider = f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
-    out: dict[str, str] = {}
+def _pad_articles(items: list[WireArticle], target_len: int, category: str) -> list[WireArticle]:
+    out = list(items[:target_len])
+    i = 0
+    while len(out) < target_len:
+        fb = FALLBACK_STORIES[i % len(FALLBACK_STORIES)]
+        out.append(
+            WireArticle(
+                title=fb.title,
+                headline_35=fb.headline_35,
+                short_index_35=fb.short_index_35,
+                category=category,
+                paragraphs=list(fb.paragraphs),
+            )
+        )
+        i += 1
+    return out
 
-    lead = stories[0]
-    p101_rows: dict[int, str] = {
-        0: format_header_ol0(0x101),
+
+def fetch_news_bundle(
+    *,
+    offline: bool = False,
+    use_llm: bool = True,
+) -> dict[str, list[WireArticle]]:
+    """Fetch UK/Top (11), World (3), Politics (2), Sci-Tech (4), and 4 UK Regions."""
+    if offline:
+        return {
+            "uk": _pad_articles([], 11, "HOME NEWS"),
+            "world": _pad_articles(FALLBACK_STORIES[7:9], 3, "WORLD NEWS"),
+            "politics": _pad_articles(FALLBACK_STORIES[2:4], 2, "POLITICS"),
+            "scitech": _pad_articles(FALLBACK_STORIES[5:8], 4, "SCI-TECH"),
+            "regions": _pad_articles(FALLBACK_STORIES[:4], 4, "REGIONAL"),
+        }
+
+    uk = _pad_articles(
+        fetch_bbc_rss_articles([BBC_UK_RSS, BBC_TOP_RSS], "HOME NEWS", limit=11),
+        11,
+        "HOME NEWS",
+    )
+    world = _pad_articles(
+        fetch_bbc_rss_articles([BBC_WORLD_RSS], "WORLD NEWS", limit=3),
+        3,
+        "WORLD NEWS",
+    )
+    politics = _pad_articles(
+        fetch_bbc_rss_articles([BBC_POLITICS_RSS], "POLITICS", limit=2),
+        2,
+        "POLITICS",
+    )
+    scitech = _pad_articles(
+        fetch_bbc_rss_articles([BBC_TECH_RSS, BBC_SCI_RSS], "SCI-TECH", limit=4),
+        4,
+        "SCI-TECH",
+    )
+
+    regions: list[WireArticle] = []
+    for reg_name, reg_url in BBC_REGIONS_RSS:
+        reg_items = fetch_bbc_rss_articles([reg_url], reg_name, limit=3, fetch_bodies=False)
+        if reg_items:
+            # Combine top 3 regional headlines into a regional digest subpage
+            combined_paras = [
+                f"{it.short_index_35}: {it.paragraphs[0]}" for it in reg_items[:3]
+            ]
+            regions.append(
+                WireArticle(
+                    title=reg_items[0].title,
+                    headline_35=reg_items[0].headline_35,
+                    short_index_35=reg_items[0].short_index_35,
+                    category=reg_name,
+                    paragraphs=combined_paras,
+                )
+            )
+        else:
+            fb = FALLBACK_STORIES[len(regions) % len(FALLBACK_STORIES)]
+            regions.append(
+                WireArticle(
+                    title=fb.title,
+                    headline_35=fb.headline_35,
+                    short_index_35=fb.short_index_35,
+                    category=reg_name,
+                    paragraphs=list(fb.paragraphs),
+                )
+            )
+
+    if use_llm:
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "stories": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "headline_35": {"type": "STRING"},
+                            "short_index_35": {"type": "STRING"},
+                            "paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
+                        },
+                        "required": ["headline_35", "short_index_35", "paragraphs"],
+                    },
+                }
+            },
+            "required": ["stories"],
+        }
+        prompt = "Polish these 6 lead UK BBC stories into tight 1980s Ceefax wire copy:\n" + "\n".join(
+            f"{i + 1}. {s.title} -- {' '.join(s.paragraphs)}"
+            for i, s in enumerate(uk[:6])
+        )
+        res = call_gemini_json(prompt, schema)
+        if res and isinstance(res.get("stories"), list):
+            for idx, item in enumerate(res["stories"][:6]):
+                paras = [to_ceefax_ascii(p) for p in item.get("paragraphs", [])[:3] if p.strip()]
+                if paras:
+                    uk[idx] = WireArticle(
+                        title=uk[idx].title,
+                        headline_35=compress_headline_35(item.get("headline_35", uk[idx].headline_35), 35),
+                        short_index_35=shorten_index_title(item.get("short_index_35", uk[idx].short_index_35), 35),
+                        category=uk[idx].category,
+                        paragraphs=paras,
+                    )
+
+    return {
+        "uk": uk,
+        "world": world,
+        "politics": politics,
+        "scitech": scitech,
+        "regions": regions,
+    }
+
+
+def build_story_page(
+    page_dec: int,
+    story: WireArticle,
+    next_dec: int,
+    *,
+    mast_kind: str = "HOME",
+) -> str:
+    p_hex = int(str(page_dec), 16)
+    next_hex = int(str(next_dec), 16)
+    mast = _news_masthead(mast_kind)
+    divider = f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
+
+    hl_wrapped = wrap_ceefax_text(story.headline_35, width=37)
+    hl_line = hl_wrapped[0] if hl_wrapped else "NEWS BULLETIN"
+
+    rows: dict[int, str] = {
+        0: format_header_ol0(p_hex),
         **mast,
-        4: pad_ol_payload(
-            f"{esc(Ctrl.DOUBLE_HEIGHT)}{lead.headline_35:<35s}{esc(Ctrl.ALPHA_YELLOW)}102"
-        ),
+        4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_line}"),
         5: " " * 40,
         6: divider,
     }
-    row_cursor = 7
-    for idx, st in enumerate(stories[1:9], start=103):
-        if row_cursor >= 21:
-            break
-        col = Ctrl.ALPHA_WHITE if idx < 108 else Ctrl.ALPHA_CYAN
-        p101_rows[row_cursor] = pad_ol_payload(
-            f"{esc(col)}{st.short_index_35:<35s}{esc(Ctrl.ALPHA_YELLOW)}{idx:3d}"
-        )
-        row_cursor += 1
-        if idx in (105, 108) and row_cursor < 21:
-            p101_rows[row_cursor] = " " * 40
-            row_cursor += 1
+    r = 7
+    for p_i, para in enumerate(story.paragraphs[:3]):
+        fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
+        for wline in wrap_ceefax_text(para, width=38):
+            if r >= 21:
+                break
+            rows[r] = format_coloured_text_row(fg, wline)
+            r += 1
+        if r < 21:
+            rows[r] = " " * 40
+            r += 1
 
-    p101_rows[21] = pad_ol_payload(
-        f"{esc(Ctrl.ALPHA_YELLOW)}{'MAIN INDEX':<14s}"
-        f"{esc(Ctrl.ALPHA_WHITE)}100"
-        f"{esc(Ctrl.ALPHA_YELLOW)}{'WEATHER MAP':<16s}"
-        f"{esc(Ctrl.ALPHA_WHITE)}401"
+    rows[22] = format_banner_row(
+        Ctrl.ALPHA_BLUE,
+        Ctrl.ALPHA_YELLOW,
+        f"{story.category[:18]:<18s} NEXT STORY {next_dec}",
     )
-    p101_rows[22] = format_banner_row(
-        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "HOME & WORLD NEWS DIGEST  102-110"
+    rows[23] = format_banner_row(
+        Ctrl.ALPHA_BLUE,
+        Ctrl.ALPHA_WHITE,
+        "HEADLINES 101  INDEX 102  MAIN 100",
     )
-    p101_rows[23] = format_banner_row(
-        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "BBC CEEFAX NEWSROOM   LIVE WIRE"
-    )
-    p101_rows[24] = format_fastext_ol24("Top News", "Sport", "Weather", "Main Index")
+    rows[24] = format_fastext_ol24("Next", "Headlines", "Summary", "Main Index")
 
-    out["P101.tti"] = build_tti(
+    return build_tti(
         PageSpec(
-            page_number=0x101,
-            description="News Headlines Index",
-            source_path="P101.tti",
+            page_number=p_hex,
+            description=f"{story.category} - {page_dec}",
+            source_path=f"P{page_dec}.tti",
             subpages=[
                 SubpageSpec(
-                    rows=p101_rows,
-                    fastext=FastextLinks(0x102, 0x302, 0x401, 0x100, 0x8FF, 0x100),
+                    rows=rows,
+                    fastext=FastextLinks(next_hex, 0x101, 0x103, 0x100, 0x8FF, 0x100),
                 )
             ],
         )
     )
 
-    # Individual story pages P102..P110
-    for offset, st in enumerate(stories[:9]):
-        p_dec = 102 + offset
-        p_hex = int(str(p_dec), 16)
-        next_dec = 102 + ((offset + 1) % 9)
-        next_hex = int(str(next_dec), 16)
 
-        hl_wrapped = wrap_ceefax_text(st.headline_35, width=37)
-        hl_line = hl_wrapped[0] if hl_wrapped else "NEWS BULLETIN"
+def build_news_pages(bundle: dict[str, list[WireArticle]]) -> dict[str, str]:
+    """Generate P101..P119, P150 (Newsflash), P154 (Sci-Tech), and P160 (Regions)."""
+    uk = bundle["uk"]
+    world = bundle["world"]
+    politics = bundle["politics"]
+    scitech = bundle["scitech"]
+    regions = bundle["regions"]
 
-        s_rows: dict[int, str] = {
-            0: format_header_ol0(p_hex),
+    mast = _news_masthead("HOME")
+    divider = f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
+    out: dict[str, str] = {}
+
+    # --- P101 Main Headlines ---
+    lead = uk[0]
+    p101_rows: dict[int, str] = {
+        0: format_header_ol0(0x101),
+        **mast,
+        4: pad_ol_payload(
+            f"{esc(Ctrl.DOUBLE_HEIGHT)}{lead.headline_35:<35s}{esc(Ctrl.ALPHA_YELLOW)}104"
+        ),
+        5: " " * 40,
+        6: divider,
+    }
+    row_c = 7
+    for idx, st in enumerate(uk[1:11], start=105):
+        if row_c >= 20:
+            break
+        col = Ctrl.ALPHA_WHITE if idx < 110 else Ctrl.ALPHA_CYAN
+        p101_rows[row_c] = pad_ol_payload(
+            f"{esc(col)}{st.short_index_35:<35s}{esc(Ctrl.ALPHA_YELLOW)}{idx:3d}"
+        )
+        row_c += 1
+        if idx in (107, 110) and row_c < 20:
+            p101_rows[row_c] = " " * 40
+            row_c += 1
+
+    p101_rows[20] = pad_ol_payload(
+        f"{esc(Ctrl.ALPHA_YELLOW)}{'WORLD NEWS':<14s}{esc(Ctrl.ALPHA_WHITE)}115"
+        f"{esc(Ctrl.ALPHA_YELLOW)}{'POLITICS':<16s}{esc(Ctrl.ALPHA_WHITE)}118"
+    )
+    p101_rows[21] = pad_ol_payload(
+        f"{esc(Ctrl.ALPHA_YELLOW)}{'SCI-TECH':<14s}{esc(Ctrl.ALPHA_WHITE)}154"
+        f"{esc(Ctrl.ALPHA_YELLOW)}{'UK REGIONS':<16s}{esc(Ctrl.ALPHA_WHITE)}160"
+    )
+    p101_rows[22] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUMMARY 103   NEWSFLASH 150   FIN 200"
+    )
+    p101_rows[23] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "From the BBC News wire  Main Menu 100"
+    )
+    p101_rows[24] = format_fastext_ol24("Top News", "Index 102", "Summary", "Main Index")
+
+    out["P101.tti"] = build_tti(
+        PageSpec(
+            page_number=0x101,
+            description="News Headlines",
+            source_path="P101.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=p101_rows,
+                    fastext=FastextLinks(0x104, 0x102, 0x103, 0x100, 0x8FF, 0x100),
+                )
+            ],
+        )
+    )
+
+    # --- P102 UK/World News Index (2-subpage carousel like NMS newsindex2) ---
+    all_indexed: list[tuple[WireArticle, int]] = (
+        [(s, 104 + i) for i, s in enumerate(uk[:11])]
+        + [(s, 115 + i) for i, s in enumerate(world[:3])]
+        + [(s, 118 + i) for i, s in enumerate(politics[:2])]
+    )
+    p102_subs: list[SubpageSpec] = []
+    for sub_i in range(2):
+        chunk = all_indexed[sub_i * 8 : (sub_i + 1) * 8]
+        r_map: dict[int, str] = {
+            0: format_header_ol0(0x102),
             **mast,
-            4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_line}"),
+            4: format_coloured_text_row(
+                Ctrl.ALPHA_YELLOW, f"UK & WORLD NEWS INDEX              {sub_i + 1}/2"
+            ),
+            5: divider,
+        }
+        rr = 6
+        for item_i, (st, p_num) in enumerate(chunk):
+            if rr >= 21:
+                break
+            col = Ctrl.ALPHA_CYAN if item_i == 0 else Ctrl.ALPHA_WHITE
+            wrapped = wrap_ceefax_text(st.title, width=34)[:2]
+            for li, line_txt in enumerate(wrapped):
+                if rr >= 21:
+                    break
+                if li == len(wrapped) - 1:
+                    r_map[rr] = pad_ol_payload(
+                        f"{esc(col)}{line_txt:<35s}{esc(Ctrl.ALPHA_YELLOW)}{p_num:3d}"
+                    )
+                else:
+                    r_map[rr] = format_coloured_text_row(col, line_txt)
+                rr += 1
+            if rr < 21 and item_i in (1, 4):
+                r_map[rr] = " " * 40
+                rr += 1
+
+        r_map[22] = format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUMMARY 103   FLASH 150   REGIONS 160"
+        )
+        r_map[23] = format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "SCI-TECH 154  FINANCE 200  SPORT 300"
+        )
+        r_map[24] = format_fastext_ol24("Summary", "1st Story", "Regions", "Main Index")
+        p102_subs.append(
+            SubpageSpec(
+                rows=r_map,
+                fastext=FastextLinks(0x103, 0x104, 0x160, 0x100, 0x8FF, 0x100),
+                cycle_seconds=15,
+            )
+        )
+    out["P102.tti"] = build_tti(
+        PageSpec(
+            page_number=0x102,
+            description="UK and World News Index",
+            source_path="P102.tti",
+            subpages=p102_subs,
+        )
+    )
+
+    # --- P103 News Summary Digest ---
+    p103_rows: dict[int, str] = {
+        0: format_header_ol0(0x103),
+        **mast,
+        4: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEWS IN BRIEF   FIVE-MINUTE SUMMARY"),
+        5: divider,
+    }
+    rr = 6
+    for idx, st in enumerate(uk[:5]):
+        if rr >= 21:
+            break
+        first_sent = wrap_ceefax_text(st.paragraphs[0], width=38)[:2]
+        col = Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN
+        for wline in first_sent:
+            if rr >= 21:
+                break
+            p103_rows[rr] = format_coloured_text_row(col, wline)
+            rr += 1
+        if rr < 21:
+            p103_rows[rr] = " " * 40
+            rr += 1
+    p103_rows[22] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "FULL STORIES ON PAGES 104 TO 119"
+    )
+    p103_rows[23] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HEADLINES 101   INDEX 102   MAIN 100"
+    )
+    p103_rows[24] = format_fastext_ol24("1st Page", "Headlines", "World", "Main Index")
+    out["P103.tti"] = build_tti(
+        PageSpec(
+            page_number=0x103,
+            description="News Summary Digest",
+            source_path="P103.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=p103_rows,
+                    fastext=FastextLinks(0x104, 0x101, 0x115, 0x100, 0x8FF, 0x100),
+                )
+            ],
+        )
+    )
+
+    # --- P104..P114 UK/Home Stories (11 pages) ---
+    for i, st in enumerate(uk[:11]):
+        p_dec = 104 + i
+        nxt = 104 + ((i + 1) % 11)
+        out[f"P{p_dec}.tti"] = build_story_page(p_dec, st, nxt)
+
+    # --- P115..P117 World Stories (3 pages) ---
+    for i, st in enumerate(world[:3]):
+        p_dec = 115 + i
+        nxt = 115 + ((i + 1) % 3)
+        out[f"P{p_dec}.tti"] = build_story_page(p_dec, st, nxt)
+
+    # --- P118..P119 Politics Stories (2 pages) ---
+    for i, st in enumerate(politics[:2]):
+        p_dec = 118 + i
+        nxt = 118 + ((i + 1) % 2)
+        out[f"P{p_dec}.tti"] = build_story_page(p_dec, st, nxt)
+
+    # --- P150 Boxed Newsflash (PS,8010 C5 Newsflash + START_BOX 0x0B / END_BOX 0x0A) ---
+    flash_lines = wrap_ceefax_text(f"{lead.headline_35}: {lead.paragraphs[0]}", width=32)[:3]
+    p150_rows: dict[int, str] = {0: format_header_ol0(0x150)}
+    p150_rows[18] = pad_ol_payload(
+        f"  {esc(Ctrl.START_BOX)}{esc(Ctrl.START_BOX)}{esc(Ctrl.ALPHA_RED)}"
+        f"{esc(Ctrl.NEW_BACKGROUND)}{esc(Ctrl.ALPHA_WHITE)} BBC CEEFAX NEWSFLASH 150      "
+        f"{esc(Ctrl.BLACK_BACKGROUND)}{esc(Ctrl.END_BOX)}"
+    )
+    for idx in range(3):
+        txt = (flash_lines[idx] if idx < len(flash_lines) else "").ljust(32)
+        p150_rows[19 + idx] = pad_ol_payload(
+            f"  {esc(Ctrl.START_BOX)}{esc(Ctrl.START_BOX)}{esc(Ctrl.ALPHA_YELLOW)}{txt}"
+            f"{esc(Ctrl.END_BOX)}"
+        )
+    p150_rows[24] = format_fastext_ol24("Top News", "Headlines", "Summary", "Main Index")
+    out["P150.tti"] = build_tti(
+        PageSpec(
+            page_number=0x150,
+            description="In-Vision Boxed Newsflash",
+            source_path="P150.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=p150_rows,
+                    fastext=FastextLinks(0x104, 0x101, 0x103, 0x100, 0x8FF, 0x100),
+                    page_status=0x8010,  # Transmit + C5 Newsflash box flag
+                )
+            ],
+        )
+    )
+
+    # --- P154 Sci-Tech (2-subpage carousel) ---
+    sci_mast = _news_masthead("SCI-TECH")
+    sci_subs: list[SubpageSpec] = []
+    for s_idx, st in enumerate(scitech[:2], start=1):
+        hl_w = wrap_ceefax_text(st.headline_35, width=37)
+        hl_l = hl_w[0] if hl_w else "SCIENCE & TECHNOLOGY"
+        s_rows: dict[int, str] = {
+            0: format_header_ol0(0x154),
+            **sci_mast,
+            4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_l}"),
             5: " " * 40,
             6: divider,
         }
-        r = 7
+        rr = 7
         for p_i, para in enumerate(st.paragraphs[:3]):
             fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
             for wline in wrap_ceefax_text(para, width=38):
-                if r >= 21:
+                if rr >= 20:
                     break
-                s_rows[r] = format_coloured_text_row(fg, wline)
-                r += 1
-            if r < 21:
-                s_rows[r] = " " * 40
-                r += 1
-
+                s_rows[rr] = format_coloured_text_row(fg, wline)
+                rr += 1
+            if rr < 20:
+                s_rows[rr] = " " * 40
+                rr += 1
+        s_rows[21] = pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}SCI-TECH DIGEST{'':20s}{esc(Ctrl.ALPHA_WHITE)}{s_idx}/2"
+        )
         s_rows[22] = format_banner_row(
-            Ctrl.ALPHA_BLUE,
-            Ctrl.ALPHA_YELLOW,
-            f"{st.category:<18s} NEXT STORY {next_dec}",
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "8085 LAB & COMPOSITOR ON PAGE 888"
         )
         s_rows[23] = format_banner_row(
-            Ctrl.ALPHA_BLUE,
-            Ctrl.ALPHA_WHITE,
-            "HEADLINES 101   SPORT 302   MAIN 100",
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HEADLINES 101  FINANCE 200  MAIN 100"
         )
-        s_rows[24] = format_fastext_ol24("Next", "Headlines", "Sport", "Main Index")
-
-        out[f"P{p_dec}.tti"] = build_tti(
-            PageSpec(
-                page_number=p_hex,
-                description=f"News Story {p_dec} - {st.category}",
-                source_path=f"P{p_dec}.tti",
-                subpages=[
-                    SubpageSpec(
-                        rows=s_rows,
-                        fastext=FastextLinks(next_hex, 0x101, 0x302, 0x100, 0x8FF, 0x100),
-                    )
-                ],
+        s_rows[24] = format_fastext_ol24("8085 Lab", "Headlines", "Finance", "Main Index")
+        sci_subs.append(
+            SubpageSpec(
+                rows=s_rows,
+                fastext=FastextLinks(0x888, 0x101, 0x200, 0x100, 0x8FF, 0x100),
             )
         )
+    out["P154.tti"] = build_tti(
+        PageSpec(
+            page_number=0x154,
+            description="Science and Technology Digest",
+            source_path="P154.tti",
+            subpages=sci_subs,
+        )
+    )
+
+    # --- P160 UK Nations & Regions (4-subpage carousel: Scotland, Wales, NI, England) ---
+    reg_subs: list[SubpageSpec] = []
+    for s_idx, st in enumerate(regions[:4], start=1):
+        r_rows: dict[int, str] = {
+            0: format_header_ol0(0x160),
+            **mast,
+            4: pad_ol_payload(
+                f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}"
+                f"{st.category} NEWS"
+            ),
+            5: " " * 40,
+            6: divider,
+        }
+        rr = 7
+        for p_i, para in enumerate(st.paragraphs[:3]):
+            fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
+            for wline in wrap_ceefax_text(para, width=38)[:4]:
+                if rr >= 20:
+                    break
+                r_rows[rr] = format_coloured_text_row(fg, wline)
+                rr += 1
+            if rr < 20:
+                r_rows[rr] = " " * 40
+                rr += 1
+        r_rows[21] = pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}UK NATIONS & REGIONS{'':15s}{esc(Ctrl.ALPHA_WHITE)}{s_idx}/4"
+        )
+        r_rows[22] = format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SCOTLAND 1  WALES 2  N.IRE 3  ENG 4"
+        )
+        r_rows[23] = format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "WEATHER MAP 401   MAIN HEADLINES 101"
+        )
+        r_rows[24] = format_fastext_ol24("News 101", "Weather", "Sport", "Main Index")
+        reg_subs.append(
+            SubpageSpec(
+                rows=r_rows,
+                fastext=FastextLinks(0x101, 0x401, 0x302, 0x100, 0x8FF, 0x100),
+            )
+        )
+    out["P160.tti"] = build_tti(
+        PageSpec(
+            page_number=0x160,
+            description="UK Regional News Carousel",
+            source_path="P160.tti",
+            subpages=reg_subs,
+        )
+    )
 
     return out

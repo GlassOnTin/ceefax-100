@@ -1,7 +1,7 @@
 /**
- * Broadcast carousel controller: manages loaded `.tti` pages, green Row 0
- * page-hunt rolling counter (~1.1 s), live Europe/London clock, and 18-second
- * automatic subpage cycling.
+ * Broadcast VBI carousel controller: simulates a realistic 50 Hz PAL VBI
+ * magazine ring across all 62 `.tti` pages (`P100` priority-interleaved),
+ * ticks the Europe/London broadcast clock, and manages 15-18s subpage cycling.
  */
 
 export interface ManifestEntry {
@@ -32,8 +32,22 @@ const UK_MONTHS = [
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ] as const;
 
+export function parsePageFromHash(hash: string): string | null {
+  const clean = hash.replace(/^#/, "").trim();
+  if (/^[1-8][0-9]{2}$/.test(clean)) {
+    return clean.toUpperCase();
+  }
+  // Support NMS-style `#page=302` or `#id=...:page=302`
+  for (const part of clean.split(":")) {
+    const [k, v] = part.split("=");
+    if (k === "page" && v && /^[1-8][0-9]{2}$/.test(v)) {
+      return v.toUpperCase();
+    }
+  }
+  return null;
+}
+
 export function formatUkBroadcastClock(now: Date = new Date()): { date10: string; clock8: string } {
-  // Format in Europe/London local broadcast time
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
     weekday: "short",
@@ -66,6 +80,9 @@ export function formatUkBroadcastClock(now: Date = new Date()): { date10: string
 export class CarouselController {
   private pages = new Map<string, string>();
   private orderedNumbers: string[] = [];
+  private vbiRing: string[] = [];
+  private vbiCursor = 0;
+
   private activePage = "100";
   private subpageIndex = 0;
   private subpageCount = 1;
@@ -75,8 +92,7 @@ export class CarouselController {
   private digitBuffer = "";
   private huntingTarget: string | null = null;
   private huntStartMs = 0;
-  private huntDurationMs = 950;
-  private rollingCounter = 100;
+  private huntDurationMs = 550;
 
   public hold = false;
   public reveal = false;
@@ -103,9 +119,18 @@ export class CarouselController {
   }
 
   private rebuildOrder(): void {
-    this.orderedNumbers = Array.from(this.pages.keys()).sort((a, b) =>
-      parseInt(a, 16) - parseInt(b, 16),
+    this.orderedNumbers = Array.from(this.pages.keys()).sort(
+      (a, b) => parseInt(a, 16) - parseInt(b, 16),
     );
+    // Build priority-interleaved VBI transmission ring (P100 transmitted every 10 pages,
+    // matching real BBC Ceefax Magazine 1 priority so Index locks almost immediately!)
+    this.vbiRing = [];
+    this.orderedNumbers.forEach((pg, idx) => {
+      if (idx > 0 && idx % 10 === 0 && this.pages.has("100")) {
+        this.vbiRing.push("100");
+      }
+      this.vbiRing.push(pg);
+    });
   }
 
   upsertPageTti(pageCode: string, ttiContent: string): void {
@@ -119,6 +144,10 @@ export class CarouselController {
 
   hasPage(pageCode: string): boolean {
     return this.pages.has(pageCode.toUpperCase());
+  }
+
+  getPageCount(): number {
+    return this.pages.size;
   }
 
   getActivePage(): string {
@@ -140,13 +169,11 @@ export class CarouselController {
     this.lastSubpageAdvanceMs = performance.now();
   }
 
-  /** Push a single keypad digit (`0`..`9`); triggers page hunt when 3 digits are entered. */
   pushDigit(digit: string): { completedTarget: string | null; validStart: boolean } {
     if (!/^[0-9]$/.test(digit)) {
       return { completedTarget: null, validStart: false };
     }
     if (this.digitBuffer.length === 0 && (digit === "0" || digit === "9")) {
-      // Teletext magazines are 1..8 only
       return { completedTarget: null, validStart: false };
     }
     this.digitBuffer += digit;
@@ -159,11 +186,7 @@ export class CarouselController {
     return { completedTarget: null, validStart: true };
   }
 
-  clearDigits(): void {
-    this.digitBuffer = "";
-  }
-
-  startHunt(targetPage: string, durationMs = 950): void {
+  startHunt(targetPage: string, overrideMs?: number): void {
     const clean = targetPage.toUpperCase();
     if (clean === "8FF" || clean === "000") {
       return;
@@ -171,8 +194,29 @@ export class CarouselController {
     this.digitBuffer = "";
     this.huntingTarget = clean;
     this.huntStartMs = performance.now();
-    this.huntDurationMs = durationMs;
-    this.rollingCounter = parseInt(this.activePage, 10) || 100;
+
+    if (overrideMs !== undefined) {
+      this.huntDurationMs = overrideMs;
+      return;
+    }
+
+    // Realistic VBI distance timing: P100 locks in ~180ms; nearby pages in ~240-720ms;
+    // missing pages sweep a full ~1.1s carousel revolution before reporting missing.
+    if (clean === "100") {
+      this.huntDurationMs = 180;
+    } else if (!this.pages.has(clean)) {
+      this.huntDurationMs = 1050;
+    } else {
+      const len = Math.max(1, this.vbiRing.length);
+      let steps = 1;
+      for (let i = 1; i <= len; i++) {
+        if (this.vbiRing[(this.vbiCursor + i) % len] === clean) {
+          steps = i;
+          break;
+        }
+      }
+      this.huntDurationMs = Math.min(780, Math.max(210, steps * 14));
+    }
   }
 
   stepAdjacentPage(delta: 1 | -1): string {
@@ -185,7 +229,7 @@ export class CarouselController {
         ? 0
         : (idx + delta + this.orderedNumbers.length) % this.orderedNumbers.length;
     const target = this.orderedNumbers[nextIdx];
-    this.startHunt(target, 420);
+    this.startHunt(target, 260);
     return target;
   }
 
@@ -209,10 +253,6 @@ export class CarouselController {
     return this.reveal;
   }
 
-  /**
-   * Advance carousel timers on each animation frame.
-   * Returns `{ lockedPage, subpageAdvanced }` when state transitions occur.
-   */
   tick(nowMs: number): {
     lockedPage: string | null;
     missingTarget: string | null;
@@ -223,10 +263,12 @@ export class CarouselController {
     let missingTarget: string | null = null;
     let subpageAdvanced = false;
 
+    if (this.vbiRing.length > 0) {
+      this.vbiCursor = (this.vbiCursor + 2) % this.vbiRing.length;
+    }
+
     if (this.huntingTarget !== null) {
       const elapsed = nowMs - this.huntStartMs;
-      this.rollingCounter = ((this.rollingCounter - 97) % 799) + 100;
-
       if (elapsed >= this.huntDurationMs) {
         const target = this.huntingTarget;
         this.huntingTarget = null;
@@ -256,9 +298,12 @@ export class CarouselController {
       left8 = `P${partial}   `;
       huntingGreen = true;
     } else if (this.huntingTarget !== null) {
-      const roll = String(this.rollingCounter).padStart(3, "0").slice(0, 3);
+      const passing =
+        this.vbiRing.length > 0
+          ? this.vbiRing[this.vbiCursor % this.vbiRing.length]
+          : this.activePage;
       left8 = `P${this.huntingTarget}   `;
-      pageLabel3 = roll;
+      pageLabel3 = passing;
       huntingGreen = true;
     } else if (this.hold) {
       left8 = "  HOLD  ";

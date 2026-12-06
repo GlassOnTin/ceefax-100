@@ -24,7 +24,29 @@ pub struct LiveWeatherPayload {
     pub manchester: i16,
     pub cardiff: i16,
     pub london: i16,
+    #[serde(default)]
+    pub min_inverness: Option<i16>,
+    #[serde(default)]
+    pub min_edinburgh: Option<i16>,
+    #[serde(default)]
+    pub min_belfast: Option<i16>,
+    #[serde(default)]
+    pub min_manchester: Option<i16>,
+    #[serde(default)]
+    pub min_cardiff: Option<i16>,
+    #[serde(default)]
+    pub min_london: Option<i16>,
     pub summary: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct LiveScoreItem {
+    pub competition: String,
+    pub home: String,
+    pub away: String,
+    pub score: String,
+    pub status: String,
+    pub scorers: String,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -202,12 +224,13 @@ pub fn generate_news_tti_from_json(json_str: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// Patch the 6 fixed UK regional temperature coordinates + summary line on `P401.tti`.
+/// Patch the 6 fixed UK regional temperature coordinates across Subpage 1 (Day)
+/// and optional Subpage 2 (Night) on `P401.tti`.
 pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<String, String> {
     let w: LiveWeatherPayload =
         serde_json::from_str(json_str).map_err(|e| format!("Invalid weather JSON: {e}"))?;
 
-    let slots: [(usize, usize, i16); 6] = [
+    let day_slots: [(usize, usize, i16); 6] = [
         (5, 19, w.inverness),
         (9, 22, w.edinburgh),
         (12, 13, w.belfast),
@@ -215,21 +238,35 @@ pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<St
         (18, 20, w.cardiff),
         (19, 28, w.london),
     ];
+    let night_slots: [(usize, usize, i16); 6] = [
+        (5, 19, w.min_inverness.unwrap_or(w.inverness - 3)),
+        (9, 22, w.min_edinburgh.unwrap_or(w.edinburgh - 3)),
+        (12, 13, w.min_belfast.unwrap_or(w.belfast - 2)),
+        (14, 24, w.min_manchester.unwrap_or(w.manchester - 3)),
+        (18, 20, w.min_cardiff.unwrap_or(w.cardiff - 2)),
+        (19, 28, w.min_london.unwrap_or(w.london - 3)),
+    ];
 
+    let mut subpage_counter = 0usize;
     let mut out_lines: Vec<String> = Vec::new();
     for raw_line in template_tti.lines() {
         let line = raw_line.trim_end_matches('\r');
+        if line.starts_with("PN,") {
+            subpage_counter += 1;
+        }
+        let active_slots = if subpage_counter >= 2 { &night_slots } else { &day_slots };
+
         if let Some(rest) = line.strip_prefix("OL,") {
             if let Some((row_str, payload)) = rest.split_once(',') {
                 if let Ok(row_num) = row_str.parse::<usize>() {
-                    if row_num == 21 && !w.summary.trim().is_empty() {
+                    if row_num == 21 && subpage_counter <= 1 && !w.summary.trim().is_empty() {
                         let summary_wrapped = wrap_words_38(&w.summary, 38);
                         if let Some(first) = summary_wrapped.first() {
                             out_lines.push(format!("OL,21,{}", make_row_with_colour(0x06, first)));
                             continue;
                         }
                     }
-                    let matching: Vec<(usize, i16)> = slots
+                    let matching: Vec<(usize, i16)> = active_slots
                         .iter()
                         .filter(|(r, _, _)| *r == row_num)
                         .map(|(_, c, t)| (*c, *t))
@@ -253,6 +290,92 @@ pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<St
     }
 
     let rendered = out_lines.join("\n") + "\n";
+    parse_tti(&rendered)?;
+    Ok(rendered)
+}
+
+/// Compile live ESPN scoreboard matches JSON into `P316.tti` multi-subpage scoreboard.
+pub fn generate_scores_tti_from_json(json_str: &str) -> Result<String, String> {
+    let matches: Vec<LiveScoreItem> =
+        serde_json::from_str(json_str).map_err(|e| format!("Invalid scores JSON: {e}"))?;
+    if matches.is_empty() {
+        return Err("Empty matches array".to_string());
+    }
+
+    let mut lines: Vec<String> = vec![
+        "DE,Live Football Scoreboard".to_string(),
+        "DS,browser-live".to_string(),
+        "SP,P316.tti".to_string(),
+    ];
+    let divider = format!("\x1bR\x1bZ{}", ",".repeat(38));
+    let chunks: Vec<&[LiveScoreItem]> = matches.chunks(5).take(3).collect();
+    let total = chunks.len();
+
+    for (idx, chunk) in chunks.iter().enumerate() {
+        let sub_i = idx + 1;
+        let ss = if total == 1 { 0 } else { sub_i };
+        let sc = if total == 1 {
+            "0000".to_string()
+        } else {
+            format!("000{sub_i}")
+        };
+        lines.push(format!("PN,316{ss:02}"));
+        lines.push(format!("SC,{sc}"));
+        lines.push("PS,8000".to_string());
+        lines.push("CT,15,T".to_string());
+        lines.push("RE,0".to_string());
+        lines.push("OL,0,  P316  CEEFAX 1 316 Sun 06 Dec\x1bC16:05/42".to_string());
+        lines.push("OL,1,\x1bWj#3kj#3kj#3k\x1bT\x1b]\x1bR h<h<|h<|(|$|l4|l4| |   ".to_string());
+        lines.push("OL,2,\x1bWj $kj $kj 'k\x1bT\x1b]\x1bR j7ju\x7fju\x7f \x7f \x7f{4\x7fk5\x7f0\x7f0  ".to_string());
+        lines.push("OL,3,\x1bW\"###\"###\"###\x1bT///-.-,,-,,/,/,,.,-.,.,.//".to_string());
+        lines.push(format!(
+            "OL,4,{}",
+            make_row_with_colour(
+                0x03,
+                &format!("{:<32} {sub_i}/{total}", sanitize_uk_ascii(&chunk[0].competition))
+            )
+        ));
+        lines.push(format!("OL,5,{divider}"));
+
+        let mut r = 6usize;
+        for m in *chunk {
+            if r >= 21 {
+                break;
+            }
+            let main_line = format!(
+                "{:<14} {:^5} {:<13} {:>4}",
+                sanitize_uk_ascii(&m.home).chars().take(14).collect::<String>(),
+                sanitize_uk_ascii(&m.score).chars().take(5).collect::<String>(),
+                sanitize_uk_ascii(&m.away).chars().take(13).collect::<String>(),
+                sanitize_uk_ascii(&m.status).chars().take(4).collect::<String>(),
+            );
+            lines.push(format!("OL,{r},{}", make_row_with_colour(0x07, &main_line)));
+            r += 1;
+            if !m.scorers.trim().is_empty() && r < 21 {
+                lines.push(format!("OL,{r},{}", make_row_with_colour(0x06, &m.scorers)));
+                r += 1;
+            }
+            if r < 21 {
+                lines.push(format!("OL,{r},{}", " ".repeat(COLS)));
+                r += 1;
+            }
+        }
+        lines.push(format!(
+            "OL,22,{}",
+            make_banner_row(4, 3, "LEAGUE TABLES 324   POOLS CHECK 339")
+        ));
+        lines.push(format!(
+            "OL,23,{}",
+            make_banner_row(4, 7, "LIVE SCOREBOARD   HEADLINES 302")
+        ));
+        lines.push(format!(
+            "OL,24,{}",
+            make_fastext_row("Football", "Tables", "Pools", "Main Index")
+        ));
+        lines.push("FL,302,324,339,100,8FF,100".to_string());
+    }
+
+    let rendered = lines.join("\n") + "\n";
     parse_tti(&rendered)?;
     Ok(rendered)
 }

@@ -2,22 +2,24 @@
  * BBC Ceefax 100 — Main Frontend Entry.
  *
  * Connects the Rust/WebAssembly teletext + Intel 8085A engine (`CeefaxEngine`)
- * to the 4:3 CRT SAA5050 canvas, remote control handset, Web Audio synth, and
- * progressive-enhancement live refresh / Chrome Built-in AI sub-editor.
+ * to the 4:3 CRT SAA5050 canvas, In-Vision BBC1 Test Card & Clock (`MIX` / `P150`),
+ * remote handset, Web Audio synth, and automatic live CORS feed sync.
  */
 
 import initWasm, {
   CeefaxEngine,
   compileLiveHoroscopesTti,
   compileLiveNewsTti,
+  compileLiveScoresTti,
   compileLiveWeatherTti,
 } from "./wasm-pkg/ceefax_wasm_core.js";
 import { AudioSynth } from "./audioSynth";
-import { CarouselController } from "./carousel";
+import { CarouselController, parsePageFromHash } from "./carousel";
 import {
   composeLocalAiHoroscopesJson,
   composeLocalAiNewsJson,
   detectChromeLocalAi,
+  fetchLiveEspnScoresJson,
   fetchLiveUkWeatherJson,
 } from "./chromeLiveAi";
 import { CrtRenderer } from "./crtRenderer";
@@ -28,6 +30,7 @@ interface LoadedPageMeta {
   description: string;
   subpageCount: number;
   cycleSeconds: number;
+  pageStatus: number;
   fastext: string[];
 }
 
@@ -59,10 +62,14 @@ async function bootstrap(): Promise<void> {
   const crtGlass = el<HTMLDivElement>("crt-glass");
   const remoteLcd = el<HTMLDivElement>("remote-lcd");
 
+  const ledPower = el<HTMLSpanElement>("led-power");
+  const ledMix = el<HTMLSpanElement>("led-mix");
   const ledHold = el<HTMLSpanElement>("led-hold");
   const ledReveal = el<HTMLSpanElement>("led-reveal");
   const led8085 = el<HTMLSpanElement>("led-8085");
 
+  const btnMix = el<HTMLButtonElement>("btn-mix");
+  const btnFlash150 = el<HTMLButtonElement>("btn-flash150");
   const btnHold = el<HTMLButtonElement>("btn-hold");
   const btnReveal = el<HTMLButtonElement>("btn-reveal");
   const btnMusic = el<HTMLButtonElement>("btn-music");
@@ -88,17 +95,19 @@ async function bootstrap(): Promise<void> {
   const carousel = new CarouselController();
   const audio = new AudioSynth();
 
-  // Load Bedstead CC0 font, WASM binary, and VBIT2 /pages carousel in parallel
   await Promise.all([renderer.loadBedsteadFont(), initWasm()]);
   const engine = new CeefaxEngine();
   await carousel.loadInitialCarousel("./pages");
 
-  // Support deep-linking via URL hash e.g. #302, #401, #888
-  const hashPage = window.location.hash.replace("#", "").toUpperCase();
-  const initialPage =
-    /^[1-8][0-9]{2}$/.test(hashPage) && carousel.hasPage(hashPage) ? hashPage : "100";
+  const hashPage = parsePageFromHash(window.location.hash);
+  const initialPage = hashPage && carousel.hasPage(hashPage) ? hashPage : "100";
 
   let slowBusReplay = false;
+  let mixMode = false;
+  let currentBoxedMode = false;
+  let tvPoweredOn = true;
+  let staticUntilMs = performance.now() + 180; // Subtle initial RF lock snow
+  let powerOffAtMs = 0;
 
   function mountPageIntoWasm(pageCode: string): void {
     const tti = carousel.getPageTti(pageCode);
@@ -108,17 +117,26 @@ async function bootstrap(): Promise<void> {
     const metaJson = engine.loadTti(tti);
     const meta = JSON.parse(metaJson) as LoadedPageMeta;
     carousel.setLoadedPageMeta(meta.subpageCount, meta.cycleSeconds);
+    // C5 (0x0010 Newsflash) or C6 (0x0020 Subtitle) activates boxed in-vision cutout!
+    currentBoxedMode = (meta.pageStatus & 0x0030) !== 0;
     document.title = `BBC CEEFAX 1 — P${pageCode} ${meta.description}`;
-    window.history.replaceState(null, "", `#${pageCode}`);
+    window.history.replaceState(null, "", `#page=${pageCode}`);
     updateStatusIndicators();
   }
 
   function updateStatusIndicators(): void {
+    ledPower.classList.toggle("active", tvPoweredOn);
+    ledMix.classList.toggle("active", mixMode || currentBoxedMode);
+    btnMix.classList.toggle("active", mixMode);
     ledHold.classList.toggle("active", carousel.hold);
     btnHold.classList.toggle("active", carousel.hold);
     ledReveal.classList.toggle("active", carousel.reveal);
     btnReveal.classList.toggle("active", carousel.reveal);
 
+    if (!tvPoweredOn) {
+      remoteLcd.textContent = "STANDBY";
+      return;
+    }
     const p = carousel.getActivePage();
     const subIdx = carousel.getSubpageIndex() + 1;
     const subTot = carousel.getSubpageCount();
@@ -142,13 +160,20 @@ async function bootstrap(): Promise<void> {
     el("reg-frames").textContent = String(t.frames_transferred);
   }
 
-  // Initial page load
   if (initialPage !== "100") {
     carousel.startHunt(initialPage, 10);
   }
   mountPageIntoWasm(initialPage);
 
+  window.addEventListener("hashchange", () => {
+    const target = parsePageFromHash(window.location.hash);
+    if (target && target !== carousel.getActivePage() && carousel.hasPage(target)) {
+      carousel.startHunt(target);
+    }
+  });
+
   function triggerFastext(slot: 0 | 1 | 2 | 3): void {
+    if (!tvPoweredOn) return;
     const links = JSON.parse(
       engine.getSubpageFastext(carousel.getSubpageIndex()),
     ) as string[];
@@ -162,6 +187,23 @@ async function bootstrap(): Promise<void> {
   }
 
   function handleRemote(action: RemoteAction): void {
+    if (action.type === "power") {
+      tvPoweredOn = !tvPoweredOn;
+      if (tvPoweredOn) {
+        staticUntilMs = performance.now() + 260;
+        audio.playBeep(1046.5, 0.04);
+      } else {
+        powerOffAtMs = performance.now();
+        audio.playBeep(330, 0.06);
+      }
+      updateStatusIndicators();
+      return;
+    }
+
+    if (!tvPoweredOn) {
+      return;
+    }
+
     switch (action.type) {
       case "digit": {
         const res = carousel.pushDigit(action.digit);
@@ -181,6 +223,11 @@ async function bootstrap(): Promise<void> {
       case "tribute":
         audio.playBeep(1318.5, 0.04);
         carousel.startHunt("888");
+        break;
+      case "mix":
+        mixMode = !mixMode;
+        audio.playBeep(880, 0.035);
+        updateStatusIndicators();
         break;
       case "hold":
         carousel.toggleHold();
@@ -231,8 +278,14 @@ async function bootstrap(): Promise<void> {
 
   bindRemoteControls(document, handleRemote);
 
-  // Allow clicking Fastext labels or 3-digit page numbers directly on the CRT glass!
+  btnFlash150.addEventListener("click", () => {
+    if (!tvPoweredOn) return;
+    audio.playBeep(1318.5, 0.04);
+    carousel.startHunt("150");
+  });
+
   canvas.addEventListener("click", (ev) => {
+    if (!tvPoweredOn) return;
     const hit = renderer.hitTest(ev.clientX, ev.clientY);
     if (!hit) {
       return;
@@ -245,12 +298,11 @@ async function bootstrap(): Promise<void> {
         carousel.startHunt(hit.page);
       } else {
         audio.playBeep(220, 0.08);
-        liveStatus.textContent = `Page ${hit.page} is not in carousel (try 100-110, 302, 316, 324, 339, 401, 550, 888).`;
+        liveStatus.textContent = `Page ${hit.page} is not in broadcast (${carousel.getPageCount()} pages online; see 199 A-Z).`;
       }
     }
   });
 
-  // Bezel toggles
   btnCrtFx.addEventListener("click", () => {
     const enabled = crtGlass.classList.toggle("crt-fx-on");
     btnCrtFx.classList.toggle("active", enabled);
@@ -285,7 +337,41 @@ async function bootstrap(): Promise<void> {
     audio.playBeep(1318.5, 0.03);
   });
 
-  // Progressive-enhancement Chrome Built-in AI & Live Open-Meteo setup
+  // Automatic silent background live CORS refresh on startup (Open-Meteo Weather + ESPN Scores)
+  async function autoSyncLiveCorsFeeds(): Promise<void> {
+    try {
+      const p401Tpl = carousel.getPageTti("401");
+      if (p401Tpl) {
+        const wJson = await fetchLiveUkWeatherJson();
+        const fresh401 = compileLiveWeatherTti(p401Tpl, wJson);
+        carousel.upsertPageTti("401", fresh401);
+        if (carousel.getActivePage() === "401") {
+          mountPageIntoWasm("401");
+        }
+      }
+    } catch {
+      // Retain GitHub Actions P401 snapshot if offline
+    }
+
+    try {
+      const scoresJson = await fetchLiveEspnScoresJson();
+      if (scoresJson) {
+        const fresh316 = compileLiveScoresTti(scoresJson);
+        carousel.upsertPageTti("316", fresh316);
+        if (carousel.getActivePage() === "316") {
+          mountPageIntoWasm("316");
+        }
+      }
+    } catch {
+      // Retain GitHub Actions P316 snapshot if offline
+    }
+  }
+
+  window.setTimeout(() => {
+    void autoSyncLiveCorsFeeds();
+  }, 600);
+
+  // Detect Chrome Built-in AI (`LanguageModel`)
   void (async () => {
     const avail = await detectChromeLocalAi();
     if (avail === "available" || avail === "downloadable" || avail === "downloading") {
@@ -297,26 +383,22 @@ async function bootstrap(): Promise<void> {
       btnRegenHoroscopes.hidden = false;
       liveComposeBox.hidden = false;
     } else {
-      aiBadge.textContent = "Open-Meteo Live Ready (Chrome AI not enabled)";
+      aiBadge.textContent = `${carousel.getPageCount()} pages + Live Weather/Scores synced`;
     }
   })();
 
   btnRefreshWeather.addEventListener("click", async () => {
     const p401Tpl = carousel.getPageTti("401");
-    if (!p401Tpl) {
-      return;
-    }
+    if (!p401Tpl) return;
     btnRefreshWeather.disabled = true;
-    liveStatus.textContent = "Fetching live UK temperatures from Open-Meteo...";
+    liveStatus.textContent = "Refreshing live UK weather + football scores...";
     try {
-      const weatherJson = await fetchLiveUkWeatherJson();
-      const updatedTti = compileLiveWeatherTti(p401Tpl, weatherJson);
-      carousel.upsertPageTti("401", updatedTti);
-      carousel.startHunt("401", 350);
-      liveStatus.textContent = "Updated Page 401 live via Open-Meteo + WASM TTI compiler.";
+      await autoSyncLiveCorsFeeds();
+      carousel.startHunt("401", 300);
+      liveStatus.textContent = "Synced live UK weather (P401) and match scores (P316).";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
-      liveStatus.textContent = `Weather refresh failed: ${(err as Error).message}`;
+      liveStatus.textContent = `Refresh failed: ${(err as Error).message}`;
     } finally {
       btnRefreshWeather.disabled = false;
     }
@@ -331,7 +413,7 @@ async function bootstrap(): Promise<void> {
       });
       const tti = compileLiveHoroscopesTti(json);
       carousel.upsertPageTti("550", tti);
-      carousel.startHunt("550", 350);
+      carousel.startHunt("550", 300);
       liveStatus.textContent = "Regenerated Page 550 (12 signs) on-device.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
@@ -355,7 +437,7 @@ async function bootstrap(): Promise<void> {
       });
       const tti = compileLiveNewsTti(json);
       carousel.upsertPageTti("109", tti);
-      carousel.startHunt("109", 350);
+      carousel.startHunt("109", 300);
       liveStatus.textContent = "Published custom story onto Page 109 locally.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
@@ -365,7 +447,6 @@ async function bootstrap(): Promise<void> {
     }
   });
 
-  // Main 30 Hz PAL Teletext VBI refresh loop
   let lastPaintMs = 0;
   function frameLoop(nowMs: number): void {
     requestAnimationFrame(frameLoop);
@@ -374,6 +455,28 @@ async function bootstrap(): Promise<void> {
     }
     lastPaintMs = nowMs;
 
+    if (!tvPoweredOn) {
+      const prog = Math.min(1, (nowMs - powerOffAtMs) / 260);
+      renderer.render(new Uint8Array(25 * 40 * 8), {
+        flashVisible: true,
+        mixMode: false,
+        boxedPageMode: false,
+        powerState: "off",
+        powerAnimProgress: prog,
+      });
+      return;
+    }
+
+    if (nowMs < staticUntilMs) {
+      renderer.render(new Uint8Array(25 * 40 * 8), {
+        flashVisible: true,
+        mixMode: false,
+        boxedPageMode: false,
+        powerState: "static",
+      });
+      return;
+    }
+
     const tick = carousel.tick(nowMs);
     if (tick.lockedPage) {
       mountPageIntoWasm(tick.lockedPage);
@@ -381,14 +484,13 @@ async function bootstrap(): Promise<void> {
     } else if (tick.missingTarget) {
       audio.playBeep(220, 0.09);
       remoteLcd.textContent = `NO P${tick.missingTarget}`;
-      liveStatus.textContent = `Page ${tick.missingTarget} not in broadcast carousel.`;
+      liveStatus.textContent = `Page ${tick.missingTarget} not in broadcast (see P199 A-Z).`;
     } else if (tick.subpageAdvanced) {
       engine.stageSubpageOn8085(carousel.getSubpageIndex());
       updateStatusIndicators();
     }
 
     if (slowBusReplay) {
-      // 9 instructions per byte * ~48 bytes/frame = ~432 instructions/frame (~20 frames = 0.65s live scan-in!)
       const done = engine.step8085(432);
       if (done) {
         slowBusReplay = false;
@@ -405,8 +507,12 @@ async function bootstrap(): Promise<void> {
       carousel.reveal,
       !slowBusReplay,
     );
-    const flashVisible = (nowMs % 1000) < 750;
-    renderer.render(packed, flashVisible);
+    renderer.render(packed, {
+      flashVisible: (nowMs % 1000) < 750,
+      mixMode,
+      boxedPageMode: currentBoxedMode,
+      powerState: "on",
+    });
     update8085Readout();
   }
 

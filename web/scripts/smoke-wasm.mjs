@@ -13,6 +13,7 @@ import {
   compileLiveWeatherTti,
   compileLiveNewsTti,
   compileLiveHoroscopesTti,
+  compileLiveScoresTti,
 } from "../src/wasm-pkg/ceefax_wasm_core.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,7 @@ const pagesDir = resolve(here, "../../pages");
 const manifest = JSON.parse(
   readFileSync(resolve(pagesDir, "manifest.json"), "utf8"),
 );
-assert(manifest.pages.length >= 20, "Expected full 23-page broadcast carousel");
+assert(manifest.pages.length >= 60, "Expected full >=60-page broadcast carousel");
 
 const engine = new CeefaxEngine();
 for (const entry of manifest.pages) {
@@ -68,7 +69,7 @@ const liveWeatherTti = compileLiveWeatherTti(
     summary: "Clear spells overnight.",
   }),
 );
-assert(liveWeatherTti.includes("PN,40100"));
+assert(liveWeatherTti.includes("PN,40101") && liveWeatherTti.includes("PN,40102"));
 
 const liveNewsTti = compileLiveNewsTti(
   JSON.stringify({
@@ -97,6 +98,20 @@ const liveStarsTti = compileLiveHoroscopesTti(
   }),
 );
 assert(liveStarsTti.includes("PN,55000"));
+
+const liveScoresTti = compileLiveScoresTti(
+  JSON.stringify([
+    {
+      competition: "PREMIER LEAGUE",
+      home: "Everton",
+      away: "Fulham",
+      score: "2-2",
+      status: "FT",
+      scorers: "Barry 19           Larsson 22",
+    },
+  ]),
+);
+assert(liveScoresTti.includes("PN,31600"));
 
 console.log(
   `WASM smoke OK: verified ${manifest.pages.length} pages (${tel.frames_transferred} subpage frames, ${tel.t_states.toLocaleString()} 8085 T-states).`,

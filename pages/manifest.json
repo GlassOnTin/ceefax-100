@@ -1,13 +1,13 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-06T19:02:32Z",
-  "page_count": 23,
+  "generated_at": "2026-12-06T19:42:31Z",
+  "page_count": 62,
   "pages": [
     {
       "page": "100",
       "file": "P100.tti",
-      "description": "Ceefax Main Index",
-      "subpages": 1,
+      "description": "Ceefax Main Index Carousel",
+      "subpages": 6,
       "fastext": [
         "101",
         "302",
@@ -18,119 +18,263 @@
     {
       "page": "101",
       "file": "P101.tti",
-      "description": "News Headlines Index",
+      "description": "News Headlines",
       "subpages": 1,
       "fastext": [
+        "104",
         "102",
-        "302",
-        "401",
+        "103",
         "100"
       ]
     },
     {
       "page": "102",
       "file": "P102.tti",
-      "description": "News Story 102 - ECONOMY",
-      "subpages": 1,
+      "description": "UK and World News Index",
+      "subpages": 2,
       "fastext": [
         "103",
-        "101",
-        "302",
+        "104",
+        "160",
         "100"
       ]
     },
     {
       "page": "103",
       "file": "P103.tti",
-      "description": "News Story 103 - POLITICS",
+      "description": "News Summary Digest",
       "subpages": 1,
       "fastext": [
         "104",
         "101",
-        "302",
+        "115",
         "100"
       ]
     },
     {
       "page": "104",
       "file": "P104.tti",
-      "description": "News Story 104 - SCI-TECH",
+      "description": "HOME NEWS - 104",
       "subpages": 1,
       "fastext": [
         "105",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "105",
       "file": "P105.tti",
-      "description": "News Story 105 - HOME NEWS",
+      "description": "HOME NEWS - 105",
       "subpages": 1,
       "fastext": [
         "106",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "106",
       "file": "P106.tti",
-      "description": "News Story 106 - HOME NEWS",
+      "description": "HOME NEWS - 106",
       "subpages": 1,
       "fastext": [
         "107",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "107",
       "file": "P107.tti",
-      "description": "News Story 107 - POLITICS",
+      "description": "HOME NEWS - 107",
       "subpages": 1,
       "fastext": [
         "108",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "108",
       "file": "P108.tti",
-      "description": "News Story 108 - HOME NEWS",
+      "description": "HOME NEWS - 108",
       "subpages": 1,
       "fastext": [
         "109",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "109",
       "file": "P109.tti",
-      "description": "News Story 109 - WORLD",
+      "description": "HOME NEWS - 109",
       "subpages": 1,
       "fastext": [
         "110",
         "101",
-        "302",
+        "103",
         "100"
       ]
     },
     {
       "page": "110",
       "file": "P110.tti",
-      "description": "News Story 110 - ECONOMY",
+      "description": "HOME NEWS - 110",
       "subpages": 1,
       "fastext": [
-        "102",
+        "111",
         "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "111",
+      "file": "P111.tti",
+      "description": "HOME NEWS - 111",
+      "subpages": 1,
+      "fastext": [
+        "112",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "112",
+      "file": "P112.tti",
+      "description": "HOME NEWS - 112",
+      "subpages": 1,
+      "fastext": [
+        "113",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "113",
+      "file": "P113.tti",
+      "description": "HOME NEWS - 113",
+      "subpages": 1,
+      "fastext": [
+        "114",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "114",
+      "file": "P114.tti",
+      "description": "HOME NEWS - 114",
+      "subpages": 1,
+      "fastext": [
+        "104",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "115",
+      "file": "P115.tti",
+      "description": "WORLD NEWS - 115",
+      "subpages": 1,
+      "fastext": [
+        "116",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "116",
+      "file": "P116.tti",
+      "description": "WORLD NEWS - 116",
+      "subpages": 1,
+      "fastext": [
+        "117",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "117",
+      "file": "P117.tti",
+      "description": "WORLD NEWS - 117",
+      "subpages": 1,
+      "fastext": [
+        "115",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "118",
+      "file": "P118.tti",
+      "description": "POLITICS - 118",
+      "subpages": 1,
+      "fastext": [
+        "119",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "119",
+      "file": "P119.tti",
+      "description": "POLITICS - 119",
+      "subpages": 1,
+      "fastext": [
+        "118",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "150",
+      "file": "P150.tti",
+      "description": "In-Vision Boxed Newsflash",
+      "subpages": 1,
+      "fastext": [
+        "104",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "154",
+      "file": "P154.tti",
+      "description": "Science and Technology Digest",
+      "subpages": 2,
+      "fastext": [
+        "888",
+        "101",
+        "200",
+        "100"
+      ]
+    },
+    {
+      "page": "160",
+      "file": "P160.tti",
+      "description": "UK Regional News Carousel",
+      "subpages": 4,
+      "fastext": [
+        "101",
+        "401",
         "302",
         "100"
       ]
@@ -139,12 +283,72 @@
       "page": "199",
       "file": "P199.tti",
       "description": "A-Z Page Directory",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "100",
         "101",
         "302",
         "401"
+      ]
+    },
+    {
+      "page": "200",
+      "file": "P200.tti",
+      "description": "Finance and Business Index",
+      "subpages": 1,
+      "fastext": [
+        "201",
+        "220",
+        "101",
+        "100"
+      ]
+    },
+    {
+      "page": "201",
+      "file": "P201.tti",
+      "description": "FINANCE - 201",
+      "subpages": 1,
+      "fastext": [
+        "202",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "202",
+      "file": "P202.tti",
+      "description": "FINANCE - 202",
+      "subpages": 1,
+      "fastext": [
+        "203",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "203",
+      "file": "P203.tti",
+      "description": "FINANCE - 203",
+      "subpages": 1,
+      "fastext": [
+        "201",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "220",
+      "file": "P220.tti",
+      "description": "Sterling Exchange Rates",
+      "subpages": 1,
+      "fastext": [
+        "200",
+        "201",
+        "430",
+        "100"
       ]
     },
     {
@@ -160,21 +364,129 @@
       ]
     },
     {
+      "page": "301",
+      "file": "P301.tti",
+      "description": "Sport Headlines",
+      "subpages": 1,
+      "fastext": [
+        "302",
+        "316",
+        "324",
+        "100"
+      ]
+    },
+    {
       "page": "302",
       "file": "P302.tti",
       "description": "Football Headlines",
       "subpages": 2,
       "fastext": [
+        "303",
         "316",
         "324",
-        "339",
+        "100"
+      ]
+    },
+    {
+      "page": "303",
+      "file": "P303.tti",
+      "description": "Football Story 303",
+      "subpages": 1,
+      "fastext": [
+        "304",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "304",
+      "file": "P304.tti",
+      "description": "Football Story 304",
+      "subpages": 1,
+      "fastext": [
+        "305",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "305",
+      "file": "P305.tti",
+      "description": "Football Story 305",
+      "subpages": 1,
+      "fastext": [
+        "306",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "306",
+      "file": "P306.tti",
+      "description": "Football Story 306",
+      "subpages": 1,
+      "fastext": [
+        "307",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "307",
+      "file": "P307.tti",
+      "description": "Football Story 307",
+      "subpages": 1,
+      "fastext": [
+        "308",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "308",
+      "file": "P308.tti",
+      "description": "Football Story 308",
+      "subpages": 1,
+      "fastext": [
+        "309",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "309",
+      "file": "P309.tti",
+      "description": "Football Story 309",
+      "subpages": 1,
+      "fastext": [
+        "310",
+        "302",
+        "316",
+        "100"
+      ]
+    },
+    {
+      "page": "310",
+      "file": "P310.tti",
+      "description": "Football Story 310",
+      "subpages": 1,
+      "fastext": [
+        "303",
+        "302",
+        "316",
         "100"
       ]
     },
     {
       "page": "316",
       "file": "P316.tti",
-      "description": "Football Latest Scores",
+      "description": "Live and Latest Football Scores",
       "subpages": 1,
       "fastext": [
         "302",
@@ -186,8 +498,8 @@
     {
       "page": "324",
       "file": "P324.tti",
-      "description": "Football League Tables",
-      "subpages": 2,
+      "description": "Football League Standings",
+      "subpages": 4,
       "fastext": [
         "316",
         "339",
@@ -215,19 +527,19 @@
       "fastext": [
         "401",
         "402",
-        "101",
-        "100"
+        "403",
+        "430"
       ]
     },
     {
       "page": "401",
       "file": "P401.tti",
-      "description": "UK Weather Map (6 regional temperature slots)",
-      "subpages": 1,
+      "description": "UK Weather Map (Day & Night)",
+      "subpages": 2,
       "fastext": [
         "402",
-        "101",
-        "302",
+        "403",
+        "430",
         "100"
       ]
     },
@@ -238,20 +550,92 @@
       "subpages": 1,
       "fastext": [
         "401",
-        "101",
-        "302",
+        "403",
+        "430",
+        "100"
+      ]
+    },
+    {
+      "page": "403",
+      "file": "P403.tti",
+      "description": "Five-Day UK Weather Outlook",
+      "subpages": 2,
+      "fastext": [
+        "401",
+        "402",
+        "430",
+        "100"
+      ]
+    },
+    {
+      "page": "430",
+      "file": "P430.tti",
+      "description": "UK Travel News",
+      "subpages": 1,
+      "fastext": [
+        "401",
+        "402",
+        "160",
         "100"
       ]
     },
     {
       "page": "500",
       "file": "P500.tti",
-      "description": "Entertainment and Features Index",
+      "description": "Entertainment and Arts Index",
       "subpages": 1,
       "fastext": [
+        "501",
         "550",
-        "888",
+        "555",
+        "100"
+      ]
+    },
+    {
+      "page": "501",
+      "file": "P501.tti",
+      "description": "ARTS & ENT - 501",
+      "subpages": 1,
+      "fastext": [
+        "502",
         "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "502",
+      "file": "P502.tti",
+      "description": "ARTS & ENT - 502",
+      "subpages": 1,
+      "fastext": [
+        "503",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "503",
+      "file": "P503.tti",
+      "description": "ARTS & ENT - 503",
+      "subpages": 1,
+      "fastext": [
+        "501",
+        "101",
+        "103",
+        "100"
+      ]
+    },
+    {
+      "page": "526",
+      "file": "P526.tti",
+      "description": "ARTS & ENT - 526",
+      "subpages": 1,
+      "fastext": [
+        "501",
+        "101",
+        "103",
         "100"
       ]
     },
@@ -264,6 +648,90 @@
         "101",
         "302",
         "401",
+        "100"
+      ]
+    },
+    {
+      "page": "555",
+      "file": "P555.tti",
+      "description": "National Lottery Numbers",
+      "subpages": 1,
+      "fastext": [
+        "550",
+        "339",
+        "500",
+        "100"
+      ]
+    },
+    {
+      "page": "600",
+      "file": "P600.tti",
+      "description": "TV and Radio Main Guide",
+      "subpages": 1,
+      "fastext": [
+        "601",
+        "602",
+        "603",
+        "604"
+      ]
+    },
+    {
+      "page": "601",
+      "file": "P601.tti",
+      "description": "BBC One Listings",
+      "subpages": 2,
+      "fastext": [
+        "601",
+        "602",
+        "603",
+        "600"
+      ]
+    },
+    {
+      "page": "602",
+      "file": "P602.tti",
+      "description": "BBC Two Listings",
+      "subpages": 1,
+      "fastext": [
+        "601",
+        "602",
+        "603",
+        "600"
+      ]
+    },
+    {
+      "page": "603",
+      "file": "P603.tti",
+      "description": "ITV1 Listings",
+      "subpages": 1,
+      "fastext": [
+        "601",
+        "602",
+        "603",
+        "600"
+      ]
+    },
+    {
+      "page": "604",
+      "file": "P604.tti",
+      "description": "Channel 4 Listings",
+      "subpages": 1,
+      "fastext": [
+        "601",
+        "602",
+        "603",
+        "600"
+      ]
+    },
+    {
+      "page": "640",
+      "file": "P640.tti",
+      "description": "BBC National Radio Schedule",
+      "subpages": 1,
+      "fastext": [
+        "600",
+        "601",
+        "500",
         "100"
       ]
     },

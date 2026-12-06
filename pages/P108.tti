@@ -1,4 +1,4 @@
-DE,News Story 108 - HOME NEWS
+DE,HOME NEWS - 108
 DS,inserter
 SP,P108.tti
 PN,10800
@@ -10,16 +10,18 @@ OL,0,  P108  CEEFAX 1 108 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]S    h4h4|,|h<<|h<$      
 OL,2,Wj $kj $kj 'kT]S    j7k5pj55jw1      
 OL,3,W"###"###"###T//////-.-.,,,-..,-,.//////
-OL,4,CMSURREY BODY DISCOVERY                 
+OL,4,CMCHANNEL ARRESTS                       
 OL,5,                                        
 OL,6,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,GPolice searching for a missing child   
-OL,8,Ghave recovered a body from water.      
-OL,9,                                        
-OL,10,FSurrey Police treat the tragic death   
-OL,11,Fas unexplained but not suspicious.     
-OL,12,                                        
+OL,7,GTwo men aged 23 and 26 are being held  
+OL,8,Gon suspicion of manslaughter by Kent   
+OL,9,GPolice.                                
+OL,10,                                        
+OL,11,FThe arrests follow the tragic death of 
+OL,12,Fa young girl during an attempted       
+OL,13,Fcrossing.                              
+OL,14,                                        
 OL,22,D]CHOME NEWS          NEXT STORY 109    
-OL,23,D]GHEADLINES 101   SPORT 302   MAIN 100 
-OL,24,ANext    BHeadlinesCSport    FMain Index
-FL,109,101,302,100,8FF,100
+OL,23,D]GHEADLINES 101  INDEX 102  MAIN 100   
+OL,24,ANext    BHeadlinesCSummary  FMain Index
+FL,109,101,103,100,8FF,100
