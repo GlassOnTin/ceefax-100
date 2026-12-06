@@ -50,6 +50,17 @@ pub struct LiveScoreItem {
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct LiveFxPayload {
+    pub date: String,
+    pub usd: f64,
+    pub eur: f64,
+    pub jpy: f64,
+    pub chf: f64,
+    pub aud: f64,
+    pub cad: f64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct HoroscopeSignEntry {
     pub sign: String,
     pub dates: String,
@@ -374,6 +385,75 @@ pub fn generate_scores_tti_from_json(json_str: &str) -> Result<String, String> {
         ));
         lines.push("FL,302,324,339,100,8FF,100".to_string());
     }
+
+    let rendered = lines.join("\n") + "\n";
+    parse_tti(&rendered)?;
+    Ok(rendered)
+}
+
+/// Compile live Frankfurter GBP exchange rates JSON into `P220.tti`.
+pub fn generate_fx_tti_from_json(json_str: &str) -> Result<String, String> {
+    let fx: LiveFxPayload =
+        serde_json::from_str(json_str).map_err(|e| format!("Invalid FX JSON: {e}"))?;
+    let divider = format!("\x1bV\x1bZ{}", ",".repeat(38));
+    let pairs: [(&str, &str, String); 6] = [
+        ("USD", "US Dollar     ", format!("{:9.4}", fx.usd)),
+        ("EUR", "Euro          ", format!("{:9.4}", fx.eur)),
+        ("JPY", "Japanese Yen  ", format!("{:9.2}", fx.jpy)),
+        ("CHF", "Swiss Franc   ", format!("{:9.4}", fx.chf)),
+        ("AUD", "Australian Dol", format!("{:9.4}", fx.aud)),
+        ("CAD", "Canadian Dol  ", format!("{:9.4}", fx.cad)),
+    ];
+
+    let mut lines: Vec<String> = vec![
+        "DE,Sterling Exchange Rates (Live)".to_string(),
+        "DS,browser-live".to_string(),
+        "SP,P220.tti".to_string(),
+        "PN,22000".to_string(),
+        "SC,0000".to_string(),
+        "PS,8000".to_string(),
+        "CT,18,T".to_string(),
+        "RE,0".to_string(),
+        "OL,0,  P220  CEEFAX 1 220 Sun 06 Dec\x1bC16:05/42".to_string(),
+        "OL,1,\x1bWj#3kj#3kj#3k\x1bT\x1b]\x1bVh<$|0|h4|h<$|h4|h<$|h<$ ".to_string(),
+        "OL,2,\x1bWj $kj $kj 'k\x1bT\x1b]\x1bVjw\x7f)\x7fj55\x7fjw1\x7fj55\x7fjw\x7fjw1 ".to_string(),
+        "OL,3,\x1bW\"###\"###\"###\x1bT///-.,/,-.,-.,-.,-.,-.,///".to_string(),
+        format!(
+            "OL,4,{}",
+            make_row_with_colour(0x03, &format!("STERLING EXCHANGE RATES ({})", sanitize_uk_ascii(&fx.date)))
+        ),
+        format!(
+            "OL,5,{}",
+            make_row_with_colour(0x06, "CURRENCY         CODE   PER #1 STERLING")
+        ),
+        format!("OL,6,{divider}"),
+    ];
+    for (idx, (code, name, val_s)) in pairs.iter().enumerate() {
+        let c = if idx % 2 == 0 { 0x07 } else { 0x06 };
+        lines.push(format!(
+            "OL,{},{}",
+            7 + idx * 2,
+            make_row_with_colour(c, &format!("{name}   {code}        {val_s}"))
+        ));
+    }
+    lines.push(format!("OL,19,{divider}"));
+    lines.push(format!(
+        "OL,20,{}",
+        make_row_with_colour(0x03, "Live ECB mid-market reference rates.")
+    ));
+    lines.push(format!(
+        "OL,22,{}",
+        make_banner_row(4, 3, "FINANCE INDEX 200   TRAVEL 430")
+    ));
+    lines.push(format!(
+        "OL,23,{}",
+        make_banner_row(4, 7, "HEADLINES 101   MAIN INDEX 100")
+    ));
+    lines.push(format!(
+        "OL,24,{}",
+        make_fastext_row("Finance", "Biz News", "Travel", "Main Index")
+    ));
+    lines.push("FL,200,201,430,100,8FF,100".to_string());
 
     let rendered = lines.join("\n") + "\n";
     parse_tti(&rendered)?;

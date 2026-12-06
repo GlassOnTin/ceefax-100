@@ -12,6 +12,7 @@ from generator.tti_builder import (
     PageSpec,
     SubpageSpec,
     build_tti,
+    build_x28_level25_packet,
     esc,
     format_banner_row,
     format_coloured_text_row,
@@ -154,12 +155,19 @@ def build_horoscope_pages(*, use_llm: bool = True) -> dict[str, str]:
             "ENTERTAINMENT 500   DAILY STARS 550",
         )
         rows[24] = format_fastext_ol24("News", "Football", "Weather", "Main Index")
+        x28_cosmos = build_x28_level25_packet(
+            clut2_3_rgb12=[0x103],
+            default_screen_colour=16,
+            default_row_colour=16,
+            black_bg_substitution=True,
+        )
         subpages.append(
             SubpageSpec(
                 rows=rows,
                 fastext=FastextLinks(0x101, 0x302, 0x401, 0x100, 0x8FF, 0x100),
                 cycle_seconds=18,
                 cycle_mode="T",
+                extra_packets=[x28_cosmos],
             )
         )
 

@@ -231,6 +231,73 @@ export async function fetchLiveEspnScoresJson(): Promise<string | null> {
   return items.length > 0 ? JSON.stringify(items) : null;
 }
 
+/** Fetch live GBP reference exchange rates via CORS from Frankfurter (ECB). */
+export async function fetchLiveGbpFxJson(): Promise<string | null> {
+  const url =
+    "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD,EUR,JPY,CHF,AUD,CAD";
+  const resp = await fetch(url, { cache: "no-store" });
+  if (!resp.ok) return null;
+  const data = (await resp.json()) as {
+    date?: string;
+    rates?: Record<string, number>;
+  };
+  if (!data.rates?.USD || !data.rates?.EUR) return null;
+  return JSON.stringify({
+    date: data.date || "LIVE ECB",
+    usd: data.rates.USD,
+    eur: data.rates.EUR,
+    jpy: data.rates.JPY ?? 191.0,
+    chf: data.rates.CHF ?? 1.12,
+    aud: data.rates.AUD ?? 1.97,
+    cad: data.rates.CAD ?? 1.84,
+  });
+}
+
+/**
+ * Fetch live BBC UK News RSS headlines in-browser via CORS (`api.rss2json.com`)
+ * so lead news stories (`P104`..`P107`) stay fresh even between 15-min Actions runs.
+ */
+export async function fetchLiveBbcNewsPayloads(): Promise<
+  Array<{ pageHex: string; json: string }>
+> {
+  const url =
+    "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fnews%2Fuk%2Frss.xml";
+  const resp = await fetch(url, { cache: "no-store" });
+  if (!resp.ok) return [];
+  const data = (await resp.json()) as {
+    status?: string;
+    items?: Array<{ title?: string; description?: string }>;
+  };
+  if (data.status !== "ok" || !Array.isArray(data.items)) return [];
+
+  const out: Array<{ pageHex: string; json: string }> = [];
+  const valid = data.items
+    .filter((it) => it.title && it.description && !it.title.toUpperCase().startsWith("WATCH:"))
+    .slice(0, 4);
+
+  valid.forEach((item, idx) => {
+    const pDec = 104 + idx;
+    const pHexNum = parseInt(String(pDec), 16);
+    const nextHexNum = parseInt(String(104 + ((idx + 1) % 11)), 16);
+    const rawDesc = (item.description || "").replace(/<[^>]+>/g, " ").trim();
+    out.push({
+      pageHex: String(pDec),
+      json: JSON.stringify({
+        page_number: pHexNum,
+        category: "BBC LIVE WIRE",
+        headline: (item.title || "UK NEWS").slice(0, 35),
+        paragraphs: [
+          rawDesc.slice(0, 140),
+          "Updated live in your browser from the BBC UK News RSS feed.",
+        ],
+        fastext: [nextHexNum, 0x101, 0x103, 0x100],
+      }),
+    });
+  });
+
+  return out;
+}
+
 const NEWS_JSON_SCHEMA: Record<string, unknown> = {
   type: "object",
   additionalProperties: false,

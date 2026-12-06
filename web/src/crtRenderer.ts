@@ -19,16 +19,18 @@ const FLAG_SEPARATED = 1 << 1;
 const FLAG_FLASH = 1 << 2;
 const FLAG_BOXED = 1 << 4;
 
-const PALETTE: readonly string[] = [
-  "#000000", // 0 Black
-  "#ff1e1e", // 1 Red
-  "#18ee2a", // 2 Green
-  "#ffff19", // 3 Yellow
-  "#1438ff", // 4 Blue
-  "#ff24ff", // 5 Magenta
-  "#00f2ff", // 6 Cyan
-  "#ffffff", // 7 White
+const DEFAULT_PALETTE_32: readonly string[] = [
+  "#000000", "#ff1e1e", "#18ee2a", "#ffff19", "#1438ff", "#ff24ff", "#00f2ff", "#ffffff",
+  "#000000", "#770000", "#007700", "#777700", "#000077", "#770077", "#007777", "#777777",
+  "#ff0055", "#ff7700", "#00ff77", "#ffffbb", "#00ccaa", "#550000", "#665522", "#cc7777",
+  "#333333", "#ff7777", "#77ff77", "#ffff77", "#7777ff", "#ff77ff", "#77ffff", "#dddddd",
 ];
+
+export interface PaletteState {
+  clut: string[];
+  screenColour: number;
+  rowColours: number[];
+}
 
 export interface RenderOptions {
   flashVisible: boolean;
@@ -36,6 +38,8 @@ export interface RenderOptions {
   boxedPageMode: boolean;
   powerState: "on" | "static" | "off";
   powerAnimProgress?: number;
+  paletteState?: PaletteState;
+  channelOsd?: string | null;
 }
 
 export class CrtRenderer {
@@ -106,37 +110,53 @@ export class CrtRenderer {
       return;
     }
 
+    const clut =
+      opts.paletteState && opts.paletteState.clut.length === 32
+        ? opts.paletteState.clut
+        : DEFAULT_PALETTE_32;
+    const screenBgIdx = (opts.paletteState?.screenColour ?? 0) & 0x1f;
+    const rowCols = opts.paletteState?.rowColours;
+
     const showVideoUnderlay = opts.mixMode || opts.boxedPageMode;
     if (showVideoUnderlay) {
       this.drawInVisionTestCard();
     } else {
-      ctx.fillStyle = PALETTE[0];
+      ctx.fillStyle = clut[screenBgIdx] || "#000000";
       ctx.fillRect(0, 0, W, H);
+      if (rowCols && rowCols.length >= ROWS) {
+        for (let r = 0; r < ROWS; r++) {
+          const rc = rowCols[r] & 0x1f;
+          if (rc !== screenBgIdx) {
+            ctx.fillStyle = clut[rc] || "#000000";
+            ctx.fillRect(0, r * CELL_H, W, CELL_H);
+          }
+        }
+      }
     }
 
     // Pass 1: Cell backgrounds
     for (let row = 0; row < ROWS; row++) {
       const y = row * CELL_H;
+      const defaultRowBg = rowCols ? rowCols[row] & 0x1f : 0;
       for (let col = 0; col < COLS; col++) {
         const off = (row * COLS + col) * CELL_STRIDE;
-        const bg = packed[off + 2] & 0x07;
+        const bg = packed[off + 2] & 0x1f;
         const flags = packed[off + 3];
         const isBoxed = (flags & FLAG_BOXED) !== 0;
+        const bgCss = clut[bg] || "#000000";
 
         if (opts.boxedPageMode && !opts.mixMode) {
-          // On a Newsflash/Subtitle page (e.g. P150), only Row 24 or FLAG_BOXED cells
-          // paint an opaque background window over the TV picture!
           if (isBoxed || row === 24) {
-            ctx.fillStyle = bg === 0 ? "rgba(0, 0, 0, 0.86)" : PALETTE[bg];
+            ctx.fillStyle = bg === 0 ? "rgba(0, 0, 0, 0.86)" : bgCss;
             ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
           }
         } else if (opts.mixMode) {
-          if (bg !== 0) {
-            ctx.fillStyle = PALETTE[bg] + "bf";
+          if (bg !== 0 && bg !== 8) {
+            ctx.fillStyle = bgCss + "bf";
             ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
           }
-        } else if (bg !== 0) {
-          ctx.fillStyle = PALETTE[bg];
+        } else if (bg !== defaultRowBg) {
+          ctx.fillStyle = bgCss;
           ctx.fillRect(col * CELL_W, y, CELL_W, CELL_H);
         }
       }
@@ -152,11 +172,12 @@ export class CrtRenderer {
       for (let col = 0; col < COLS; col++) {
         const off = (row * COLS + col) * CELL_STRIDE;
         const rawByte = packed[off];
-        const fg = packed[off + 1] & 0x07;
+        const fg = packed[off + 1] & 0x1f;
         const flags = packed[off + 3];
         const sixelMask = packed[off + 4];
         const dhPart = packed[off + 5];
         const unicode = packed[off + 6] | (packed[off + 7] << 8);
+        const fgCss = clut[fg] || "#ffffff";
 
         if (opts.boxedPageMode && !opts.mixMode && row > 0 && row < 24) {
           if ((flags & FLAG_BOXED) === 0) {
@@ -177,7 +198,7 @@ export class CrtRenderer {
           this.drawMosaicCell(
             x,
             y,
-            PALETTE[fg],
+            fgCss,
             sixelMask,
             (flags & FLAG_SEPARATED) !== 0,
             dhPart,
@@ -185,13 +206,12 @@ export class CrtRenderer {
         } else if (rawByte > 0x20 && unicode > 0x0020) {
           const ch = String.fromCharCode(unicode);
           if (opts.mixMode) {
-            // Subtle drop-shadow in MIX mode so white/yellow text stays crisp over EBU bars
             ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
             if (dhPart === 0 && rawByte !== 0x60) {
               ctx.fillText(ch, x + 4, y + 5);
             }
           }
-          ctx.fillStyle = PALETTE[fg];
+          ctx.fillStyle = fgCss;
 
           if (dhPart === 0) {
             if (rawByte === 0x60) {
@@ -212,6 +232,21 @@ export class CrtRenderer {
           }
         }
       }
+    }
+
+    if (opts.channelOsd) {
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.82)";
+      ctx.fillRect(W - 310, 42, 286, 40);
+      ctx.strokeStyle = "#18ee2a";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(W - 310, 42, 286, 40);
+      ctx.font = '22px "Bedstead", monospace';
+      ctx.fillStyle = "#18ee2a";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "right";
+      ctx.fillText(opts.channelOsd, W - 36, 62);
+      ctx.restore();
     }
   }
 

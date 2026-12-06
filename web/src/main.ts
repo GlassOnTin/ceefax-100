@@ -1,13 +1,17 @@
 /**
  * BBC Ceefax 100 — Main Frontend Entry.
  *
- * Connects the Rust/WebAssembly teletext + Intel 8085A engine (`CeefaxEngine`)
- * to the 4:3 CRT SAA5050 canvas, In-Vision BBC1 Test Card & Clock (`MIX` / `P150`),
- * remote handset, Web Audio synth, and automatic live CORS feed sync.
+ * Connects the Rust/WebAssembly Level 1 + Level 2.5 + Intel 8085A engine
+ * (`CeefaxEngine`) to:
+ * - 4:3 CRT SAA5050 / Hi-Text 32-colour CLUT canvas + BBC1 In-Vision Studio Clock (`MIX`)
+ * - Multi-channel tuner (`CH1` local WASM carousel + `CH2..CH5` live WebSocket VBI streams)
+ * - Automatic browser CORS live sync (BBC UK News RSS, Open-Meteo Weather, ESPN Scores, ECB FX)
+ * - Optional Chrome Built-in AI (`LanguageModel` / Gemini Nano) on-device sub-editor
  */
 
 import initWasm, {
   CeefaxEngine,
+  compileLiveFxTti,
   compileLiveHoroscopesTti,
   compileLiveNewsTti,
   compileLiveScoresTti,
@@ -19,11 +23,14 @@ import {
   composeLocalAiHoroscopesJson,
   composeLocalAiNewsJson,
   detectChromeLocalAi,
+  fetchLiveBbcNewsPayloads,
   fetchLiveEspnScoresJson,
+  fetchLiveGbpFxJson,
   fetchLiveUkWeatherJson,
 } from "./chromeLiveAi";
-import { CrtRenderer } from "./crtRenderer";
+import { CrtRenderer, PaletteState } from "./crtRenderer";
 import { bindRemoteControls, RemoteAction } from "./remoteControl";
+import { TV_CHANNELS, WebSocketTeletextTuner } from "./wsStreamClient";
 
 interface LoadedPageMeta {
   pageNumber: string;
@@ -31,6 +38,7 @@ interface LoadedPageMeta {
   subpageCount: number;
   cycleSeconds: number;
   pageStatus: number;
+  hasLevel25: boolean;
   fastext: string[];
 }
 
@@ -68,6 +76,8 @@ async function bootstrap(): Promise<void> {
   const ledReveal = el<HTMLSpanElement>("led-reveal");
   const led8085 = el<HTMLSpanElement>("led-8085");
 
+  const selChannel = el<HTMLSelectElement>("sel-channel");
+  const btnLevelMode = el<HTMLButtonElement>("btn-level-mode");
   const btnMix = el<HTMLButtonElement>("btn-mix");
   const btnFlash150 = el<HTMLButtonElement>("btn-flash150");
   const btnHold = el<HTMLButtonElement>("btn-hold");
@@ -99,15 +109,36 @@ async function bootstrap(): Promise<void> {
   const engine = new CeefaxEngine();
   await carousel.loadInitialCarousel("./pages");
 
-  const hashPage = parsePageFromHash(window.location.hash);
-  const initialPage = hashPage && carousel.hasPage(hashPage) ? hashPage : "100";
-
+  let activeChannelIdx = 0; // 0 = CH1 CEEFAX 100 (local WASM)
+  let wsDigitBuffer = "";
   let slowBusReplay = false;
   let mixMode = false;
   let currentBoxedMode = false;
   let tvPoweredOn = true;
-  let staticUntilMs = performance.now() + 180; // Subtle initial RF lock snow
+  let staticUntilMs = performance.now() + 180;
   let powerOffAtMs = 0;
+  let channelOsdText: string | null = "CH1 CEEFAX 100";
+  let channelOsdUntilMs = performance.now() + 2200;
+
+  const wsTuner = new WebSocketTeletextTuner(
+    engine,
+    (msg) => {
+      liveStatus.textContent = msg;
+    },
+    (lockedHex, boxed) => {
+      currentBoxedMode = boxed;
+      remoteLcd.textContent = `WS P${lockedHex}`;
+      window.history.replaceState(null, "", `#page=${lockedHex}`);
+      updateStatusIndicators();
+    },
+  );
+
+  const hashPage = parsePageFromHash(window.location.hash);
+  const initialPage = hashPage && carousel.hasPage(hashPage) ? hashPage : "100";
+
+  function isWebSocketChannel(): boolean {
+    return TV_CHANNELS[activeChannelIdx]?.mode === "websocket";
+  }
 
   function mountPageIntoWasm(pageCode: string): void {
     const tti = carousel.getPageTti(pageCode);
@@ -117,24 +148,48 @@ async function bootstrap(): Promise<void> {
     const metaJson = engine.loadTti(tti);
     const meta = JSON.parse(metaJson) as LoadedPageMeta;
     carousel.setLoadedPageMeta(meta.subpageCount, meta.cycleSeconds);
-    // C5 (0x0010 Newsflash) or C6 (0x0020 Subtitle) activates boxed in-vision cutout!
     currentBoxedMode = (meta.pageStatus & 0x0030) !== 0;
     document.title = `BBC CEEFAX 1 — P${pageCode} ${meta.description}`;
     window.history.replaceState(null, "", `#page=${pageCode}`);
     updateStatusIndicators();
   }
 
+  function switchChannel(newIdx: number): void {
+    activeChannelIdx = Math.max(0, Math.min(TV_CHANNELS.length - 1, newIdx));
+    selChannel.value = String(activeChannelIdx);
+    const preset = TV_CHANNELS[activeChannelIdx];
+    staticUntilMs = performance.now() + 260;
+    channelOsdText = preset.name;
+    channelOsdUntilMs = performance.now() + 2600;
+    wsDigitBuffer = "";
+    audio.playBeep(987.77, 0.04);
+
+    if (preset.mode === "websocket") {
+      wsTuner.connect(preset, carousel.getActivePage());
+      remoteLcd.textContent = `WS P${wsTuner.getTargetPageHex()}`;
+    } else {
+      wsTuner.disconnect();
+      mountPageIntoWasm(carousel.getActivePage());
+    }
+    updateStatusIndicators();
+  }
+
   function updateStatusIndicators(): void {
+    const holdOn = isWebSocketChannel() ? wsTuner.hold : carousel.hold;
     ledPower.classList.toggle("active", tvPoweredOn);
     ledMix.classList.toggle("active", mixMode || currentBoxedMode);
     btnMix.classList.toggle("active", mixMode);
-    ledHold.classList.toggle("active", carousel.hold);
-    btnHold.classList.toggle("active", carousel.hold);
+    ledHold.classList.toggle("active", holdOn);
+    btnHold.classList.toggle("active", holdOn);
     ledReveal.classList.toggle("active", carousel.reveal);
     btnReveal.classList.toggle("active", carousel.reveal);
 
     if (!tvPoweredOn) {
       remoteLcd.textContent = "STANDBY";
+      return;
+    }
+    if (isWebSocketChannel()) {
+      remoteLcd.textContent = `${wsTuner.searching ? "HUNT" : "WS"} P${wsTuner.getTargetPageHex()}`;
       return;
     }
     const p = carousel.getActivePage();
@@ -167,20 +222,37 @@ async function bootstrap(): Promise<void> {
 
   window.addEventListener("hashchange", () => {
     const target = parsePageFromHash(window.location.hash);
-    if (target && target !== carousel.getActivePage() && carousel.hasPage(target)) {
+    if (!target) return;
+    if (isWebSocketChannel()) {
+      wsTuner.requestPage(target);
+    } else if (target !== carousel.getActivePage() && carousel.hasPage(target)) {
       carousel.startHunt(target);
     }
   });
 
+  function navigateToPage(targetHex: string): void {
+    const clean = targetHex.toUpperCase();
+    if (clean === "8FF" || clean === "000") return;
+    if (isWebSocketChannel()) {
+      audio.playBeep(1046.5, 0.04);
+      wsTuner.requestPage(clean);
+      updateStatusIndicators();
+    } else if (carousel.hasPage(clean)) {
+      audio.playBeep(1046.5, 0.04);
+      carousel.startHunt(clean);
+    } else {
+      audio.playBeep(220, 0.08);
+      liveStatus.textContent = `Page ${clean} not in CH1 carousel (${carousel.getPageCount()} pages; see 199 A-Z).`;
+    }
+  }
+
   function triggerFastext(slot: 0 | 1 | 2 | 3): void {
     if (!tvPoweredOn) return;
-    const links = JSON.parse(
-      engine.getSubpageFastext(carousel.getSubpageIndex()),
-    ) as string[];
+    const subIdx = isWebSocketChannel() ? 0 : carousel.getSubpageIndex();
+    const links = JSON.parse(engine.getSubpageFastext(subIdx)) as string[];
     const target = (links[slot] || "").toUpperCase();
-    if (target && target !== "8FF" && carousel.hasPage(target)) {
-      audio.playBeep(880 + slot * 110, 0.04);
-      carousel.startHunt(target);
+    if (target && target !== "8FF") {
+      navigateToPage(target);
     } else {
       audio.playBeep(220, 0.08);
     }
@@ -206,10 +278,25 @@ async function bootstrap(): Promise<void> {
 
     switch (action.type) {
       case "digit": {
-        const res = carousel.pushDigit(action.digit);
-        audio.playBeep(res.validStart ? 1174.66 : 220, 0.03);
-        if (res.completedTarget) {
-          remoteLcd.textContent = `HUNT P${res.completedTarget}`;
+        if (isWebSocketChannel()) {
+          if (wsDigitBuffer.length === 0 && (action.digit === "0" || action.digit === "9")) {
+            audio.playBeep(220, 0.04);
+            return;
+          }
+          wsDigitBuffer += action.digit;
+          audio.playBeep(1174.66, 0.03);
+          if (wsDigitBuffer.length === 3) {
+            const target = wsDigitBuffer;
+            wsDigitBuffer = "";
+            wsTuner.requestPage(target);
+            updateStatusIndicators();
+          }
+        } else {
+          const res = carousel.pushDigit(action.digit);
+          audio.playBeep(res.validStart ? 1174.66 : 220, 0.03);
+          if (res.completedTarget) {
+            remoteLcd.textContent = `HUNT P${res.completedTarget}`;
+          }
         }
         break;
       }
@@ -217,12 +304,10 @@ async function bootstrap(): Promise<void> {
         triggerFastext(action.slot);
         break;
       case "index":
-        audio.playBeep(1046.5, 0.04);
-        carousel.startHunt("100");
+        navigateToPage("100");
         break;
       case "tribute":
-        audio.playBeep(1318.5, 0.04);
-        carousel.startHunt("888");
+        navigateToPage("888");
         break;
       case "mix":
         mixMode = !mixMode;
@@ -230,7 +315,11 @@ async function bootstrap(): Promise<void> {
         updateStatusIndicators();
         break;
       case "hold":
-        carousel.toggleHold();
+        if (isWebSocketChannel()) {
+          wsTuner.toggleHold();
+        } else {
+          carousel.toggleHold();
+        }
         audio.playBeep(783.99, 0.04);
         updateStatusIndicators();
         break;
@@ -240,22 +329,34 @@ async function bootstrap(): Promise<void> {
         updateStatusIndicators();
         break;
       case "page-next":
-        audio.playBeep(1046.5, 0.03);
-        carousel.stepAdjacentPage(1);
+        if (isWebSocketChannel()) {
+          const nextDec = Math.min(888, (parseInt(wsTuner.getTargetPageHex(), 10) || 100) + 1);
+          wsTuner.requestPage(String(nextDec));
+          updateStatusIndicators();
+        } else {
+          audio.playBeep(1046.5, 0.03);
+          carousel.stepAdjacentPage(1);
+        }
         break;
       case "page-prev":
-        audio.playBeep(932.33, 0.03);
-        carousel.stepAdjacentPage(-1);
+        if (isWebSocketChannel()) {
+          const prevDec = Math.max(100, (parseInt(wsTuner.getTargetPageHex(), 10) || 100) - 1);
+          wsTuner.requestPage(String(prevDec));
+          updateStatusIndicators();
+        } else {
+          audio.playBeep(932.33, 0.03);
+          carousel.stepAdjacentPage(-1);
+        }
         break;
       case "sub-next":
-        if (carousel.stepSubpage(1)) {
+        if (!isWebSocketChannel() && carousel.stepSubpage(1)) {
           engine.stageSubpageOn8085(carousel.getSubpageIndex());
           audio.playBeep(1174.66, 0.03);
           updateStatusIndicators();
         }
         break;
       case "sub-prev":
-        if (carousel.stepSubpage(-1)) {
+        if (!isWebSocketChannel() && carousel.stepSubpage(-1)) {
           engine.stageSubpageOn8085(carousel.getSubpageIndex());
           audio.playBeep(1046.5, 0.03);
           updateStatusIndicators();
@@ -278,28 +379,31 @@ async function bootstrap(): Promise<void> {
 
   bindRemoteControls(document, handleRemote);
 
+  selChannel.addEventListener("change", () => {
+    switchChannel(parseInt(selChannel.value, 10) || 0);
+  });
+
+  btnLevelMode.addEventListener("click", () => {
+    const nextLvl = engine.getRenderLevel() >= 2 ? 1 : 2;
+    engine.setRenderLevel(nextLvl);
+    btnLevelMode.textContent = nextLvl === 2 ? "LVL 2.5" : "LVL 1";
+    btnLevelMode.classList.toggle("active", nextLvl === 2);
+    audio.playBeep(nextLvl === 2 ? 1318.5 : 880, 0.035);
+  });
+
   btnFlash150.addEventListener("click", () => {
     if (!tvPoweredOn) return;
-    audio.playBeep(1318.5, 0.04);
-    carousel.startHunt("150");
+    navigateToPage("150");
   });
 
   canvas.addEventListener("click", (ev) => {
     if (!tvPoweredOn) return;
     const hit = renderer.hitTest(ev.clientX, ev.clientY);
-    if (!hit) {
-      return;
-    }
+    if (!hit) return;
     if (hit.kind === "fastext") {
       triggerFastext(hit.index as 0 | 1 | 2 | 3);
     } else if (hit.kind === "page") {
-      if (carousel.hasPage(hit.page)) {
-        audio.playBeep(1046.5, 0.04);
-        carousel.startHunt(hit.page);
-      } else {
-        audio.playBeep(220, 0.08);
-        liveStatus.textContent = `Page ${hit.page} is not in broadcast (${carousel.getPageCount()} pages online; see 199 A-Z).`;
-      }
+      navigateToPage(hit.page);
     }
   });
 
@@ -323,12 +427,13 @@ async function bootstrap(): Promise<void> {
     const on = chkBusEnable.checked;
     engine.setBusMode(on);
     led8085.classList.toggle("active", on);
-    if (on) {
+    if (on && !isWebSocketChannel()) {
       engine.stageSubpageOn8085(carousel.getSubpageIndex());
     }
   });
 
   btnReplay8085.addEventListener("click", () => {
+    if (isWebSocketChannel()) return;
     chkBusEnable.checked = true;
     engine.setBusMode(true);
     led8085.classList.add("active");
@@ -337,41 +442,51 @@ async function bootstrap(): Promise<void> {
     audio.playBeep(1318.5, 0.03);
   });
 
-  // Automatic silent background live CORS refresh on startup (Open-Meteo Weather + ESPN Scores)
+  // Zero-lag browser CORS sync across BBC UK News RSS, Open-Meteo, ESPN Scores, & ECB FX!
   async function autoSyncLiveCorsFeeds(): Promise<void> {
-    try {
-      const p401Tpl = carousel.getPageTti("401");
-      if (p401Tpl) {
+    const tasks: Array<Promise<void>> = [
+      (async () => {
+        const p401Tpl = carousel.getPageTti("401");
+        if (!p401Tpl) return;
         const wJson = await fetchLiveUkWeatherJson();
-        const fresh401 = compileLiveWeatherTti(p401Tpl, wJson);
-        carousel.upsertPageTti("401", fresh401);
-        if (carousel.getActivePage() === "401") {
+        carousel.upsertPageTti("401", compileLiveWeatherTti(p401Tpl, wJson));
+        if (!isWebSocketChannel() && carousel.getActivePage() === "401") {
           mountPageIntoWasm("401");
         }
-      }
-    } catch {
-      // Retain GitHub Actions P401 snapshot if offline
-    }
-
-    try {
-      const scoresJson = await fetchLiveEspnScoresJson();
-      if (scoresJson) {
-        const fresh316 = compileLiveScoresTti(scoresJson);
-        carousel.upsertPageTti("316", fresh316);
-        if (carousel.getActivePage() === "316") {
+      })(),
+      (async () => {
+        const scoresJson = await fetchLiveEspnScoresJson();
+        if (!scoresJson) return;
+        carousel.upsertPageTti("316", compileLiveScoresTti(scoresJson));
+        if (!isWebSocketChannel() && carousel.getActivePage() === "316") {
           mountPageIntoWasm("316");
         }
-      }
-    } catch {
-      // Retain GitHub Actions P316 snapshot if offline
-    }
+      })(),
+      (async () => {
+        const fxJson = await fetchLiveGbpFxJson();
+        if (!fxJson) return;
+        carousel.upsertPageTti("220", compileLiveFxTti(fxJson));
+        if (!isWebSocketChannel() && carousel.getActivePage() === "220") {
+          mountPageIntoWasm("220");
+        }
+      })(),
+      (async () => {
+        const stories = await fetchLiveBbcNewsPayloads();
+        for (const st of stories) {
+          carousel.upsertPageTti(st.pageHex, compileLiveNewsTti(st.json));
+          if (!isWebSocketChannel() && carousel.getActivePage() === st.pageHex) {
+            mountPageIntoWasm(st.pageHex);
+          }
+        }
+      })(),
+    ];
+    await Promise.allSettled(tasks);
   }
 
   window.setTimeout(() => {
     void autoSyncLiveCorsFeeds();
-  }, 600);
+  }, 500);
 
-  // Detect Chrome Built-in AI (`LanguageModel`)
   void (async () => {
     const avail = await detectChromeLocalAi();
     if (avail === "available" || avail === "downloadable" || avail === "downloading") {
@@ -383,19 +498,19 @@ async function bootstrap(): Promise<void> {
       btnRegenHoroscopes.hidden = false;
       liveComposeBox.hidden = false;
     } else {
-      aiBadge.textContent = `${carousel.getPageCount()} pages + Live Weather/Scores synced`;
+      aiBadge.textContent = `${carousel.getPageCount()} pages + Live BBC/Weather/Scores/FX`;
     }
   })();
 
   btnRefreshWeather.addEventListener("click", async () => {
-    const p401Tpl = carousel.getPageTti("401");
-    if (!p401Tpl) return;
     btnRefreshWeather.disabled = true;
-    liveStatus.textContent = "Refreshing live UK weather + football scores...";
+    liveStatus.textContent = "Syncing live BBC RSS, UK Weather, Scores & FX...";
     try {
       await autoSyncLiveCorsFeeds();
-      carousel.startHunt("401", 300);
-      liveStatus.textContent = "Synced live UK weather (P401) and match scores (P316).";
+      if (!isWebSocketChannel()) {
+        carousel.startHunt("401", 260);
+      }
+      liveStatus.textContent = "Synced live BBC News, P401 Weather, P316 Scores & P220 FX.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
       liveStatus.textContent = `Refresh failed: ${(err as Error).message}`;
@@ -411,9 +526,10 @@ async function bootstrap(): Promise<void> {
       const json = await composeLocalAiHoroscopesJson((pct) => {
         liveStatus.textContent = `Downloading Gemini Nano model (${pct}%)...`;
       });
-      const tti = compileLiveHoroscopesTti(json);
-      carousel.upsertPageTti("550", tti);
-      carousel.startHunt("550", 300);
+      carousel.upsertPageTti("550", compileLiveHoroscopesTti(json));
+      if (!isWebSocketChannel()) {
+        carousel.startHunt("550", 280);
+      }
       liveStatus.textContent = "Regenerated Page 550 (12 signs) on-device.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
@@ -435,9 +551,10 @@ async function bootstrap(): Promise<void> {
       const json = await composeLocalAiNewsJson(note, 0x109, (pct) => {
         liveStatus.textContent = `Downloading Gemini Nano model (${pct}%)...`;
       });
-      const tti = compileLiveNewsTti(json);
-      carousel.upsertPageTti("109", tti);
-      carousel.startHunt("109", 300);
+      carousel.upsertPageTti("109", compileLiveNewsTti(json));
+      if (!isWebSocketChannel()) {
+        carousel.startHunt("109", 280);
+      }
       liveStatus.textContent = "Published custom story onto Page 109 locally.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
@@ -477,6 +594,43 @@ async function bootstrap(): Promise<void> {
       return;
     }
 
+    const osd = nowMs < channelOsdUntilMs ? channelOsdText : null;
+
+    if (isWebSocketChannel()) {
+      const targetHex = wsTuner.getTargetPageHex();
+      const left8 =
+        wsDigitBuffer.length > 0
+          ? `P${wsDigitBuffer.padEnd(3, "-")}   `
+          : wsTuner.searching
+            ? `P${targetHex}   `
+            : wsTuner.hold
+              ? "  HOLD  "
+              : `  P${targetHex}  `;
+      const huntingGreen = wsDigitBuffer.length > 0 || wsTuner.searching;
+
+      const packed = engine.renderFrame(
+        0,
+        left8,
+        wsTuner.getRollingPageLabel(),
+        "          ",
+        "        ",
+        huntingGreen,
+        carousel.reveal,
+        true,
+        true,
+      );
+      const pal = JSON.parse(engine.getPaletteState()) as PaletteState;
+      renderer.render(packed, {
+        flashVisible: (nowMs % 1000) < 750,
+        mixMode,
+        boxedPageMode: currentBoxedMode,
+        powerState: "on",
+        paletteState: pal,
+        channelOsd: osd,
+      });
+      return;
+    }
+
     const tick = carousel.tick(nowMs);
     if (tick.lockedPage) {
       mountPageIntoWasm(tick.lockedPage);
@@ -506,12 +660,16 @@ async function bootstrap(): Promise<void> {
       tick.header.huntingGreen,
       carousel.reveal,
       !slowBusReplay,
+      false,
     );
+    const pal = JSON.parse(engine.getPaletteState()) as PaletteState;
     renderer.render(packed, {
       flashVisible: (nowMs % 1000) < 750,
       mixMode,
       boxedPageMode: currentBoxedMode,
       powerState: "on",
+      paletteState: pal,
+      channelOsd: osd,
     });
     update8085Readout();
   }

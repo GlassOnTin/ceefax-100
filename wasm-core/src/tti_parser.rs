@@ -1,5 +1,7 @@
 //! VBIT2 `.tti` parser implementing `TTXLine` 7-bit escape decoding and carousel subpages.
 
+use crate::t42_hamming::decode_vbit2_triplet_row;
+
 pub const COLS: usize = 40;
 pub const ROWS: usize = 25;
 
@@ -13,6 +15,10 @@ pub struct TtiSubpage {
     pub fastext: [u16; 6],
     /// 25 rows x 40 bytes (7-bit teletext codes 0x00..=0x7F).
     pub rows: Vec<[u8; COLS]>,
+    /// Optional Level 2.5 `OL,26` enhancement triplets (in sequential DC order).
+    pub x26_triplets: Vec<u32>,
+    /// Optional Level 2.5 `OL,28` `(dc, [u32; 13])` packets (`dc = 0` or `4`).
+    pub x28_packets: Vec<(u8, [u32; 13])>,
 }
 
 impl Default for TtiSubpage {
@@ -25,6 +31,8 @@ impl Default for TtiSubpage {
             region: 0,
             fastext: [0x100, 0x302, 0x401, 0x550, 0x8FF, 0x100],
             rows: vec![[0x20; COLS]; ROWS],
+            x26_triplets: Vec::new(),
+            x28_packets: Vec::new(),
         }
     }
 }
@@ -186,6 +194,16 @@ pub fn parse_tti(content: &str) -> Result<TtiDocument, String> {
                 if row_num < ROWS {
                     sub.rows[row_num] = decode_ol_payload(payload)
                         .map_err(|e| format!("Line {} (OL,{row_num}): {e}", line_idx + 1))?;
+                } else if row_num == 26 {
+                    let raw40 = decode_ol_payload(payload)
+                        .map_err(|e| format!("Line {} (OL,26): {e}", line_idx + 1))?;
+                    let (_dc, triplets) = decode_vbit2_triplet_row(&raw40);
+                    sub.x26_triplets.extend_from_slice(&triplets);
+                } else if row_num == 28 {
+                    let raw40 = decode_ol_payload(payload)
+                        .map_err(|e| format!("Line {} (OL,28): {e}", line_idx + 1))?;
+                    let (dc, triplets) = decode_vbit2_triplet_row(&raw40);
+                    sub.x28_packets.push((dc, triplets));
                 }
             }
             "FL" => {

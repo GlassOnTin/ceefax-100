@@ -38,6 +38,26 @@
               <span class="led-indicator" id="led-hold"><i></i>HOLD</span>
               <span class="led-indicator" id="led-reveal"><i></i>REVEAL</span>
               <span class="led-indicator active" id="led-8085"><i></i>8085 BUS</span>
+              <select
+                class="bezel-select"
+                id="sel-channel"
+                aria-label="Broadcast Channel Source"
+                title="Switch between local Ceefax 100 WASM and live external WebSocket teletext relays"
+              >
+                <option value="0">CH1 CEEFAX 100</option>
+                <option value="1">CH2 NMS CEEFAX (WS)</option>
+                <option value="2">CH3 TEEFAX (WS)</option>
+                <option value="3">CH4 CHUNKYTEXT (WS)</option>
+                <option value="4">CH5 LOCAL RELAY (:8765)</option>
+              </select>
+              <button
+                type="button"
+                class="bezel-pill active"
+                id="btn-level-mode"
+                title="Toggle between 1980 SAA5050 Level 1 (8-colour) and ETS 300 706 Level 2.5 Hi-Text (32-colour CLUT &amp; G2)"
+              >
+                LVL 2.5
+              </button>
               <button
                 type="button"
                 class="bezel-pill"

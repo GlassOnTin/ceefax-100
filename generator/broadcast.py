@@ -24,6 +24,7 @@ from generator.tti_builder import (
     PageSpec,
     SubpageSpec,
     build_tti,
+    build_x28_level25_packet,
     decode_tti_ol,
     encode_cells_to_ol,
     esc,
@@ -89,12 +90,19 @@ def _build_p100_carousel(p100_template: str, top_stories: list[WireArticle]) -> 
             f"{esc(Ctrl.ALPHA_YELLOW)}{story_pg:3d}"
         )
         rows[7] = " " * 40
+        x28_studio = build_x28_level25_packet(
+            clut2_3_rgb12=[0x002],
+            default_screen_colour=16,
+            default_row_colour=0,
+            black_bg_substitution=False,
+        )
         subs.append(
             SubpageSpec(
                 rows=rows,
                 fastext=FastextLinks(0x101, 0x302, 0x401, 0x550, 0x8FF, 0x100),
                 cycle_seconds=12,
                 cycle_mode="T",
+                extra_packets=[x28_studio],
             )
         )
 

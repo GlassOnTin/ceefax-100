@@ -196,6 +196,7 @@ body {
 }
 
 .bezel-pill,
+.bezel-select,
 .mini-btn {
   font-family: inherit;
   font-size: 0.76rem;

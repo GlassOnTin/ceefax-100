@@ -14,6 +14,7 @@ import {
   compileLiveNewsTti,
   compileLiveHoroscopesTti,
   compileLiveScoresTti,
+  compileLiveFxTti,
 } from "../src/wasm-pkg/ceefax_wasm_core.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -46,8 +47,38 @@ for (const entry of manifest.pages) {
       false,
       false,
       true,
+      false,
     );
     assert.equal(frame.length, 25 * 40 * 8);
+
+    // Verify Level 2.5 CLUT & G2 degree symbol on P402!
+    if (entry.page === "402") {
+      const pal = JSON.parse(engine.getPaletteState());
+      assert.equal(pal.clut[16], "#001133");
+      assert.equal(pal.screenColour, 16);
+      // Row 5 col 15 should carry G2 degree symbol U+00B0 in Level 2.5!
+      const degOff = (5 * 40 + 15) * 8;
+      const uniL25 = frame[degOff + 6] | (frame[degOff + 7] << 8);
+      assert.equal(uniL25, 0x00b0);
+
+      // Switching to Level 1 reverts P402 to pure 1980 SAA5050 black background & space!
+      engine.setRenderLevel(1);
+      const frameL1 = engine.renderFrame(
+        sub,
+        "  P402  ",
+        "402",
+        "Sun 06 Dec",
+        "18:55/00",
+        false,
+        false,
+        true,
+        false,
+      );
+      const palL1 = JSON.parse(engine.getPaletteState());
+      assert.equal(palL1.screenColour, 0);
+      assert.equal(frameL1[degOff + 2], 0); // black bg
+      engine.setRenderLevel(2);
+    }
   }
 }
 
@@ -112,6 +143,31 @@ const liveScoresTti = compileLiveScoresTti(
   ]),
 );
 assert(liveScoresTti.includes("PN,31600"));
+
+const liveFxTti = compileLiveFxTti(
+  JSON.stringify({
+    date: "2026-12-06",
+    usd: 1.275,
+    eur: 1.204,
+    jpy: 191.2,
+    chf: 1.121,
+    aud: 1.972,
+    cad: 1.848,
+  }),
+);
+assert(liveFxTti.includes("PN,22000"));
+
+// Verify live WebSocket packet ingestion path (wsBeginPage + wsIngestPacket)
+engine.wsBeginPage(0x100, 0x8000, true);
+const wsRow1 = new Uint8Array(40).fill(0x20);
+wsRow1[0] = 0x03;
+wsRow1[1] = 0x4c; // 'L'
+wsRow1[2] = 0x49; // 'I'
+wsRow1[3] = 0x56; // 'V'
+wsRow1[4] = 0x45; // 'E'
+engine.wsIngestPacket(1, 1, wsRow1);
+const wsFrame = engine.renderFrame(0, "  P100  ", "100", "          ", "        ", false, false, true, true);
+assert.equal(wsFrame[(1 * 40 + 1) * 8 + 6], 0x4c);
 
 console.log(
   `WASM smoke OK: verified ${manifest.pages.length} pages (${tel.frames_transferred} subpage frames, ${tel.t_states.toLocaleString()} 8085 T-states).`,

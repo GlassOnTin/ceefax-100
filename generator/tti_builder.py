@@ -437,6 +437,7 @@ class SubpageSpec:
     cycle_mode: str = "T"  # 'T' timed seconds or 'C' magazine cycles
     page_status: int = 0x8000
     region: int = 0
+    extra_packets: list[tuple[int, str]] = field(default_factory=list)  # e.g. (28, ...), (26, ...)
 
 
 @dataclass
@@ -572,6 +573,14 @@ def build_tti(spec: PageSpec) -> str:
             lines.append(f"OL,{row_num},{norm_payload}")
 
         _validate_double_height_pairs(decoded_map, f"P{p_hex} subpage {idx}")
+        for pkt_num, pkt_payload in sub.extra_packets:
+            if pkt_num not in (26, 28, 29):
+                raise TTIValidationError(f"Unsupported extra packet OL,{pkt_num}")
+            if len(pkt_payload) != COLS or any(not (0x40 <= ord(c) <= 0x7F) for c in pkt_payload):
+                raise TTIValidationError(
+                    f"OL,{pkt_num} must be 40 6-bit triplet chars (0x40..0x7F)"
+                )
+            lines.append(f"OL,{pkt_num},{pkt_payload}")
         lines.append(sub.fastext.to_tti_line())
 
     content = "\n".join(lines) + "\n"
@@ -718,17 +727,23 @@ def parse_and_validate_tti(content: str, *, source_name: str = "<tti>") -> Parse
                     f"{source_name}:{lineno}: non-numeric OL row {row_str!r}"
                 )
             row_num = int(row_str)
-            if not (0 <= row_num < ROWS):
+            if row_num in (26, 28, 29):
+                if len(payload) != COLS or any(not (0x40 <= ord(c) <= 0x7F) for c in payload):
+                    raise TTIValidationError(
+                        f"{source_name}:{lineno} (OL,{row_num}): expected 40 6-bit triplet chars"
+                    )
+            elif 0 <= row_num < ROWS:
+                try:
+                    decoded = decode_tti_ol(payload, pad=True)
+                except TTIValidationError as exc:
+                    raise TTIValidationError(
+                        f"{source_name}:{lineno} (OL,{row_num}): {exc}"
+                    ) from exc
+                current.rows[row_num] = decoded
+            else:
                 raise TTIValidationError(
-                    f"{source_name}:{lineno}: OL row {row_num} outside Level 1 0..24 range"
+                    f"{source_name}:{lineno}: OL row {row_num} outside supported 0..24 / 26 / 28 / 29 range"
                 )
-            try:
-                decoded = decode_tti_ol(payload, pad=True)
-            except TTIValidationError as exc:
-                raise TTIValidationError(
-                    f"{source_name}:{lineno} (OL,{row_num}): {exc}"
-                ) from exc
-            current.rows[row_num] = decoded
         elif cmd == "FL":
             if current is None:
                 raise TTIValidationError(f"{source_name}:{lineno}: FL before PN")
@@ -847,3 +862,100 @@ def inject_p401_temperatures(
     rendered = "\n".join(out_lines) + "\n"
     parse_and_validate_tti(rendered, source_name="P401_injected")
     return rendered
+
+
+def encode_vbit2_triplet_packet(dc: int, triplets_13: Sequence[int]) -> str:
+    """Encode a 4-bit designation code + 13x18-bit triplets into a 40-char VBIT2 OL,26/28 payload."""
+    if not (0 <= dc <= 15):
+        raise ValueError(f"Invalid designation code {dc}")
+    if len(triplets_13) != 13:
+        raise ValueError(f"Expected 13 triplets, got {len(triplets_13)}")
+    chars: list[str] = [chr(0x40 | dc)]
+    for t in triplets_13:
+        if not (0 <= t <= 0x3FFFF):
+            raise ValueError(f"Triplet 0x{t:X} exceeds 18 bits")
+        chars.append(chr(0x40 | (t & 0x3F)))
+        chars.append(chr(0x40 | ((t >> 6) & 0x3F)))
+        chars.append(chr(0x40 | ((t >> 12) & 0x3F)))
+    return "".join(chars)
+
+
+def build_x28_level25_packet(
+    *,
+    clut2_3_rgb12: Sequence[int] | None = None,
+    default_screen_colour: int = 0,
+    default_row_colour: int = 0,
+    black_bg_substitution: bool = False,
+    clut_remapping: int = 0,
+) -> tuple[int, str]:
+    """Build an `(28, payload)` Level 2.5 Packet X/28/0 defining CLUT 2..3 and screen/row colours."""
+    default_c2_c3 = [
+        0xF05, 0xF70, 0x0F7, 0xFFB, 0x0CA, 0x500, 0x652, 0xC77,
+        0x333, 0xF77, 0x7F7, 0xFF7, 0x77F, 0xF7F, 0x7FF, 0xDDD,
+    ]
+    palette16 = list(clut2_3_rgb12) if clut2_3_rgb12 is not None else default_c2_c3
+    if len(palette16) < 16:
+        palette16 = palette16 + default_c2_c3[len(palette16) :]
+
+    # Pack 234 bits (13 x 18-bit triplets), LSB-first:
+    # bits 0..3 = Page Function 0 (LOP), bits 4..6 = Page Coding 0 (7-bit text)
+    bits = [0] * 234
+
+    def _put_bits(bit_offset: int, width: int, value: int) -> None:
+        for i in range(width):
+            bits[bit_offset + i] = (value >> i) & 1
+
+    for idx, rgb12 in enumerate(palette16[:16]):
+        r = (rgb12 >> 8) & 0x0F
+        g = (rgb12 >> 4) & 0x0F
+        b = rgb12 & 0x0F
+        _put_bits(28 + idx * 12, 4, r)
+        _put_bits(32 + idx * 12, 4, g)
+        _put_bits(36 + idx * 12, 4, b)
+
+    # Triplet 13 starts at bit 12 * 18 = 216:
+    _put_bits(216 + 4, 5, default_screen_colour & 0x1F)
+    _put_bits(216 + 9, 5, default_row_colour & 0x1F)
+    _put_bits(216 + 14, 1, 1 if black_bg_substitution else 0)
+    _put_bits(216 + 15, 3, clut_remapping & 0x07)
+
+    triplets: list[int] = []
+    for t_i in range(13):
+        val = 0
+        for b_i in range(18):
+            val |= bits[t_i * 18 + b_i] << b_i
+        triplets.append(val)
+
+    return (28, encode_vbit2_triplet_packet(0, triplets))
+
+
+def build_x26_packets(triplets: Sequence[int]) -> list[tuple[int, str]]:
+    """Pack a list of X/26 enhancement triplets into sequential `(26, payload)` packets."""
+    if not triplets:
+        return []
+    term = 63 | (0x1F << 6)  # Address 63, Mode 0x1F = Termination marker
+    items = list(triplets) + [term]
+    out: list[tuple[int, str]] = []
+    dc = 0
+    for start in range(0, len(items), 13):
+        chunk = items[start : start + 13]
+        while len(chunk) < 13:
+            chunk.append(term)
+        out.append((26, encode_vbit2_triplet_packet(dc, chunk)))
+        dc += 1
+        if dc > 15:
+            break
+    return out
+
+
+def x26_set_row(row: int, col: int = 0) -> int:
+    addr = 40 if row == 24 else (40 + row)
+    return (addr & 0x3F) | (0x04 << 6) | ((col & 0x3F) << 11)
+
+
+def x26_g2_char(col: int, g2_byte: int) -> int:
+    return (col & 0x3F) | (0x0F << 6) | ((g2_byte & 0x7F) << 11)
+
+
+def x26_diacritic_char(col: int, base_ascii: str, diacritic: int) -> int:
+    return (col & 0x3F) | ((0x10 | (diacritic & 0x0F)) << 6) | ((ord(base_ascii[0]) & 0x7F) << 11)

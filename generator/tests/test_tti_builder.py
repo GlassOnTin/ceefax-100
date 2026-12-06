@@ -332,3 +332,13 @@ class TestStarterTemplatesAndPages:
         assert len(p550.subpages) == 12
         assert p550.subpages[9].subcode == "0010"
         assert p550.subpages[11].subcode == "0012"
+
+        # Verify Level 2.5 OL,28 + OL,26 packets on P402 and ws_relay Hamming encoders
+        assert "OL,28," in pages["P402.tti"]
+        assert "OL,26," in pages["P402.tti"]
+        from generator.ws_relay import encode_x27_0_packet, hamming_24_18_encode
+
+        h24 = hamming_24_18_encode(0x2C30F)
+        assert len(h24) == 3
+        x27 = encode_x27_0_packet(1, (0x101, 0x302, 0x401, 0x550, 0x8FF, 0x100))
+        assert len(x27) == 40

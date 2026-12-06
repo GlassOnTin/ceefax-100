@@ -15,6 +15,8 @@ from generator.tti_builder import (
     PageSpec,
     SubpageSpec,
     build_tti,
+    build_x26_packets,
+    build_x28_level25_packet,
     decode_tti_ol,
     encode_cells_to_ol,
     esc,
@@ -25,6 +27,8 @@ from generator.tti_builder import (
     inject_p401_temperatures,
     pad_ol_payload,
     parse_and_validate_tti,
+    x26_g2_char,
+    x26_set_row,
 )
 
 UK_CITIES: dict[str, tuple[str, float, float]] = {
@@ -300,10 +304,22 @@ def _build_coloured_map_subpage(
     )
     out_rows[24] = format_fastext_ol24("Summary", "5-Day", "Travel", "Main Index")
 
+    # Level 2.5 X/28/0: CLUT 16 = deep Atlantic sea-navy 0x013 (17=night 0x002),
+    # with Black Background Colour Substitution so Level 2.5 renders Britain in
+    # Atlantic navy while Level 1 SAA5050 stays pure black!
+    sea_rgb = 0x002 if night_mode else 0x013
+    x28_sea = build_x28_level25_packet(
+        clut2_3_rgb12=[sea_rgb],
+        default_screen_colour=16,
+        default_row_colour=16,
+        black_bg_substitution=True,
+    )
+
     return SubpageSpec(
         rows=out_rows,
         fastext=FastextLinks(0x402, 0x403, 0x430, 0x100, 0x8FF, 0x100),
         cycle_seconds=15,
+        extra_packets=[x28_sea],
     )
 
 
@@ -340,9 +356,20 @@ def build_weather_pages(
         4: divider,
     }
     r = 5
+    x26_deg_triplets: list[int] = []
     for c in cities:
-        line_txt = f"{c.label:<11s} {c.temp_c:2d}C {c.max_c:2d}C {c.min_c:2d}C  {c.condition:<11s}"
+        # Columns: 0=White, 1..11=label, 12=' ', 13..14=temp, 15=' ', 16='C' ...
+        # Let's place ' ' before 'C' and overlay G2 0x30 ('°') on Level 2.5!
+        line_txt = f"{c.label:<11s} {c.temp_c:2d} C {c.max_c:2d} C {c.min_c:2d} C {c.condition:<10s}"
         p402_rows[r] = format_coloured_text_row(Ctrl.ALPHA_WHITE, line_txt[:39])
+        x26_deg_triplets.extend(
+            [
+                x26_set_row(r, 0),
+                x26_g2_char(15, 0x30),  # '°' before first C
+                x26_g2_char(20, 0x30),  # '°' before second C
+                x26_g2_char(25, 0x30),  # '°' before third C
+            ]
+        )
         r += 2
     p402_rows[18] = divider
     p402_rows[19] = format_coloured_text_row(
@@ -358,6 +385,15 @@ def build_weather_pages(
         Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "SOURCE: OPEN-METEO LIVE TELEMETRY"
     )
     p402_rows[24] = format_fastext_ol24("UK Map", "5-Day", "Travel", "Main Index")
+    p402_l25 = [
+        build_x28_level25_packet(
+            clut2_3_rgb12=[0x013],
+            default_screen_colour=16,
+            default_row_colour=16,
+            black_bg_substitution=True,
+        ),
+        *build_x26_packets(x26_deg_triplets),
+    ]
     p402_tti = build_tti(
         PageSpec(
             page_number=0x402,
@@ -367,6 +403,7 @@ def build_weather_pages(
                 SubpageSpec(
                     rows=p402_rows,
                     fastext=FastextLinks(0x401, 0x403, 0x430, 0x100, 0x8FF, 0x100),
+                    extra_packets=p402_l25,
                 )
             ],
         )

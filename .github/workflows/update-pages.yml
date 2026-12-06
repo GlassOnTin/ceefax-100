@@ -2,7 +2,7 @@ name: Update Ceefax Broadcast Pages
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
