@@ -9,10 +9,10 @@ RE,0
 OL,0,  P603  CEEFAX 1 603 Sun 06 DecC16:05/42
 OL,1,S|,,,,,,l|4F````````````````````````````
 OL,2,S " ! j5j=5W j5# #j5   C         MONDAY 
-OL,3,S    +>!j 5Woz%   "m'   G   09:25-22:20 
+OL,3,S    +>!j 5Woz%   "m'   G   09:25-22:00 
 OL,4,S/,,,,,,.-%F````````````````````````````
 OL,5,G09:25 ITV News                         
-OL,6,G09:30 Love Your Weekend with Alan Titc 
+OL,6,G09:30 Love Your Weekend                
 OL,7,G11:30 James Martin's Sunday            
 OL,8,G13:35 ITV Lunchtime News               
 OL,9,G14:00 Film: Classic Matinee            
@@ -23,7 +23,6 @@ OL,13,C19:00  wheel of Fortune
 OL,14,C20:00  Midsomer Murders                
 OL,15,C21:00 I'm a Celebrity, Get Me Out of H 
 OL,16,C22:00 ITV News at Ten                  
-OL,17,G22:20 Sorry, I Didn't Know: Eshaan Akb 
 OL,21,F888 SUBTITLES WHERE AVAILABLE     G1/1 
 OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
 OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
