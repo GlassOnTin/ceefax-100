@@ -1,8 +1,8 @@
 DE,Live and Latest Football Scores
 DS,inserter
 SP,P316.tti
-PN,31600
-SC,0000
+PN,31601
+SC,0001
 PS,8000
 CT,15,T
 RE,0
@@ -10,7 +10,7 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CPREMIER LEAGUE                   1/1   
+OL,4,CPREMIER LEAGUE                   1/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,GEverton         2-2  Fulham          FT
 OL,7,FBarry 19, Dewsbury  Larsson 22, Tete 8 
@@ -21,11 +21,54 @@ OL,11,
 OL,12,GSpurs           1-1  Arsenal         FT
 OL,13,FKudus 37            Magalhaes 74       
 OL,14,                                        
-OL,15,GBurnley         1-1  Preston         FT
-OL,16,FHatate 17           Devine 66          
-OL,17,                                        
-OL,18,GHibernian        v   Rangers        FIX
-OL,19,                                        
+OL,15,GBlackburn        v   Norwich City   FIX
+OL,16,                                        
+OL,17,GMillwall         v   Sheffield Utd  FIX
+OL,18,                                        
+OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
+OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
+OL,24,AFootballBTables   CPools    FMain Index
+FL,302,324,339,100,8FF,100
+PN,31602
+SC,0002
+PS,8000
+CT,15,T
+RE,0
+OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCHAMPIONSHIP                     2/3   
+OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,GQPR              v   Wolves         FIX
+OL,7,                                        
+OL,8,GSwansea          v   Bolton         FIX
+OL,9,                                        
+OL,10,GWest Brom        v   Cardiff        FIX
+OL,11,                                        
+OL,12,GWrexham          v   Charlton       FIX
+OL,13,                                        
+OL,14,GBirmingham       v   Watford        FIX
+OL,15,                                        
+OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
+OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
+OL,24,AFootballBTables   CPools    FMain Index
+FL,302,324,339,100,8FF,100
+PN,31603
+SC,0003
+PS,8000
+CT,15,T
+RE,0
+OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCHAMPIONSHIP                     3/3   
+OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,GWest Ham         v   Boro           FIX
+OL,7,                                        
+OL,8,GHibernian        v   Rangers        FIX
+OL,9,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index
