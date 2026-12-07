@@ -224,9 +224,9 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         15: format_coloured_text_row(Ctrl.ALPHA_CYAN, "Departures operating to schedule; check"),
         16: format_coloured_text_row(Ctrl.ALPHA_CYAN, "CalMac & NorthLink swells on West Coast"),
         19: div_cyan,
-        20: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK Weather Map 401   Regional News 160"),
+        20: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK Map 401  Shipping 404  Flights 440"),
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "WEATHER 401  OUTLOOK 402  REGIONS 160"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MAP 401  SHIPPING 404  FLIGHTS 440"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX TRAVEL   AA / NATIONAL RAIL"
@@ -273,18 +273,23 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         9: pad_ol_payload(
             f"{esc(Ctrl.ALPHA_WHITE)}{ent[2].short_index_35:<35s}{esc(Ctrl.ALPHA_YELLOW)}503"
         ),
-        11: div_mag,
-        13: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "FILM & SCREEN PICKS ........... 526"),
-        15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "DAILY HOROSCOPES (12 SIGNS) ... 550"),
-        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NATIONAL LOTTERY NUMBERS ...... 555"),
-        19: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "TV & RADIO LISTINGS ........... 600"),
+        10: div_mag,
+        11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "LETTERS .... 506   FILMS ...... 526"),
+        12: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "VIDEO GAMES  527   TOP 40 ..... 528"),
+        13: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "CEEFAX MUSIC 535   QUIZ GAME .. 540"),
+        14: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "JOKES/PUNS . 546   HOROSCOPES . 550"),
+        15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "LOTTERY .... 555   RECIPES .... 558"),
+        16: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "ART GALLERY  560   CHESS ...... 568"),
+        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEWSROUND .. 570   TELESOFTWARE 700"),
+        19: div_mag,
+        20: format_coloured_text_row(Ctrl.ALPHA_CYAN, "BBC1 & BBC2 Fun Palace Features"),
         22: format_banner_row(
-            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "STARS 550   LOTTERY 555   TV 600"
+            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "QUIZ 540  JOKES 546  ART 560  STARS 550"[:37]
         ),
         23: format_banner_row(
-            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE, "CEEFAX ARTS & ENTERTAINMENT"
+            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE, "CEEFAX ARTS, GAMES & FUN PALACE"
         ),
-        24: format_fastext_ol24("Arts 501", "Stars", "Lottery", "Main Index"),
+        24: format_fastext_ol24("Quiz 540", "Jokes 546", "Art 560", "Stars 550"[:10]),
     }
     out["P500.tti"] = build_tti(
         PageSpec(
@@ -294,7 +299,7 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
             subpages=[
                 SubpageSpec(
                     rows=p500_rows,
-                    fastext=FastextLinks(0x501, 0x550, 0x555, 0x100, 0x8FF, 0x100),
+                    fastext=FastextLinks(0x540, 0x546, 0x560, 0x550, 0x8FF, 0x100),
                 )
             ],
         )
@@ -383,11 +388,11 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         ),
         4: " " * 40,
         5: div_cyan,
-        6: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC ONE SCHEDULE .............. 601"),
-        7: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC TWO SCHEDULE .............. 602"),
-        8: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "ITV1 SCHEDULE ................. 603"),
-        9: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "CHANNEL 4 SCHEDULE ............ 604"),
-        10: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC NATIONAL RADIO ............ 640"),
+        6: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC ONE .. 601   BBC TWO ...... 602"),
+        7: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "ITV1 ..... 603   CHANNEL 4 .... 604"),
+        8: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "CHANNEL 5  605   BBC RADIO .... 640"),
+        9: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "READ HEAR  650   HORSE RACING . 660"),
+        10: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC INFO . 695   TELESOFTWARE . 700"),
         11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "SUBTITLING & 8085 LAB ......... 888"),
         13: div_cyan,
         14: format_coloured_text_row(Ctrl.ALPHA_CYAN, "TONIGHT'S HIGHLIGHTS:"),

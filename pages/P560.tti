@@ -1,0 +1,107 @@
+DE,Teletext Sixel Mosaic Art Gallery
+DS,inserter
+SP,P560.tti
+PN,56001
+SC,0001
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P560  CEEFAX 1 560 Sun 06 DecC16:05/42
+OL,1,E]CCEEFAX ART GALLERY   SIXEL EXPO  1/4 
+OL,2,C"BATTERSEA DUSK" - 2x3 WST MOSAICS     
+OL,4, W    p||//#                #//||p      
+OL,5, W    p                      p      
+OL,6, W                              
+OL,7, W   p    p          p    p     
+OL,8, S  pp  pp||||||||pp  pp    
+OL,9, Q  ########    
+OL,10, Q  ssssssssss    
+OL,11, Q,//////////////////////////////////,  
+OL,12, V pss/,,/ssp  pss/,,,|sss#,,/p   
+OL,13, V ,,//,,  ,,//,,  //,,,,  //,,//       
+OL,14, V  ##,,##,,##,,##,,##,,##,,##,,##,,    
+OL,15, T   ####    ####    ####    ####       
+OL,17,GGiles Gilbert Scott's four-chimney     
+OL,18,FThames silhouette in 72x36 sixels.     
+OL,20,CNext frame: Concorde Supersonic (2/4)  
+OL,22,E]CQUIZ 540   JOKES 546   CHESS 568     
+OL,23,E]GTELETEXT BLOCK GRAPHICS EXHIBITION   
+OL,24,AQuiz 540BJokes 546CChess 568FEnt 500   
+OL,28,@@@@@P@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,540,546,568,500,8FF,100
+PN,56002
+SC,0002
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P560  CEEFAX 1 560 Sun 06 DecC16:05/42
+OL,1,E]CCEEFAX ART GALLERY   SIXEL EXPO  2/4 
+OL,2,C"MACH 2.02 ATLANTIC" - CONCORDE        
+OL,4, W                             p|     
+OL,5, W                       pp||     
+OL,6, W              pppp|||/ #,  
+OL,7, W  pppp||||//##       
+OL,8, W//#########   |//#/           
+OL,9, S        pp||////##       ##           
+OL,10, V  pp|||pp pp|||pp pp|||pp pp|||pp     
+OL,11, V ##sssss###sssss###sssss###sssss##    
+OL,12, V  ####### ####### ####### #######     
+OL,13, T  ##,,##,,##,,##,,##,,##,,##,,##,,    
+OL,16,GBA001 climbing through 60,000 ft       
+OL,17,Fbetween Heathrow and New York JFK.     
+OL,20,CNext frame: Crystal Palace Mast (3/4)  
+OL,22,E]CQUIZ 540   JOKES 546   CHESS 568     
+OL,23,E]GTELETEXT BLOCK GRAPHICS EXHIBITION   
+OL,24,AQuiz 540BJokes 546CChess 568FEnt 500   
+OL,28,@@@@@P@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,540,546,568,500,8FF,100
+PN,56003
+SC,0003
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P560  CEEFAX 1 560 Sun 06 DecC16:05/42
+OL,1,E]CCEEFAX ART GALLERY   SIXEL EXPO  3/4 
+OL,2,C"LINES 17 & 18" - CRYSTAL PALACE TX    
+OL,4, V      p,,##pp   ,,   pp##,,p        
+OL,5, U     s    /pp        pp/    s       
+OL,6, S      ##        |/         ##        
+OL,7, W               |s|                  
+OL,8, W             p/,,/p                
+OL,9, W            |ssssss|               
+OL,10, W          p/,,,,,,,,/p             
+OL,11, R   ppp||||||||||||||ppp      
+OL,12, R,/////////////////////////////////,,  
+OL,13, S  /,/ // / // /,/ // /,/ // / // /    
+OL,16,G6.9375 Mbit/s NRZ teletext bursts      
+OL,17,Fbeaming across London from SE19.       
+OL,20,CNext frame: Intel 8085A Silicon (4/4)  
+OL,22,E]CQUIZ 540   JOKES 546   CHESS 568     
+OL,23,E]GTELETEXT BLOCK GRAPHICS EXHIBITION   
+OL,24,AQuiz 540BJokes 546CChess 568FEnt 500   
+OL,28,@@@@@P@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,540,546,568,500,8FF,100
+PN,56004
+SC,0004
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P560  CEEFAX 1 560 Sun 06 DecC16:05/42
+OL,1,E]CCEEFAX ART GALLERY   SIXEL EXPO  4/4 
+OL,2,C"CERAMIC 8085A" - 1980 LAB TRIBUTE     
+OL,5, V   ppppppppppppppp      
+OL,6, W   /#sssssssssssssssssssssss#/      
+OL,7, S   ||#    |s/ |# |s/ ss          
+OL,8, S     pppps|ps|ps|p||pp        
+OL,9, W   |||||||||||||||||||||||||      
+OL,10, V    / / / / / / / / / / / / / /       
+OL,13,GDedicated to 1980 home-built Intel     
+OL,14,G8080/8085 teletext decoders driving    
+OL,15,F960-byte SAA5050 frame buffers.        
+OL,17,CInspect live 8085 registers on P888!   
+OL,20,GCycle returns to Battersea (1/4).      
+OL,22,E]C8085 LAB 888   MICRO 700   QUIZ 540  
+OL,23,E]GTELETEXT BLOCK GRAPHICS EXHIBITION   
+OL,24,AQuiz 540BJokes 546CChess 568FEnt 500   
+OL,28,@@@@@P@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,540,546,568,500,8FF,100

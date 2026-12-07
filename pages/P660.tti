@@ -1,0 +1,54 @@
+DE,Horse Racing Cards and Results
+DS,inserter
+SP,P660.tti
+PN,66001
+SC,0001
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P660  CEEFAX 1 660 Sun 06 DecC16:05/42
+OL,1,B]@BBC CEEFAX   RACING CARDS & GOING 1/2
+OL,2,CCHELTENHAM - GOING: GOOD TO SOFT       
+OL,3,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,4,F14:25 DECEMBER GOLD HANDICAP (2m 4\f)  
+OL,6,G1 STAGE STAR (IRE)     12-0   7-2      
+OL,7,F2 GA LAW (FR)          11-9   9-2      
+OL,8,G3 IL RIDOTO (FR)       11-2   4-1JF    
+OL,9,F4 FUGITIF (FR)         11-4   4-1JF    
+OL,10,G5 JAMES DU BERLAIS     11-6   8-1      
+OL,11,F6 MADARA (FR)          10-9  10-1      
+OL,13,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,14,COTHER UK MEETINGS & INSPECTIONS:       
+OL,15,GDONCASTER: Good to Soft (Soft in plcs) 
+OL,16,FKELSO:     Soft (Frost covers lifted)  
+OL,17,GWOLVERHAMPTON (AW): Standard           
+OL,19,CLatest Results & Distances on 2/2.     
+OL,22,D]CSPORT 300  SCORES 316  CRICKET 340   
+OL,23,D]GCEEFAX RACING   PRESS ASSOC. DATA    
+OL,24,ASport300BScores   CCricket  FMain Idx  
+FL,300,316,340,100,8FF,100
+PN,66002
+SC,0002
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P660  CEEFAX 1 660 Sun 06 DecC16:05/42
+OL,1,B]@BBC CEEFAX   RACING RESULTS 660   2/2
+OL,2,CLATEST NATIONAL HUNT RESULTS           
+OL,3,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,5,F13:15 CHELTENHAM NOVICES' HURDLE (2m\f)
+OL,6,G1st POTTERS CHARM       11-4F          
+OL,7,G2nd VALGRAND             4-1           
+OL,8,G3rd GALE MAHLER          9-1           
+OL,9,C8 ran. Won by 2{L, 1}L. Tote #3.70.    
+OL,11,F13:50 CHELTENHAM MARES' CHASE (2m 4\f) 
+OL,12,G1st LIMERICK LACE        3-1           
+OL,13,G2nd BRIDES HILL          7-2           
+OL,14,G3rd MARSH WREN          12-1           
+OL,15,C7 ran. Won by \L, 3{L. Non-runners: 0. 
+OL,18,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,19,FFeature Handicap Card on subpage 1/2.  
+OL,22,D]CSPORT 300  SCORES 316  CRICKET 340   
+OL,23,D]GCEEFAX RACING   PRESS ASSOC. DATA    
+OL,24,ASport300BScores   CCricket  FMain Idx  
+FL,300,316,340,100,8FF,100

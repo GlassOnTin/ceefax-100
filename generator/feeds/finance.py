@@ -163,10 +163,11 @@ def build_finance_pages(*, offline: bool = False) -> dict[str, str]:
             f"£1 = Aus Dol   {rates['AUD']:6.4f}  Can Dol {rates['CAD']:6.4f}",
         ),
         19: pad_ol_payload(
-            f"{esc(Ctrl.ALPHA_YELLOW)}{'FULL CURRENCY TABLE':<35s}{esc(Ctrl.ALPHA_WHITE)}220"
+            f"{esc(Ctrl.ALPHA_YELLOW)}{'MARKETS & GOLD':<15s}{esc(Ctrl.ALPHA_WHITE)}205 "
+            f"{esc(Ctrl.ALPHA_YELLOW)}{'FULL # TABLE':<14s}{esc(Ctrl.ALPHA_WHITE)}220"
         ),
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "STERLING RATES 220   NEWS 101"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MARKETS 205   £ RATES 220   NEWS 101"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "BBC CEEFAX CITY & BUSINESS SECTION"

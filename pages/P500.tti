@@ -13,12 +13,17 @@ OL,4,
 OL,5,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,GThe Disney star who turned         C502
 OL,9,GChicago Med star Marlyne Barrett   C503
-OL,11,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,13,CFILM & SCREEN PICKS ........... 526    
-OL,15,CDAILY HOROSCOPES (12 SIGNS) ... 550    
-OL,17,CNATIONAL LOTTERY NUMBERS ...... 555    
-OL,19,CTV & RADIO LISTINGS ........... 600    
-OL,22,E]CSTARS 550   LOTTERY 555   TV 600     
-OL,23,E]GCEEFAX ARTS & ENTERTAINMENT          
-OL,24,AArts 501BStars    CLottery  FMain Index
-FL,501,550,555,100,8FF,100
+OL,10,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,11,CLETTERS .... 506   FILMS ...... 526    
+OL,12,CVIDEO GAMES  527   TOP 40 ..... 528    
+OL,13,CCEEFAX MUSIC 535   QUIZ GAME .. 540    
+OL,14,CJOKES/PUNS . 546   HOROSCOPES . 550    
+OL,15,CLOTTERY .... 555   RECIPES .... 558    
+OL,16,CART GALLERY  560   CHESS ...... 568    
+OL,17,CNEWSROUND .. 570   TELESOFTWARE 700    
+OL,19,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,20,FBBC1 & BBC2 Fun Palace Features        
+OL,22,E]CQUIZ 540  JOKES 546  ART 560  STARS 5
+OL,23,E]GCEEFAX ARTS, GAMES & FUN PALACE      
+OL,24,AQuiz 540BJokes 546CArt 560  FStars 550 
+FL,540,546,560,550,8FF,100

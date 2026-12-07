@@ -294,14 +294,17 @@ class TestStarterTemplatesAndPages:
         from generator.broadcast import generate_full_carousel
 
         pages = generate_full_carousel(offline=True, use_llm=False)
-        assert len(pages) >= 60
+        assert len(pages) == 91
 
         available_hex = {
             f"{parse_and_validate_tti(tti, source_name=name).page_number:03X}"
             for name, tti in pages.items()
         }
+        # All 8 BBC Ceefax magazines (100s through 800s) must be populated
+        magazines = {h[0] for h in available_hex}
+        assert magazines == {"1", "2", "3", "4", "5", "6", "7", "8"}
 
-        # Every Fastext link across all 62 pages must resolve to an existing page (or 8FF)
+        # Every Fastext link across all 91 pages must resolve to an existing page (or 8FF)
         for name, tti in pages.items():
             parsed = parse_and_validate_tti(tti, source_name=name)
             for sub in parsed.subpages:
@@ -313,7 +316,7 @@ class TestStarterTemplatesAndPages:
                             f"{name} Fastext link {hex_code} missing from carousel"
                         )
 
-        # Every 3-digit page listed on P100 directory rows (9..21) and P199 A-Z rows (5..15) must exist
+        # Every 3-digit page listed on P100 directory rows (9..21) and P199 A-Z rows (5..17) must exist
         p100 = parse_and_validate_tti(pages["P100.tti"], source_name="P100.tti")
         assert len(p100.subpages) == 6
         for r in range(9, 22):
@@ -322,11 +325,63 @@ class TestStarterTemplatesAndPages:
                 assert m in available_hex, f"Dead P100 directory link: {m}"
 
         p199 = parse_and_validate_tti(pages["P199.tti"], source_name="P199.tti")
+        assert len(p199.subpages) == 3
         for sub in p199.subpages:
-            for r in range(5, 16):
-                line = render_row_preview(sub.rows[r])
-                for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
-                    assert m in available_hex, f"Dead P199 A-Z link: {m}"
+            for r in range(5, 18):
+                if r in sub.rows:
+                    line = render_row_preview(sub.rows[r])
+                    for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
+                        assert m in available_hex, f"Dead P199 A-Z link: {m}"
+
+        # Magazine sub-indexes (P200, P300, P400, P500, P600, P700) directory rows must resolve
+        for idx_page, row_span in [
+            ("P300.tti", range(7, 14)),
+            ("P400.tti", range(7, 18)),
+            ("P500.tti", range(11, 18)),
+            ("P600.tti", range(6, 12)),
+        ]:
+            parsed_idx = parse_and_validate_tti(pages[idx_page], source_name=idx_page)
+            for r in row_span:
+                if r in parsed_idx.subpages[0].rows:
+                    line = render_row_preview(parsed_idx.subpages[0].rows[r])
+                    for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
+                        assert m in available_hex, f"Dead {idx_page} link: {m}"
+
+        # Verify Brainbox Fastext Quiz (P540->P541->P542->P543->P544, wrong->P545->P540)
+        quiz_chain = [
+            ("P540.tti", 1, 0x541),  # Green
+            ("P541.tti", 2, 0x542),  # Yellow
+            ("P542.tti", 0, 0x543),  # Red
+            ("P543.tti", 3, 0x544),  # Cyan
+        ]
+        for q_file, win_btn, next_hex in quiz_chain:
+            q_parsed = parse_and_validate_tti(pages[q_file], source_name=q_file)
+            fl = q_parsed.subpages[0].fastext
+            assert fl is not None
+            assert fl[win_btn] == next_hex
+            for btn in range(4):
+                if btn != win_btn:
+                    assert fl[btn] == 0x545
+        p545 = parse_and_validate_tti(pages["P545.tti"], source_name="P545.tti")
+        assert p545.subpages[0].fastext[0] == 0x540
+
+        # Verify Jokes (P546), Mosaic Art Gallery (P560), Chess (P568), Shipping (P404), Telesoftware (P700/701)
+        p546 = parse_and_validate_tti(pages["P546.tti"], source_name="P546.tti")
+        assert len(p546.subpages) == 3
+        assert any(Ctrl.CONCEAL in row for row in p546.subpages[0].rows.values())
+
+        p560 = parse_and_validate_tti(pages["P560.tti"], source_name="P560.tti")
+        assert len(p560.subpages) == 4
+        assert "OL,28," in pages["P560.tti"]
+
+        p568 = parse_and_validate_tti(pages["P568.tti"], source_name="P568.tti")
+        assert "1.Qh6!" not in render_row_preview(p568.subpages[0].rows[17], reveal=False)
+        assert "1.Qh6!" in render_row_preview(p568.subpages[0].rows[17], reveal=True)
+
+        p404 = parse_and_validate_tti(pages["P404.tti"], source_name="P404.tti")
+        assert len(p404.subpages) == 2
+
+        assert "|ACEEFAX1|" in pages["P701.tti"]
 
         p550 = parse_and_validate_tti(pages["P550.tti"], source_name="P550.tti")
         assert len(p550.subpages) == 12

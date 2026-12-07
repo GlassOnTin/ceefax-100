@@ -1,0 +1,55 @@
+DE,Met Office Shipping Forecast
+DS,inserter
+SP,P404.tti
+PN,40401
+SC,0001
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P404  CEEFAX 1 404 Sun 06 DecC16:05/42
+OL,1,D]CMET OFFICE   SHIPPING FORECAST  1/2  
+OL,2,AGALE WARNINGS: VIKING FORTIES HEBRIDES 
+OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,4,CVIKING, NORTH UTSIRE, SOUTH UTSIRE     
+OL,5,GNW 6 to gale 8. Rough or very rough.   
+OL,6,FWintry showers. Good, occasionally mod 
+OL,8,CFORTIES, CROMARTY, FORTH, TYNE         
+OL,9,GWesterly 5 to 7, veering NW 6 later.   
+OL,10,FModerate or rough. Squally showers.    
+OL,12,CDOGGER, FISHER, GERMAN BIGHT           
+OL,13,GSW 5 or 6, becoming cyclonic 4 or 5.   
+OL,14,FModerate. Rain then fair. Good.        
+OL,16,CHUMBER, THAMES, DOVER, WIGHT           
+OL,17,GWesterly 4 or 5, backing SW 5 later.   
+OL,18,FSlight or moderate. Mainly fair. Good. 
+OL,20,CWestern & Atlantic areas on 2/2.       
+OL,22,D]CUK MAP 401   SUMMARY 402   TRAVEL 430
+OL,23,D]GON BEHALF OF MARITIME & COASTGUARD   
+OL,24,AUK Map  BSummary  CTravel   FWthr 400  
+FL,401,402,430,400,8FF,100
+PN,40402
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P404  CEEFAX 1 404 Sun 06 DecC16:05/42
+OL,1,D]CMET OFFICE   SHIPPING FORECAST  2/2  
+OL,2,FGENERAL SYNOPSIS: LOW ICELAND 976 MB   
+OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,4,CPORTLAND, PLYMOUTH, BISCAY, FITZROY    
+OL,5,GSW 5 or 6, occasionally 7 in west.     
+OL,6,FModerate or rough. Occasional drizzle. 
+OL,8,CSOLE, LUNDY, FASTNET, IRISH SEA        
+OL,9,GWest 5 or 6, backing SW 6 or 7 later.  
+OL,10,FRough in west. Passing showers. Good.  
+OL,12,CSHANNON, ROCKALL, MALIN, HEBRIDES      
+OL,13,GWesterly gale 8, severe gale 9 Rockall 
+OL,14,FVery rough or high. Hail squalls. Mod. 
+OL,16,CBAILEY, FAIR ISLE, FAEROES, SE ICELAND 
+OL,17,GCyclonic 6 to gale 8, N 7 in SE Icelnd 
+OL,18,FRough or very rough. Snow showers.     
+OL,20,CRadio 4 LW 198 kHz: 00:48 & 05:20.     
+OL,22,D]CUK MAP 401   SUMMARY 402   RADIO 640 
+OL,23,D]GON BEHALF OF MARITIME & COASTGUARD   
+OL,24,AUK Map  BSummary  CTravel   FWthr 400  
+FL,401,402,430,400,8FF,100

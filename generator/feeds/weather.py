@@ -471,19 +471,18 @@ def build_weather_pages(
         ),
         4: " " * 40,
         6: divider,
-        8: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK WEATHER MAP (DAY & NIGHT) .. 401"),
-        10: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK REGIONAL TEMPS TABLE ....... 402"),
-        12: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "5-DAY CITY FORECASTS .......... 403"),
-        14: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK RAIL, ROADS & AIRPORTS ..... 430"),
-        16: divider,
-        18: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Live Open-Meteo temperatures auto-sync"
-        ),
-        19: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "in your browser on page load."
+        7: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK WEATHER MAP (DAY & NIGHT) .. 401"),
+        9: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK REGIONAL TEMPS TABLE ....... 402"),
+        11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "5-DAY CITY FORECASTS .......... 403"),
+        13: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "MET OFFICE SHIPPING FORECAST .. 404"),
+        15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK RAIL, ROADS & FERRIES ...... 430"),
+        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK AIRPORT FLIGHT CHECK ....... 440"),
+        19: divider,
+        20: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "Live Open-Meteo UK temps + Met Office"
         ),
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MAP 401  TABLE 402  5-DAY 403  TR 430"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MAP 401  SHIPPING 404  FLIGHTS 440"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX WEATHER   MET OFFICE / LIVE"

@@ -11,8 +11,10 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+from generator.feeds.features import build_feature_pages
 from generator.feeds.finance import build_finance_pages
 from generator.feeds.football import build_football_pages
+from generator.feeds.heritage import build_heritage_pages
 from generator.feeds.horoscopes import build_horoscope_pages
 from generator.feeds.listings import build_travel_ent_tv_pages
 from generator.feeds.news import build_news_pages, fetch_news_bundle
@@ -58,18 +60,18 @@ def _build_p100_carousel(p100_template: str, top_stories: list[WireArticle]) -> 
 
     dir_overrides: dict[int, str] = {
         9: pair("A-Z INDEX", "199", "NEWS HEADLINES", "101"),
-        10: pair("NEWS INDEX", "102", "NEWS SUMMARY", "103"),
-        11: pair("WORLD NEWS", "115", "UK REGIONS", "160"),
-        12: pair("POLITICS", "118", "NEWSFLASH", "150"),
-        13: pair("FINANCE", "200", "STERLING £ FX", "220"),
-        14: " " * 40,
-        15: pair("SPORT INDEX", "300", "FOOTBALL", "302"),
-        16: pair("LIVE SCORES", "316", "LEAGUE TABLES", "324"),
-        17: pair("FOOTBALL POOLS", "339", "WEATHER MAP", "401"),
-        18: pair("TRAVEL NEWS", "430", "TV LISTINGS", "600"),
-        19: pair("ENTERTAINMENT", "500", "HOROSCOPES", "550"),
-        20: pair("LOTTERY", "555", "RADIO", "640"),
-        21: pair("SCI-TECH", "154", "8085 TRIBUTE", "888"),
+        10: pair("WORLD NEWS", "115", "UK REGIONS", "160"),
+        11: pair("POLITICS", "118", "ON THIS DAY", "190"),
+        12: pair("FINANCE", "200", "STERLING £ FX", "220"),
+        13: pair("SPORT INDEX", "300", "FOOTBALL", "302"),
+        14: pair("LIVE SCORES", "316", "CRICKET / F1", "340"),
+        15: pair("WEATHER MAP", "401", "SHIPPING FCST", "404"),
+        16: pair("TRAVEL NEWS", "430", "FLIGHTS", "440"),
+        17: pair("ENTERTAINMENT", "500", "TOP 40 CHARTS", "528"),
+        18: pair("QUIZ GAME", "540", "JOKES & PUNS", "546"),
+        19: pair("HOROSCOPES", "550", "ART GALLERY", "560"),
+        20: pair("CHESS", "568", "TV LISTINGS", "600"),
+        21: pair("TELESOFTWARE", "700", "8085 TRIBUTE", "888"),
     }
 
     subs: list[SubpageSpec] = []
@@ -132,71 +134,98 @@ def _build_p199_az_index() -> str:
     sub1: dict[int, str] = {
         0: format_header_ol0(0x199),
         1: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   A-Z DIRECTORY (A-M) 1/2"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   A-Z DIRECTORY (A-F) 1/3"
         ),
         3: divider,
-        5: pair("8085 BUS MON", "888", "FOOTBALL", "302"),
-        6: pair("A-Z INDEX", "199", "FOOTBALL POOLS", "339"),
-        7: pair("ARTS & ENT", "500", "FX STERLING", "220"),
-        8: pair("BBC1 LISTINGS", "601", "HOME NEWS", "104"),
-        9: pair("BBC2 LISTINGS", "602", "HOROSCOPES", "550"),
-        10: pair("BUSINESS", "201", "ITV1 LISTINGS", "603"),
-        11: pair("CHANNEL 4 TV", "604", "LEAGUE TABLES", "324"),
-        12: pair("ENGLAND NEWS", "160", "LIVE SCORES", "316"),
-        13: pair("FILM REVIEWS", "526", "LOTTERY", "555"),
-        14: pair("FINANCE INDEX", "200", "MAIN INDEX", "100"),
-        15: pair("FIVE-DAY WTHR", "403", "MIX NEWSFLASH", "150"),
-        17: divider,
+        5: pair("8085 BUS MON", "888", "CHANNEL 4 TV", "604"),
+        6: pair("A-Z INDEX", "199", "CHANNEL 5 TV", "605"),
+        7: pair("ALMANAC", "190", "CHESS", "568"),
+        8: pair("ART GALLERY", "560", "COMMUNITY", "650"),
+        9: pair("ARTS & ENT", "500", "CRICKET", "340"),
+        10: pair("BACKCHAT MAIL", "506", "ENGLAND NEWS", "160"),
+        11: pair("BBC INFO", "695", "FILM REVIEWS", "526"),
+        12: pair("BBC1 LISTINGS", "601", "FINANCE INDEX", "200"),
+        13: pair("BBC2 LISTINGS", "602", "FIVE-DAY WTHR", "403"),
+        14: pair("BRAINBOX QUIZ", "540", "FLIGHTS", "440"),
+        15: pair("BUSINESS", "201", "FOOTBALL", "302"),
+        16: pair("CEEFAX MUSIC", "535", "FOOTBALL POOLS", "339"),
+        17: pair("CHAMPIONSHIP", "324", "FORMULA 1", "360"),
+        19: divider,
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUBPAGE 2 FOR N-Z DIRECTORY"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUBPAGES 2/3 & 3/3 FOR G-Z INDEX"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "KEY ANY 3-DIGIT PAGE ON REMOTE"
         ),
-        24: format_fastext_ol24("Main Idx", "News", "Football", "Weather"),
+        24: format_fastext_ol24("Main Idx", "News", "Quiz 540", "Art 560"),
     }
 
     sub2: dict[int, str] = {
         0: format_header_ol0(0x199),
         1: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   A-Z DIRECTORY (N-Z) 2/2"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   A-Z DIRECTORY (G-P) 2/3"
         ),
         3: divider,
-        5: pair("N.IRELAND", "160", "SPORT STORIES", "303"),
-        6: pair("NEWS HEADLINES", "101", "SUBTITLES/8085", "888"),
-        7: pair("NEWS INDEX", "102", "SUMMARY NEWS", "103"),
-        8: pair("NEWSFLASH BOX", "150", "TABLES (EFL)", "324"),
-        9: pair("POLITICS", "118", "TRAVEL NEWS", "430"),
-        10: pair("POOLS COUPON", "339", "TV MAIN GUIDE", "600"),
-        11: pair("PREMIER TABLE", "324", "UK REGIONS", "160"),
-        12: pair("RADIO GUIDE", "640", "WALES NEWS", "160"),
-        13: pair("REGIONAL WTHR", "402", "WEATHER INDEX", "400"),
-        14: pair("SCI-TECH", "154", "WEATHER MAP", "401"),
-        15: pair("SCOTLAND NEWS", "160", "WORLD NEWS", "115"),
-        17: divider,
+        5: pair("FX STERLING", "220", "MAIN INDEX", "100"),
+        6: pair("GAMES REVIEWS", "527", "MARKETS & GOLD", "205"),
+        7: pair("HOME NEWS", "104", "MIX NEWSFLASH", "150"),
+        8: pair("HOROSCOPES", "550", "N.IRELAND", "160"),
+        9: pair("HORSE RACING", "660", "NEWS HEADLINES", "101"),
+        10: pair("ITV1 LISTINGS", "603", "NEWS INDEX", "102"),
+        11: pair("JOKES & PUNS", "546", "NEWS SUMMARY", "103"),
+        12: pair("KITCHEN RECPE", "558", "NEWSROUND", "570"),
+        13: pair("LEAGUE TABLES", "324", "ON THIS DAY", "190"),
+        14: pair("LETTERS", "506", "POLITICS", "118"),
+        15: pair("LIVE SCORES", "316", "POOLS COUPON", "339"),
+        16: pair("LOTTERY", "555", "PREMIER TABLE", "324"),
+        19: divider,
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "ALL LISTED PAGES LIVE IN CAROUSEL"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUBPAGE 3/3 FOR Q-Z DIRECTORY"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CLICK ANY NUMBER ON CRT GLASS"
         ),
-        24: format_fastext_ol24("Main Idx", "News", "Football", "Weather"),
+        24: format_fastext_ol24("Main Idx", "News", "Quiz 540", "Art 560"),
     }
 
+    sub3: dict[int, str] = {
+        0: format_header_ol0(0x199),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   A-Z DIRECTORY (Q-Z) 3/3"
+        ),
+        3: divider,
+        5: pair("QUIZ BRAINBOX", "540", "SUBTITLES/8085", "888"),
+        6: pair("RACING CARDS", "660", "TELESOFTWARE", "700"),
+        7: pair("RADIO GUIDE", "640", "TEST PAGE R&D", "198"),
+        8: pair("READ HEAR", "650", "TOP 40 CHARTS", "528"),
+        9: pair("RECIPES", "558", "TRAVEL NEWS", "430"),
+        10: pair("REGIONAL WTHR", "402", "TV MAIN GUIDE", "600"),
+        11: pair("RIDDLES", "546", "UK REGIONS", "160"),
+        12: pair("RUGBY UNION", "370", "WALES NEWS", "160"),
+        13: pair("SCI-TECH", "154", "WEATHER INDEX", "400"),
+        14: pair("SCOTLAND NEWS", "160", "WEATHER MAP", "401"),
+        15: pair("SHIPPING FCST", "404", "WORLD NEWS", "115"),
+        16: pair("SPORT INDEX", "300", "YOUTH NEWS", "570"),
+        19: divider,
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "ALL 8 MAGAZINES (100-888) ON AIR"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CLICK ANY NUMBER ON CRT GLASS"
+        ),
+        24: format_fastext_ol24("Main Idx", "News", "Quiz 540", "Art 560"),
+    }
+
+    fl_az = FastextLinks(0x100, 0x101, 0x540, 0x560, 0x8FF, 0x100)
     return build_tti(
         PageSpec(
             page_number=0x199,
             description="A-Z Page Directory",
             source_path="P199.tti",
             subpages=[
-                SubpageSpec(
-                    rows=sub1,
-                    fastext=FastextLinks(0x100, 0x101, 0x302, 0x401, 0x8FF, 0x100),
-                ),
-                SubpageSpec(
-                    rows=sub2,
-                    fastext=FastextLinks(0x100, 0x101, 0x302, 0x401, 0x8FF, 0x100),
-                ),
+                SubpageSpec(rows=sub1, fastext=fl_az),
+                SubpageSpec(rows=sub2, fastext=fl_az),
+                SubpageSpec(rows=sub3, fastext=fl_az),
             ],
         )
     )
@@ -222,6 +251,8 @@ def generate_full_carousel(
     pages.update(build_horoscope_pages(use_llm=use_llm and not offline))
     # Note: listings.py builds P500 (richer version with BBC Arts RSS), P501..503, P526, P555, P430, P600..640
     pages.update(build_travel_ent_tv_pages(offline=offline))
+    pages.update(build_feature_pages())
+    pages.update(build_heritage_pages(offline=offline))
     pages["P888.tti"] = (TEMPLATES_DIR / "P888_tribute.tti").read_text(encoding="ascii")
 
     for fname, content in sorted(pages.items()):

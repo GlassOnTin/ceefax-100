@@ -1,0 +1,30 @@
+DE,Ceefax Chess Column and Mate in Two
+DS,inserter
+SP,P568.tti
+PN,56800
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P568  CEEFAX 1 568 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   CHESS COLUMN 568        
+OL,2,CDAILY PROBLEM: WHITE TO MATE IN TWO    
+OL,3,FWhite: Ke4, Qh4, Rg3, Nf6 (UPPER)      
+OL,4,GBlack: Kh8, Bf8, Pawns e7, h7 (lower)  
+OL,6,G  8 | .  .  .  .  .  b  .  k |         
+OL,7,G  7 | .  .  .  .  p  .  .  p |         
+OL,8,F  6 | .  .  .  .  .  N  .  . |         
+OL,9,G  5 | .  .  .  .  .  .  .  . |         
+OL,10,F  4 | .  .  .  .  K  .  .  Q |         
+OL,11,F  3 | .  .  .  .  .  .  R  . |         
+OL,12,G  2 | .  .  .  .  .  .  .  . |         
+OL,13,G  1 | .  .  .  .  .  .  .  . |         
+OL,14,C      a  b  c  d  e  f  g  h           
+OL,16,CPress REVEAL for key move & mates:     
+OL,17,BXKEY: 1.Qh6! Bxh6 2.Rg8# (1...Bg7      
+OL,18,BX2.Qxg7#; 1...exf6 2.Qxf8#; 2.Qxh7#)   
+OL,20,FBrainbox Quiz 540   Art Gallery 560    
+OL,22,D]CQUIZ 540   JOKES 546   GALLERY 560   
+OL,23,D]GCEEFAX CHESS   BRITISH CHESS FED.    
+OL,24,AQuiz 540BJokes 546CArt 560  FEnt 500   
+FL,540,546,560,500,8FF,100

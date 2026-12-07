@@ -1,0 +1,25 @@
+DE,Brainbox Fastext Quiz Question 3
+DS,inserter
+SP,P542.tti
+PN,54200
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P542  CEEFAX 1 542 Sun 06 DecC16:05/42
+OL,1,C]@CEEFAX FUN PALACE   BRAINBOX Q3 OF 4 
+OL,3,FMQUESTION 3 OF 4                       
+OL,4,                                        
+OL,5,SZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,7,GHow many character columns wide is a   
+OL,8,Gstandard World System Teletext row?    
+OL,10,SZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,12,A[RED]    G40 cols                      
+OL,14,B[GREEN]  G32 cols                      
+OL,16,C[YELLOW] G64 cols                      
+OL,18,F[CYAN]   G80 cols                      
+OL,20,CPress matching COLOUR button below!    
+OL,22,D]CONE COLOUR ADVANCES - THREE BAMBOOZLE
+OL,23,D]GFUN PALACE   JOKES 546   CHESS 568   
+OL,24,A40 cols B32 cols  C64 cols  F80 cols   
+FL,543,545,545,545,8FF,100

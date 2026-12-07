@@ -1,0 +1,27 @@
+DE,BBC Engineering Teletext Receiver Test
+DS,inserter
+SP,P198.tti
+PN,19800
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P198  CEEFAX 1 198 Sun 06 DecC16:05/42
+OL,1,D]CBBC R&D   TELETEXT RECEIVER TEST 198 
+OL,2,WSVRUQT     
+OL,3,ZWSVRUQT    
+OL,5,CMSAA5050 DOUBLE-HEIGHT LOCK            
+OL,6,                                        
+OL,8,FUK G0 ROM SUBSET (ETS 300 706 RE,0):   
+OL,9,GPound:# Half:\ Qtr:{ 3Qtr:} Div:~      
+OL,10,GArrows:[ ^ ]  Hash:_  Bar:`  Pipe:|    
+OL,12,CFLASH TEST:AH 1HZ SYNC IBSTEADY OK     
+OL,14,V^S_G HOLD-MOSAIC BRIDGE PASS       
+OL,16,CCONCEAL:BX 6.9375 MBIT/S NRZ OK        
+OL,18,FABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789  
+OL,19,Gabcdefghijklmnopqrstuvwxyz !"$%&'()*+  
+OL,20,CPress REVEAL & LVL 2.5 to test modes.  
+OL,22,D]C8085 BUS 888  MICRO 700  BBC INFO 695
+OL,23,D]GKINGSWOOD WARREN  LINES 17-18/330-331
+OL,24,A8085 LabBMicro700 CBBC Info FMain Idx  
+FL,888,700,695,100,8FF,100

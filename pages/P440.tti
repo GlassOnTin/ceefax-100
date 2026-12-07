@@ -1,0 +1,30 @@
+DE,UK Airport Flight Status
+DS,inserter
+SP,P440.tti
+PN,44000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P440  CEEFAX 1 440 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   UK FLIGHT CHECK 440     
+OL,3,CMUK AIRPORT OPERATIONS                 
+OL,4,                                        
+OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,FAIRPORT          CODE  STATUS          
+OL,7,GHeathrow T2-T5   LHR   ON SCHEDULE     
+OL,8,FLondon Gatwick   LGW   ON SCHEDULE     
+OL,9,GManchester       MAN   ON SCHEDULE     
+OL,10,FLondon Stansted  STN   ON SCHEDULE     
+OL,11,GEdinburgh        EDI   DE-ICING CARE   
+OL,12,FGlasgow Intl     GLA   ON SCHEDULE     
+OL,13,GBelfast Intl     BFS   ON SCHEDULE     
+OL,14,FCardiff Wales    CWL   ON SCHEDULE     
+OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,17,CNATS UK AIRSPACE FLOW BULLETIN:        
+OL,18,GNorth Atlantic tracks & UK terminal    
+OL,19,Gcontrol sectors operating normally.    
+OL,22,D]CRAIL/ROADS 430  SHIPPING 404  MAP 401
+OL,23,D]GPASSENGERS: VERIFY WITH CARRIER DESK 
+OL,24,ATravel  BShipping CUK Map   FWthr 400  
+FL,430,404,401,400,8FF,100

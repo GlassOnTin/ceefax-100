@@ -1,0 +1,25 @@
+DE,Brainbox Fastext Quiz Question 2
+DS,inserter
+SP,P541.tti
+PN,54100
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P541  CEEFAX 1 541 Sun 06 DecC16:05/42
+OL,1,C]@CEEFAX FUN PALACE   BRAINBOX Q2 OF 4 
+OL,3,FMQUESTION 2 OF 4                       
+OL,4,                                        
+OL,5,SZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,7,GWhich Mullard chip generated Level 1   
+OL,8,GTeletext characters inside BBC Micros? 
+OL,10,SZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,12,A[RED]    GZ80A                         
+OL,14,B[GREEN]  GMOS 6502                     
+OL,16,C[YELLOW] GSAA5050                      
+OL,18,F[CYAN]   GSN76489                      
+OL,20,CPress matching COLOUR button below!    
+OL,22,D]CONE COLOUR ADVANCES - THREE BAMBOOZLE
+OL,23,D]GFUN PALACE   JOKES 546   CHESS 568   
+OL,24,AZ80A    BMOS 6502 CSAA5050  FSN76489   
+FL,545,545,542,545,8FF,100

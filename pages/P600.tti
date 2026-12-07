@@ -7,15 +7,15 @@ PS,8000
 CT,18,T
 RE,0
 OL,0,  P600  CEEFAX 1 600 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   TV & RADIO GUIDE (SUN)  
+OL,1,D]CBBC CEEFAX   TV & RADIO GUIDE (MON)  
 OL,3,CMTELEVISION & RADIO LISTINGS           
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,CBBC ONE SCHEDULE .............. 601    
-OL,7,CBBC TWO SCHEDULE .............. 602    
-OL,8,CITV1 SCHEDULE ................. 603    
-OL,9,CCHANNEL 4 SCHEDULE ............ 604    
-OL,10,CBBC NATIONAL RADIO ............ 640    
+OL,6,CBBC ONE .. 601   BBC TWO ...... 602    
+OL,7,CITV1 ..... 603   CHANNEL 4 .... 604    
+OL,8,CCHANNEL 5  605   BBC RADIO .... 640    
+OL,9,CREAD HEAR  650   HORSE RACING . 660    
+OL,10,CBBC INFO . 695   TELESOFTWARE . 700    
 OL,11,CSUBTITLING & 8085 LAB ......... 888    
 OL,13,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,14,FTONIGHT'S HIGHLIGHTS:                  

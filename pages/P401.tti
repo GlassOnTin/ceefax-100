@@ -9,25 +9,25 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C  1/2    
 OL,2,CSCOTLANDVZ      x||t  #        CLIVE  
-OL,3,FOvercastVZ  h? ~?           GNOW C 
+OL,3,FLight drVZ  h? ~?           GNOW C 
 OL,4,GShowers VZ  " ~px||$              
-OL,5,         VZ   *G 3V?!              
+OL,5,         VZ   *G 4V?!              
 OL,6,         VZ   h%               
 OL,7,         SZ   ~?'!                
 OL,8,CBORDERS SZ   b|0                 
-OL,9,CLight drSZ    kG 6S              
+OL,9,COvercastSZ    kG 7S              
 OL,10,         SZ`|}0+o~0              
-OL,11,CN.IRELNDVZ~?  j0             
-OL,12,FOvercastVZ"G10V  *             
-OL,13,         VZ     #  }            
-OL,14,CNORTH   VZ     `|vG10V            
-OL,15,FOvercastVZ     +ux||         
-OL,16,         VZ      z5        
-OL,17,CWALES/SWVZ    (?         
-OL,18,FOvercastVZ     "#{G 9V~?op         
-OL,19,CSE & LONVZ    x~G 9V%        
-OL,20,FOvercastVZ  x~?//'##!"#! "/'!   CP402> 
-OL,21,FCurrent UK 3C to 10C; wind 5 km/h.     
+OL,11,CN.IRELNDSZ~?  j0             
+OL,12,COvercastSZ"G10S  *             
+OL,13,         SZ     #  }            
+OL,14,CNORTH   SZ     `|vG 9S            
+OL,15,COvercastSZ     +ux||         
+OL,16,         SZ      z5        
+OL,17,CWALES/SWSZ    (?         
+OL,18,COvercastSZ     "#{G 9S~?op         
+OL,19,CSE & LONSZ    x~G 9S%        
+OL,20,COvercastSZ  x~?//'##!"#! "/'!   CP402> 
+OL,21,FCurrent UK 4C to 10C; wind 6 km/h.     
 OL,22,GSummary 402   5-Day Outlook 403    1/2 
 OL,23,D]GMET OFFICE / OPEN-METEO   TRAVEL 430 
 OL,24,ASummary B5-Day    CTravel   FMain Index
@@ -41,25 +41,25 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C   2/2    
 OL,2,CSCOTLANDVZ      x||t  #        CNIGHT 
-OL,3,FFrost riVZ  h? ~?           GMIN C 
+OL,3,FLight drVZ  h? ~?           GMIN C 
 OL,4,GShowers VZ  " ~px||$              
-OL,5,         VZ   *G 0V?!              
+OL,5,         VZ   *G 3V?!              
 OL,6,         VZ   h%               
 OL,7,         SZ   ~?'!                
 OL,8,CBORDERS SZ   b|0                 
-OL,9,CLight drSZ    kG 2S              
+OL,9,COvercastSZ    kG 6S              
 OL,10,         SZ`|}0+o~0              
-OL,11,CN.IRELNDRZ~?  j0             
-OL,12,BOvercastRZ"G 8R  *             
-OL,13,         RZ     #  }            
-OL,14,CNORTH   RZ     `|vG 9R            
-OL,15,BOvercastRZ     +ux||         
-OL,16,         RZ      z5        
-OL,17,CWALES/SWRZ    (?         
-OL,18,BOvercastRZ     "#{G 9R~?op         
-OL,19,CSE & LONRZ    x~G 9R%        
-OL,20,BOvercastRZ  x~?//'##!"#! "/'!   CP402> 
-OL,21,FOvernight min 0C to 9C; wind 5 km/h.   
+OL,11,CN.IRELNDSZ~?  j0             
+OL,12,COvercastSZ"G 9S  *             
+OL,13,         SZ     #  }            
+OL,14,CNORTH   SZ     `|vG 6S            
+OL,15,COvercastSZ     +ux||         
+OL,16,         SZ      z5        
+OL,17,CWALES/SWSZ    (?         
+OL,18,COvercastSZ     "#{G 6S~?op         
+OL,19,CSE & LONSZ    x~G 7S%        
+OL,20,COvercastSZ  x~?//'##!"#! "/'!   CP402> 
+OL,21,FOvernight min 3C to 9C; wind 6 km/h.   
 OL,22,GSummary 402   5-Day Outlook 403    2/2 
 OL,23,D]GMET OFFICE / OPEN-METEO   TRAVEL 430 
 OL,24,ASummary B5-Day    CTravel   FMain Index

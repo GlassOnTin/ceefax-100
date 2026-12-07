@@ -11,12 +11,12 @@ OL,1,D]CBBC WEATHER   UK REGIONAL SUMMARY
 OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,3,CCITY        NOW MAX MIN  CONDITIONS    
 OL,4,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,5,GInverness    3 C  4 C  0 C Overcast    
-OL,7,GEdinburgh    6 C  7 C  2 C Light driz  
-OL,9,GBelfast     10 C 11 C  8 C Overcast    
-OL,11,GManchester  10 C 11 C  9 C Overcast    
-OL,13,GCardiff      9 C 10 C  9 C Overcast    
-OL,15,GLondon       9 C  9 C  9 C Overcast    
+OL,5,GInverness    4 C 11 C  3 C Light driz  
+OL,7,GEdinburgh    7 C 10 C  6 C Overcast    
+OL,9,GBelfast     10 C 11 C  9 C Overcast    
+OL,11,GManchester   9 C 10 C  6 C Overcast    
+OL,13,GCardiff      9 C  9 C  6 C Overcast    
+OL,15,GLondon       9 C  9 C  7 C Overcast    
 OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,19,F5-DAY CITY OUTLOOK ON PAGE 403         
 OL,20,GUK RAIL, ROADS & FERRIES ON PAGE 430   

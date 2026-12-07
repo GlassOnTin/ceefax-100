@@ -1,7 +1,7 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-06T23:46:53Z",
-  "page_count": 62,
+  "generated_at": "2026-12-07T00:19:41Z",
+  "page_count": 91,
   "pages": [
     {
       "page": "100",
@@ -280,15 +280,39 @@
       ]
     },
     {
+      "page": "190",
+      "file": "P190.tti",
+      "description": "Ceefax Almanac On This Day",
+      "subpages": 2,
+      "fastext": [
+        "101",
+        "154",
+        "198",
+        "100"
+      ]
+    },
+    {
+      "page": "198",
+      "file": "P198.tti",
+      "description": "BBC Engineering Teletext Receiver Test",
+      "subpages": 1,
+      "fastext": [
+        "888",
+        "700",
+        "695",
+        "100"
+      ]
+    },
+    {
       "page": "199",
       "file": "P199.tti",
       "description": "A-Z Page Directory",
-      "subpages": 2,
+      "subpages": 3,
       "fastext": [
         "100",
         "101",
-        "302",
-        "401"
+        "540",
+        "560"
       ]
     },
     {
@@ -336,6 +360,18 @@
         "201",
         "101",
         "103",
+        "100"
+      ]
+    },
+    {
+      "page": "205",
+      "file": "P205.tti",
+      "description": "London Market Indicators and Commodities",
+      "subpages": 1,
+      "fastext": [
+        "200",
+        "220",
+        "201",
         "100"
       ]
     },
@@ -520,6 +556,42 @@
       ]
     },
     {
+      "page": "340",
+      "file": "P340.tti",
+      "description": "BBC Sport CRICKET",
+      "subpages": 2,
+      "fastext": [
+        "360",
+        "300",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "360",
+      "file": "P360.tti",
+      "description": "BBC Sport FORMULA 1",
+      "subpages": 2,
+      "fastext": [
+        "370",
+        "300",
+        "302",
+        "100"
+      ]
+    },
+    {
+      "page": "370",
+      "file": "P370.tti",
+      "description": "BBC Sport RUGBY UNION",
+      "subpages": 2,
+      "fastext": [
+        "660",
+        "300",
+        "302",
+        "100"
+      ]
+    },
+    {
       "page": "400",
       "file": "P400.tti",
       "description": "Weather and Travel Index",
@@ -568,6 +640,18 @@
       ]
     },
     {
+      "page": "404",
+      "file": "P404.tti",
+      "description": "Met Office Shipping Forecast",
+      "subpages": 2,
+      "fastext": [
+        "401",
+        "402",
+        "430",
+        "400"
+      ]
+    },
+    {
       "page": "430",
       "file": "P430.tti",
       "description": "UK Travel News",
@@ -580,15 +664,27 @@
       ]
     },
     {
+      "page": "440",
+      "file": "P440.tti",
+      "description": "UK Airport Flight Status",
+      "subpages": 1,
+      "fastext": [
+        "430",
+        "404",
+        "401",
+        "400"
+      ]
+    },
+    {
       "page": "500",
       "file": "P500.tti",
       "description": "Entertainment and Arts Index",
       "subpages": 1,
       "fastext": [
-        "501",
-        "550",
-        "555",
-        "100"
+        "540",
+        "546",
+        "560",
+        "550"
       ]
     },
     {
@@ -628,6 +724,18 @@
       ]
     },
     {
+      "page": "506",
+      "file": "P506.tti",
+      "description": "Backchat Viewer Letters",
+      "subpages": 2,
+      "fastext": [
+        "535",
+        "540",
+        "560",
+        "500"
+      ]
+    },
+    {
       "page": "526",
       "file": "P526.tti",
       "description": "ARTS & ENT - 526",
@@ -637,6 +745,126 @@
         "101",
         "103",
         "100"
+      ]
+    },
+    {
+      "page": "527",
+      "file": "P527.tti",
+      "description": "Video and Computer Games Reviews",
+      "subpages": 2,
+      "fastext": [
+        "528",
+        "540",
+        "700",
+        "500"
+      ]
+    },
+    {
+      "page": "528",
+      "file": "P528.tti",
+      "description": "Official UK Top 40 Singles and Albums",
+      "subpages": 2,
+      "fastext": [
+        "535",
+        "640",
+        "526",
+        "500"
+      ]
+    },
+    {
+      "page": "535",
+      "file": "P535.tti",
+      "description": "Pages from Ceefax Music Guide",
+      "subpages": 1,
+      "fastext": [
+        "506",
+        "528",
+        "560",
+        "500"
+      ]
+    },
+    {
+      "page": "540",
+      "file": "P540.tti",
+      "description": "Brainbox Fastext Quiz Question 1",
+      "subpages": 1,
+      "fastext": [
+        "545",
+        "541",
+        "545",
+        "545"
+      ]
+    },
+    {
+      "page": "541",
+      "file": "P541.tti",
+      "description": "Brainbox Fastext Quiz Question 2",
+      "subpages": 1,
+      "fastext": [
+        "545",
+        "545",
+        "542",
+        "545"
+      ]
+    },
+    {
+      "page": "542",
+      "file": "P542.tti",
+      "description": "Brainbox Fastext Quiz Question 3",
+      "subpages": 1,
+      "fastext": [
+        "543",
+        "545",
+        "545",
+        "545"
+      ]
+    },
+    {
+      "page": "543",
+      "file": "P543.tti",
+      "description": "Brainbox Fastext Quiz Question 4",
+      "subpages": 1,
+      "fastext": [
+        "545",
+        "545",
+        "545",
+        "544"
+      ]
+    },
+    {
+      "page": "544",
+      "file": "P544.tti",
+      "description": "Brainbox Quiz Champion Trophy",
+      "subpages": 1,
+      "fastext": [
+        "540",
+        "546",
+        "560",
+        "500"
+      ]
+    },
+    {
+      "page": "545",
+      "file": "P545.tti",
+      "description": "Brainbox Wrong Answer Try Again",
+      "subpages": 1,
+      "fastext": [
+        "540",
+        "546",
+        "568",
+        "500"
+      ]
+    },
+    {
+      "page": "546",
+      "file": "P546.tti",
+      "description": "Fun Palace Jokes and Riddles",
+      "subpages": 3,
+      "fastext": [
+        "540",
+        "560",
+        "568",
+        "500"
       ]
     },
     {
@@ -660,6 +888,54 @@
         "550",
         "339",
         "500",
+        "100"
+      ]
+    },
+    {
+      "page": "558",
+      "file": "P558.tti",
+      "description": "Ceefax Kitchen Recipe of the Day",
+      "subpages": 1,
+      "fastext": [
+        "550",
+        "555",
+        "506",
+        "500"
+      ]
+    },
+    {
+      "page": "560",
+      "file": "P560.tti",
+      "description": "Teletext Sixel Mosaic Art Gallery",
+      "subpages": 4,
+      "fastext": [
+        "540",
+        "546",
+        "568",
+        "500"
+      ]
+    },
+    {
+      "page": "568",
+      "file": "P568.tti",
+      "description": "Ceefax Chess Column and Mate in Two",
+      "subpages": 1,
+      "fastext": [
+        "540",
+        "546",
+        "560",
+        "500"
+      ]
+    },
+    {
+      "page": "570",
+      "file": "P570.tti",
+      "description": "Newsround Youth News and Space",
+      "subpages": 2,
+      "fastext": [
+        "540",
+        "527",
+        "154",
         "100"
       ]
     },
@@ -724,6 +1000,18 @@
       ]
     },
     {
+      "page": "605",
+      "file": "P605.tti",
+      "description": "Channel 5 Television Listings",
+      "subpages": 1,
+      "fastext": [
+        "601",
+        "604",
+        "640",
+        "600"
+      ]
+    },
+    {
       "page": "640",
       "file": "P640.tti",
       "description": "BBC National Radio Schedule",
@@ -732,6 +1020,66 @@
         "600",
         "601",
         "500",
+        "100"
+      ]
+    },
+    {
+      "page": "650",
+      "file": "P650.tti",
+      "description": "Read Hear Community and Access Guide",
+      "subpages": 1,
+      "fastext": [
+        "888",
+        "695",
+        "600",
+        "100"
+      ]
+    },
+    {
+      "page": "660",
+      "file": "P660.tti",
+      "description": "Horse Racing Cards and Results",
+      "subpages": 2,
+      "fastext": [
+        "300",
+        "316",
+        "340",
+        "100"
+      ]
+    },
+    {
+      "page": "695",
+      "file": "P695.tti",
+      "description": "BBC Information and Ceefax History",
+      "subpages": 1,
+      "fastext": [
+        "198",
+        "700",
+        "888",
+        "100"
+      ]
+    },
+    {
+      "page": "700",
+      "file": "P700.tti",
+      "description": "BBC Micro Telesoftware Index",
+      "subpages": 1,
+      "fastext": [
+        "701",
+        "527",
+        "888",
+        "100"
+      ]
+    },
+    {
+      "page": "701",
+      "file": "P701.tti",
+      "description": "BBC Micro Telesoftware Broadcast Frame",
+      "subpages": 2,
+      "fastext": [
+        "700",
+        "888",
+        "198",
         "100"
       ]
     },

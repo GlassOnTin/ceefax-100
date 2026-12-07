@@ -22,8 +22,8 @@ OL,14,GHeathrow, Gatwick, Manchester, Edin:
 OL,15,FDepartures operating to schedule; check
 OL,16,FCalMac & NorthLink swells on West Coast
 OL,19,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,20,CUK Weather Map 401   Regional News 160 
-OL,22,D]CWEATHER 401  OUTLOOK 402  REGIONS 160
+OL,20,CUK Map 401  Shipping 404  Flights 440  
+OL,22,D]CMAP 401  SHIPPING 404  FLIGHTS 440   
 OL,23,D]GCEEFAX TRAVEL   AA / NATIONAL RAIL   
 OL,24,AUK Map  BOutlook  CRegions  FMain Index
 FL,401,402,160,100,8FF,100

@@ -1,0 +1,29 @@
+DE,BBC Micro Telesoftware Index
+DS,inserter
+SP,P700.tti
+PN,70000
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P700  CEEFAX 2 700 Sun 06 DecC16:05/42
+OL,1,A]CBBC MICRO   TELESOFTWARE INDEX 700   
+OL,3,CMMAGAZINE 7 TELESOFTWARE               
+OL,4,                                        
+OL,5,QZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,GFrom 1983 to 1989 BBC Ceefax broadcast 
+OL,7,Gcomputer programs free over the air to 
+OL,8,GAcorn BBC Micros fitted with the       
+OL,9,GCheese Wedge Teletext Adapter.         
+OL,11,CTHIS WEEK'S DOWNLOAD CAROUSEL:         
+OL,12,F701  CEEFAX.BAS  MODE 7 Banner & Chime 
+OL,13,G527  8-Bit Retro & Homebrew Reviews    
+OL,14,F888  Intel 8085A 960-Byte VRAM Routine 
+OL,16,CBBC BASIC ATS ROM COMMANDS:            
+OL,17,B >*TELETEXT     >*CAT                  
+OL,18,B >CHAIN "CEEFAX1"                      
+OL,20,QZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,22,A]CDOWNLOAD 701  GAMES 527  8085 LAB 888
+OL,23,D]GBBC COMPUTER LITERACY PROJECT 1983   
+OL,24,AProg 701BGames527 C8085 Lab FMain Idx  
+FL,701,527,888,100,8FF,100

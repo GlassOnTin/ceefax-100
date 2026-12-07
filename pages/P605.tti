@@ -1,0 +1,31 @@
+DE,Channel 5 Television Listings
+DS,inserter
+SP,P605.tti
+PN,60500
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P605  CEEFAX 1 605 Sun 06 DecC16:05/42
+OL,1,S|,,,,,,l|4F````````````````````````````
+OL,2,S " ! j5j=5W +% j5 {#3 C         MONDAY 
+OL,3,S    +>!j 5W x4 j7  ."7 G   06:00-22:00 
+OL,4,S/,,,,,,.-%F````````````````````````````
+OL,5,G06:00 Milkshake! Children's Strand     
+OL,6,G09:15 Jeremy Vine                      
+OL,7,G11:30 Storm Huntley                    
+OL,8,G12:45 5 News at Lunchtime              
+OL,9,G14:15 Film: Afternoon Mystery          
+OL,10,G16:00 Bargain-Loving Brits             
+OL,11,G17:00 5 News at 5                      
+OL,12,G18:00 Police Interceptors              
+OL,13,C19:00 Traffic Cops                     
+OL,14,C19:25 5 News Weekend                   
+OL,15,C20:00 All Creatures Great and Small    
+OL,16,C21:00 The Yorkshire Vet                
+OL,17,C22:00 Ben Fogle: New Lives in the Wild 
+OL,21,F888 SUBTITLES WHERE AVAILABLE    1/1   
+OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
+OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,24,ABBC1    BCH4 604  CRadio    FTV Index  
+FL,601,604,640,600,8FF,100

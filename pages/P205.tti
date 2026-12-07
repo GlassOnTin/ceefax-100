@@ -1,0 +1,31 @@
+DE,London Market Indicators and Commodities
+DS,inserter
+SP,P205.tti
+PN,20500
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P205  CEEFAX 1 205 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]Vh<$|0|h4|h<$|h4|h<$|h<$ 
+OL,2,Wj $kj $kj 'kT]Vjw)j55jw1j55jwjw1 
+OL,3,W"###"###"###T///-.,/,-.,-.,-.,-.,-.,///
+OL,4,CLONDON MARKET INDICATORS & COMMODITIES 
+OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,FINDEX / BENCHMARK       VALUE     CHG  
+OL,7,GFTSE 100 Index        8312.40   +24.8  
+OL,8,FFTSE 250 Mid-Cap     20845.10   +61.2  
+OL,9,GFTSE All-Share        4548.75   +12.4  
+OL,10,FUK 10-Yr Gilt Yield     4.24%   -0.03  
+OL,11,GBank of England Rate    4.75%    UNCH  
+OL,13,CENERGY & BULLION (LONDON FIX)          
+OL,14,GBrent Crude (bbl)      $72.85   +0.40  
+OL,15,FGold Bullion (oz)     $2642.50   +8.10 
+OL,16,GSilver Spot (oz)       $31.15   +0.18  
+OL,17,FLME Copper (tonne)    $9085.00  +42.00 
+OL,19,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,20,CLive Sterling # FX Rates on page 220.  
+OL,22,D]CFINANCE 200   BIZ 201   # RATES 220  
+OL,23,D]GBBC CEEFAX CITY & COMMODITIES DESK   
+OL,24,AFinance B# Rates  CBiz News FMain Idx  
+FL,200,220,201,100,8FF,100
