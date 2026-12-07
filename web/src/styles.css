@@ -470,6 +470,16 @@ body {
   text-align: center;
 }
 
+.remote-hint a {
+  color: #9aa8be;
+  text-decoration: none;
+}
+
+.remote-hint a:hover {
+  color: var(--ttx-cyan);
+  text-decoration: underline;
+}
+
 kbd {
   background: #14171d;
   border: 1px solid #343946;

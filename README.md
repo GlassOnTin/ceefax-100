@@ -1,19 +1,36 @@
 # Ceefax 100
 
-World System Teletext Level 1 viewer and VBIT2 `.tti` broadcast carousel, dedicated to 1980 Intel 8080/85 CRT character-display experiments.
+World System Teletext Level 1 / Level 2.5 viewer and 91-page VBIT2 `.tti` broadcast carousel (`138` subpage frames across magazines `100` to `888`), dedicated to 1980 Intel 8080/85 CRT character-display experiments.
 
-Live site: <https://glassontin.github.io/ceefax-100/>
+- Live CRT viewer: <https://glassontin.github.io/ceefax-100/>
+- Live carousel manifest: <https://glassontin.github.io/ceefax-100/pages/manifest.json>
+- Source repository: <https://github.com/GlassOnTin/ceefax-100>
+- Specification and architecture notes: [PLAN.md](PLAN.md)
+- Scheduled generator and Pages builds: <https://github.com/GlassOnTin/ceefax-100/actions>
 
-## Layout
+## Direct Magazine & Feature Links
 
-- `pages/` holds 91 VBIT2 7-bit ASCII `.tti` files (`138` subpage frames) across magazines `100` to `888`: `P100` 6-subpage rotating headline index, `P101` to `P119` BBC UK, World, and Politics stories, `P150` boxed in-vision newsflash, `P154` Sci-Tech, `P160` UK regional news, `P190` Almanac ("On This Day"), `P198` Engineering receiver test, `P199` 3-subpage A-Z directory, `P200` to `P220` Finance, London markets, and Sterling exchange rates, `P300` to `P370` Sport, Football, live scores, league tables, Saturday pools, Cricket, Formula 1, and Rugby Union, `P400` to `P440` Day/Night UK weather map, 5-day outlook, Met Office Shipping Forecast, travel, and UK airport flights, `P500` to `P570` Arts, Backchat letters, Film, Games, Top 40, Ceefax music reel, playable Brainbox Fastext quiz (`P540` to `P545`), conceal/reveal jokes (`P546`), 12-sign Horoscopes (`P550`), Lottery (`P555`), recipes (`P558`), 4-subpage sixel Art Gallery (`P560`), Chess (`P568`), and Newsround (`P570`), `P600` to `P695` BBC1/BBC2/ITV1/C4/C5 TV, Radio, Read Hear, Horse Racing, and BBC Info, `P700` to `P701` BBC Micro Telesoftware, and `P888` 8080/85 tribute and bus monitor.
+| Magazine | Pages | Direct Viewer Links |
+|---|---|---|
+| 100s News & Info | `100`-`199` | [Main Index 100](https://glassontin.github.io/ceefax-100/#page=100) · [Headlines 101](https://glassontin.github.io/ceefax-100/#page=101) · [World 115](https://glassontin.github.io/ceefax-100/#page=115) · [Politics 118](https://glassontin.github.io/ceefax-100/#page=118) · [Newsflash Box 150](https://glassontin.github.io/ceefax-100/#page=150) · [Sci-Tech 154](https://glassontin.github.io/ceefax-100/#page=154) · [UK Regions 160](https://glassontin.github.io/ceefax-100/#page=160) · [On This Day 190](https://glassontin.github.io/ceefax-100/#page=190) · [R&D Test 198](https://glassontin.github.io/ceefax-100/#page=198) · [A-Z Index 199](https://glassontin.github.io/ceefax-100/#page=199) |
+| 200s Finance | `200`-`220` | [Finance Index 200](https://glassontin.github.io/ceefax-100/#page=200) · [Business 201](https://glassontin.github.io/ceefax-100/#page=201) · [Markets & Gold 205](https://glassontin.github.io/ceefax-100/#page=205) · [Sterling FX 220](https://glassontin.github.io/ceefax-100/#page=220) |
+| 300s Sport | `300`-`370` | [Sport Index 300](https://glassontin.github.io/ceefax-100/#page=300) · [Football 302](https://glassontin.github.io/ceefax-100/#page=302) · [Live Scores 316](https://glassontin.github.io/ceefax-100/#page=316) · [Tables 324](https://glassontin.github.io/ceefax-100/#page=324) · [Pools 339](https://glassontin.github.io/ceefax-100/#page=339) · [Cricket 340](https://glassontin.github.io/ceefax-100/#page=340) · [Formula 1 360](https://glassontin.github.io/ceefax-100/#page=360) · [Rugby Union 370](https://glassontin.github.io/ceefax-100/#page=370) |
+| 400s Weather & Travel | `400`-`440` | [Weather Index 400](https://glassontin.github.io/ceefax-100/#page=400) · [UK Map 401](https://glassontin.github.io/ceefax-100/#page=401) · [Regional Temps 402](https://glassontin.github.io/ceefax-100/#page=402) · [5-Day 403](https://glassontin.github.io/ceefax-100/#page=403) · [Shipping Forecast 404](https://glassontin.github.io/ceefax-100/#page=404) · [Travel 430](https://glassontin.github.io/ceefax-100/#page=430) · [Flights 440](https://glassontin.github.io/ceefax-100/#page=440) |
+| 500s Arts & Fun Palace | `500`-`570` | [Arts & Ent 500](https://glassontin.github.io/ceefax-100/#page=500) · [Backchat Letters 506](https://glassontin.github.io/ceefax-100/#page=506) · [Films 526](https://glassontin.github.io/ceefax-100/#page=526) · [Games 527](https://glassontin.github.io/ceefax-100/#page=527) · [Top 40 528](https://glassontin.github.io/ceefax-100/#page=528) · [Ceefax Music 535](https://glassontin.github.io/ceefax-100/#page=535) · [Brainbox Quiz 540](https://glassontin.github.io/ceefax-100/#page=540) · [Jokes & Riddles 546](https://glassontin.github.io/ceefax-100/#page=546) · [Horoscopes 550](https://glassontin.github.io/ceefax-100/#page=550) · [Lottery 555](https://glassontin.github.io/ceefax-100/#page=555) · [Recipes 558](https://glassontin.github.io/ceefax-100/#page=558) · [Sixel Art Gallery 560](https://glassontin.github.io/ceefax-100/#page=560) · [Chess 568](https://glassontin.github.io/ceefax-100/#page=568) · [Newsround 570](https://glassontin.github.io/ceefax-100/#page=570) |
+| 600s TV, Radio & Racing | `600`-`695` | [TV Guide 600](https://glassontin.github.io/ceefax-100/#page=600) · [BBC1 601](https://glassontin.github.io/ceefax-100/#page=601) · [BBC2 602](https://glassontin.github.io/ceefax-100/#page=602) · [ITV1 603](https://glassontin.github.io/ceefax-100/#page=603) · [CH4 604](https://glassontin.github.io/ceefax-100/#page=604) · [CH5 605](https://glassontin.github.io/ceefax-100/#page=605) · [Radio 640](https://glassontin.github.io/ceefax-100/#page=640) · [Read Hear 650](https://glassontin.github.io/ceefax-100/#page=650) · [Horse Racing 660](https://glassontin.github.io/ceefax-100/#page=660) · [BBC Info 695](https://glassontin.github.io/ceefax-100/#page=695) |
+| 700s Telesoftware | `700`-`701` | [BBC Micro Telesoftware Index 700](https://glassontin.github.io/ceefax-100/#page=700) · [MODE 7 Program & Data Frame 701](https://glassontin.github.io/ceefax-100/#page=701) |
+| 800s Subtitles & 8085 Lab | `888` | [1980 Intel 8080/85 Tribute & VRAM Bus Monitor 888](https://glassontin.github.io/ceefax-100/#page=888) |
+
+## Repository Layout
+
+- `pages/` holds 91 VBIT2 7-bit ASCII `.tti` files (`138` subpage frames) with zero dead directory or Fastext links across magazines `100` to `888`.
 - `wasm-core/` is the Rust/WebAssembly decoder and compositor (`ceefax-wasm-core`). It parses `.tti` and live WebSocket packets, runs both the Mullard SAA5050 Level 1 state machine and ETS 300 706 Level 2.5 (`Packet X/26` G2/diacritics, `Packet X/28` 32-colour 12-bit RGB CLUT, full-screen/row colour, Hamming `8/4` and `24/18` FEC), compiles browser JSON payloads into `.tti`, and executes a 33-byte Intel 8085A ROM at `0100H` that copies each `24x40` (`960-byte`, `03C0H`) page frame from `4000H` into video RAM at `8000H`.
-- `web/` is the Vite + TypeScript 4:3 CRT viewer using the CC0 Bedstead font, a `CH1` to `CH5` multi-channel tuner (`CH1` local WASM carousel plus live `zxnet` / `nms-ceefax` / `teefax` / local `:8765` WebSocket VBI streams), a `LVL 1` / `LVL 2.5` hardware mode switch, an in-vision BBC1 Test Card and Studio Clock (`MIX` / `P150`), an infrared remote, startup CORS live sync (BBC UK News RSS, Open-Meteo, ESPN Scores, ECB FX), and optional Chrome `LanguageModel` (Gemini Nano) local sub-editing.
+- `web/` is the Vite + TypeScript 4:3 CRT viewer using the CC0 Bedstead font, a `CH1` to `CH5` multi-channel tuner (`CH1` local WASM carousel plus live `zxnet` / `nms-ceefax` / `teefax` / `chunkytext` / local `:8765` WebSocket VBI streams), a `LVL 1` / `LVL 2.5` hardware mode switch, an in-vision BBC1 Test Card and Studio Clock (`MIX` / `P150`), an infrared remote, startup CORS live sync, and optional Chrome `LanguageModel` (Gemini Nano) local sub-editing.
 - `generator/` refreshes `pages/` every 15 minutes on GitHub Actions from BBC News and Sport RSS, Wikimedia On This Day, ESPN UK scoreboards and standings, Frankfurter FX, TVMaze UK TV schedules, and Open-Meteo UK city data, and includes `ws_relay.py` for streaming `pages/` over the `zxnet` WebSocket VBI protocol.
 
-## VBIT2 Hardware Setup
+## VBIT2 Hardware & WebSocket Relay
 
-`pages/` uses standard 7-bit VBIT2 directives (`PS,8000` transmit bit and 6-field `FL` packets), so a Raspberry Pi running [VBIT2](https://github.com/peterkvt80/vbit2) can broadcast the directory over composite video without conversion:
+`pages/` uses standard 7-bit VBIT2 directives (`PS,8000` transmit bit and 6-field `FL` packets), so a Raspberry Pi running [VBIT2](https://github.com/peterkvt80/vbit2) can broadcast the directory over composite PAL video without conversion:
 
 ```bash
 git clone https://github.com/GlassOnTin/ceefax-100.git ~/ceefax-100
@@ -40,3 +57,19 @@ wasm-bindgen --target web --out-dir ../web/src/wasm-pkg \
 
 cd ../web && npm install && npm test && npm run build
 ```
+
+## Standards, Community Services & Data References
+
+- Teletext specification: [ETSI ETS 300 706 Enhanced Teletext](https://www.etsi.org/deliver/etsi_i_ets/300700_300799/300706/01_60/ets_300706e01p.pdf)
+- Hardware character generator reference: [Mullard SAA5050 Teletext ROM](https://bjh21.me.uk/bedstead/)
+- Font: [Bedstead v3.261](https://bjh21.me.uk/bedstead/) by Ben Harris ([CC0 1.0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/))
+- Raspberry Pi VBI inserter and tools: [peterkvt80/vbit2](https://github.com/peterkvt80/vbit2), [peterkvt80/vbit-iv](https://github.com/peterkvt80/vbit-iv), and [peterkvt80/makenews](https://github.com/peterkvt80/makenews)
+- Live WebSocket teletext services (`CH2` to `CH4`): [NMS Ceefax](https://nmsceefax.co.uk/) ([nathanmediaservices/makenews](https://github.com/nathanmediaservices/makenews)), [Teefax](http://teefax.co.uk/), [Chunkytext](https://www.chunkytext.co.uk/), and Alistair Cree's [ali1234/teletext-viewer](https://github.com/ali1234/teletext-viewer)
+- Historical archives: [The Teletext Museum (mb21)](https://teletext.mb21.co.uk/) and [BBC Ceefax](https://en.wikipedia.org/wiki/Ceefax)
+- Live data feeds: [BBC News & Sport RSS](https://www.bbc.co.uk/news/10628494), [Open-Meteo](https://open-meteo.com/), [ESPN UK Football](https://www.espn.co.uk/football/), [Frankfurter ECB FX](https://frankfurter.dev/), [TVMaze API](https://www.tvmaze.com/api), and [Wikimedia On This Day API](https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day)
+
+## Licence
+
+Licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (`AGPL-3.0-only`); see [LICENSE](LICENSE).
+
+`web/public/fonts/bedstead.woff2` is [Bedstead](https://bjh21.me.uk/bedstead/) by Ben Harris, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
