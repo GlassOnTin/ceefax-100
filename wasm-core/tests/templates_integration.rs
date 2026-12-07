@@ -59,6 +59,6 @@ fn injects_live_weather_json_into_p401_template() {
     }"#;
     let updated = inject_weather_into_p401(&raw, json).unwrap();
     let doc = parse_tti(&updated).unwrap();
-    assert_eq!(&doc.subpages[0].rows[5][19..21], b"-2");
-    assert_eq!(&doc.subpages[0].rows[19][28..30], b"12");
+    assert_eq!(&doc.subpages[0].rows[3][18..20], b"-2");
+    assert_eq!(&doc.subpages[0].rows[20][26..28], b"12");
 }

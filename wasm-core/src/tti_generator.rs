@@ -19,23 +19,45 @@ pub struct LiveNewsPayload {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct LiveWeatherPayload {
     pub inverness: i16,
+    #[serde(default)]
+    pub aberdeen: Option<i16>,
     pub edinburgh: i16,
     pub belfast: i16,
+    #[serde(default)]
+    pub newcastle: Option<i16>,
     pub manchester: i16,
+    #[serde(default)]
+    pub stafford: Option<i16>,
+    #[serde(default)]
+    pub cambridge: Option<i16>,
     pub cardiff: i16,
     pub london: i16,
     #[serde(default)]
+    pub exeter: Option<i16>,
+    #[serde(default)]
     pub min_inverness: Option<i16>,
+    #[serde(default)]
+    pub min_aberdeen: Option<i16>,
     #[serde(default)]
     pub min_edinburgh: Option<i16>,
     #[serde(default)]
     pub min_belfast: Option<i16>,
     #[serde(default)]
+    pub min_newcastle: Option<i16>,
+    #[serde(default)]
     pub min_manchester: Option<i16>,
+    #[serde(default)]
+    pub min_stafford: Option<i16>,
+    #[serde(default)]
+    pub min_cambridge: Option<i16>,
     #[serde(default)]
     pub min_cardiff: Option<i16>,
     #[serde(default)]
     pub min_london: Option<i16>,
+    #[serde(default)]
+    pub min_exeter: Option<i16>,
+    #[serde(default)]
+    pub wind_kmh: Option<u16>,
     pub summary: String,
 }
 
@@ -235,28 +257,49 @@ pub fn generate_news_tti_from_json(json_str: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// Patch the 6 fixed UK regional temperature coordinates across Subpage 1 (Day)
-/// and optional Subpage 2 (Night) on `P401.tti`.
+/// Patch the 11 fixed UK regional temperature coordinates across Subpage 1 (Day)
+/// and optional Subpage 2 (Night) on `P401.tti`, plus North Atlantic range/wind telemetry.
 pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<String, String> {
     let w: LiveWeatherPayload =
         serde_json::from_str(json_str).map_err(|e| format!("Invalid weather JSON: {e}"))?;
 
-    let day_slots: [(usize, usize, i16); 6] = [
-        (5, 19, w.inverness),
-        (9, 22, w.edinburgh),
-        (12, 13, w.belfast),
+    let ab = w.aberdeen.unwrap_or((w.inverness + w.edinburgh) / 2);
+    let ne = w.newcastle.unwrap_or((w.edinburgh + w.manchester) / 2);
+    let st = w.stafford.unwrap_or((w.manchester + w.cardiff) / 2);
+    let ca = w.cambridge.unwrap_or((w.manchester + w.london) / 2);
+    let ex = w.exeter.unwrap_or(w.cardiff);
+
+    let day_slots: [(usize, usize, i16); 11] = [
+        (3, 18, w.inverness),
+        (6, 19, ab),
+        (9, 20, w.edinburgh),
+        (11, 11, w.belfast),
+        (11, 21, ne),
         (14, 24, w.manchester),
-        (18, 20, w.cardiff),
-        (19, 28, w.london),
+        (16, 22, st),
+        (17, 27, ca),
+        (18, 21, w.cardiff),
+        (20, 26, w.london),
+        (21, 18, ex),
     ];
-    let night_slots: [(usize, usize, i16); 6] = [
-        (5, 19, w.min_inverness.unwrap_or(w.inverness - 3)),
-        (9, 22, w.min_edinburgh.unwrap_or(w.edinburgh - 3)),
-        (12, 13, w.min_belfast.unwrap_or(w.belfast - 2)),
+    let night_slots: [(usize, usize, i16); 11] = [
+        (3, 18, w.min_inverness.unwrap_or(w.inverness - 3)),
+        (6, 19, w.min_aberdeen.unwrap_or(ab - 3)),
+        (9, 20, w.min_edinburgh.unwrap_or(w.edinburgh - 3)),
+        (11, 11, w.min_belfast.unwrap_or(w.belfast - 2)),
+        (11, 21, w.min_newcastle.unwrap_or(ne - 3)),
         (14, 24, w.min_manchester.unwrap_or(w.manchester - 3)),
-        (18, 20, w.min_cardiff.unwrap_or(w.cardiff - 2)),
-        (19, 28, w.min_london.unwrap_or(w.london - 3)),
+        (16, 22, w.min_stafford.unwrap_or(st - 3)),
+        (17, 27, w.min_cambridge.unwrap_or(ca - 3)),
+        (18, 21, w.min_cardiff.unwrap_or(w.cardiff - 2)),
+        (20, 26, w.min_london.unwrap_or(w.london - 3)),
+        (21, 18, w.min_exeter.unwrap_or(ex - 2)),
     ];
+
+    let day_lo = day_slots.iter().map(|s| s.2).min().unwrap_or(0).clamp(-9, 99);
+    let day_hi = day_slots.iter().map(|s| s.2).max().unwrap_or(10).clamp(-9, 99);
+    let night_lo = night_slots.iter().map(|s| s.2).min().unwrap_or(0).clamp(-9, 99);
+    let night_hi = night_slots.iter().map(|s| s.2).max().unwrap_or(10).clamp(-9, 99);
 
     let mut subpage_counter = 0usize;
     let mut out_lines: Vec<String> = Vec::new();
@@ -265,25 +308,48 @@ pub fn inject_weather_into_p401(template_tti: &str, json_str: &str) -> Result<St
         if line.starts_with("PN,") {
             subpage_counter += 1;
         }
-        let active_slots = if subpage_counter >= 2 { &night_slots } else { &day_slots };
+        let is_night = subpage_counter >= 2;
+        let active_slots = if is_night { &night_slots } else { &day_slots };
 
         if let Some(rest) = line.strip_prefix("OL,") {
             if let Some((row_str, payload)) = rest.split_once(',') {
                 if let Ok(row_num) = row_str.parse::<usize>() {
-                    if row_num == 21 && subpage_counter <= 1 && !w.summary.trim().is_empty() {
-                        let summary_wrapped = wrap_words_38(&w.summary, 38);
-                        if let Some(first) = summary_wrapped.first() {
-                            out_lines.push(format!("OL,21,{}", make_row_with_colour(0x06, first)));
-                            continue;
-                        }
+                    if row_num == 1 && !is_night && !w.summary.trim().is_empty() {
+                        let clean_sum = sanitize_uk_ascii(&w.summary);
+                        let banner = if clean_sum.len() <= 37 {
+                            clean_sum
+                        } else {
+                            clean_sum.chars().take(37).collect()
+                        };
+                        out_lines.push(format!("OL,1,{}", make_banner_row(4, 3, &banner)));
+                        continue;
                     }
                     let matching: Vec<(usize, i16)> = active_slots
                         .iter()
                         .filter(|(r, _, _)| *r == row_num)
                         .map(|(_, c, t)| (*c, *t))
                         .collect();
-                    if !matching.is_empty() {
+                    if !matching.is_empty() || row_num == 3 || (row_num == 4 && w.wind_kmh.is_some()) {
                         let mut cells = decode_ol_payload(payload)?;
+                        if row_num == 3 && cells[0] == 0x07 {
+                            let (lo, hi) = if is_night {
+                                (night_lo, night_hi)
+                            } else {
+                                (day_lo, day_hi)
+                            };
+                            let span = format!("{:<10}", format!("{lo}C TO {hi}C"));
+                            for (i, b) in span.bytes().take(10).enumerate() {
+                                cells[1 + i] = b;
+                            }
+                        }
+                        if row_num == 4 && cells[0] == 0x06 {
+                            if let Some(wk) = w.wind_kmh {
+                                let w_str = format!("{:<10}", format!("WIND {}KMH", wk.min(199)));
+                                for (i, b) in w_str.bytes().take(10).enumerate() {
+                                    cells[1 + i] = b;
+                                }
+                            }
+                        }
                         for (col, temp) in matching {
                             let clamped = temp.clamp(-9, 99);
                             let s = format!("{clamped:2}");

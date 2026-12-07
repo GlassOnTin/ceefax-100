@@ -60,15 +60,20 @@ export async function detectChromeLocalAi(): Promise<AiAvailability> {
   }
 }
 
-/** Fetch live current + overnight min Celsius across the 6 P401 UK cities from Open-Meteo. */
+/** Fetch live current + overnight min Celsius across all 11 P401 UK cities from Open-Meteo. */
 export async function fetchLiveUkWeatherJson(): Promise<string> {
   const cities = [
     { key: "inverness", lat: 57.4778, lon: -4.2247 },
+    { key: "aberdeen", lat: 57.1497, lon: -2.0943 },
     { key: "edinburgh", lat: 55.9533, lon: -3.1883 },
     { key: "belfast", lat: 54.5973, lon: -5.9301 },
+    { key: "newcastle", lat: 54.9783, lon: -1.6178 },
     { key: "manchester", lat: 53.4808, lon: -2.2426 },
+    { key: "stafford", lat: 52.8066, lon: -2.1169 },
+    { key: "cambridge", lat: 52.2053, lon: 0.1218 },
     { key: "cardiff", lat: 51.4816, lon: -3.1791 },
     { key: "london", lat: 51.5074, lon: -0.1278 },
+    { key: "exeter", lat: 50.7184, lon: -3.5339 },
   ] as const;
 
   const lats = cities.map((c) => c.lat).join(",");
@@ -90,8 +95,6 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
   const temps: Record<string, number> = {};
   const mins: Record<string, number> = {};
   let totalWind = 0;
-  let minT = 99;
-  let maxT = -99;
 
   cities.forEach((city, idx) => {
     const cur = data[idx]?.current;
@@ -101,8 +104,6 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
     temps[city.key] = t;
     mins[city.key] = tMin;
     totalWind += w;
-    minT = Math.min(minT, t);
-    maxT = Math.max(maxT, t);
   });
 
   const meanWind = Math.round(totalWind / cities.length);
@@ -114,18 +115,29 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
 
   return JSON.stringify({
     inverness: temps.inverness,
+    aberdeen: temps.aberdeen,
     edinburgh: temps.edinburgh,
     belfast: temps.belfast,
+    newcastle: temps.newcastle,
     manchester: temps.manchester,
+    stafford: temps.stafford,
+    cambridge: temps.cambridge,
     cardiff: temps.cardiff,
     london: temps.london,
+    exeter: temps.exeter,
     min_inverness: mins.inverness,
+    min_aberdeen: mins.aberdeen,
     min_edinburgh: mins.edinburgh,
     min_belfast: mins.belfast,
+    min_newcastle: mins.newcastle,
     min_manchester: mins.manchester,
+    min_stafford: mins.stafford,
+    min_cambridge: mins.cambridge,
     min_cardiff: mins.cardiff,
     min_london: mins.london,
-    summary: `Live ${nowStr}: ${minT}C to ${maxT}C; wind ${meanWind} km/h.`,
+    min_exeter: mins.exeter,
+    wind_kmh: meanWind,
+    summary: `BBC WEATHER  LIVE ${nowStr}  TEMP C  1/2`,
   });
 }
 

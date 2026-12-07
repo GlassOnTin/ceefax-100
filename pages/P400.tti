@@ -12,13 +12,13 @@ OL,3,CMWEATHER & TRAVEL INDEX
 OL,4,                                        
 OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,CUK WEATHER MAP (DAY & NIGHT) .. 401    
-OL,9,CUK REGIONAL TEMPS TABLE ....... 402    
+OL,9,C11-CITY UK TEMPS & WIND ....... 402    
 OL,11,C5-DAY CITY FORECASTS .......... 403    
 OL,13,CMET OFFICE SHIPPING FORECAST .. 404    
 OL,15,CUK RAIL, ROADS & FERRIES ...... 430    
 OL,17,CUK AIRPORT FLIGHT CHECK ....... 440    
 OL,19,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,20,FLive Open-Meteo UK temps + Met Office  
+OL,20,FLive Open-Meteo 11-station UK data     
 OL,22,D]CMAP 401  SHIPPING 404  FLIGHTS 440   
 OL,23,D]GCEEFAX WEATHER   MET OFFICE / LIVE   
 OL,24,AUK Map  BSummary  C5-Day    FTravel    

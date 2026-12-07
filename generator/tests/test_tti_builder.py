@@ -224,26 +224,32 @@ class TestStarterTemplatesAndPages:
         assert parsed.page_number == 0x302
         assert [s.subcode for s in parsed.subpages] == ["0001", "0002"]
 
-    def test_p401_weather_map_separated_cyan_mosaics_and_6_slots(self) -> None:
+    def test_p401_weather_map_separated_cyan_mosaics_and_11_slots(self) -> None:
         raw_p401 = (TEMPLATES_DIR / "P401_uk_weather_map.tti").read_text(encoding="ascii")
         parsed = parse_and_validate_tti(raw_p401, source_name="P401_uk_weather_map.tti")
         assert parsed.page_number == 0x401
-        assert len(P401_TEMP_SLOTS) == 6
+        assert len(P401_TEMP_SLOTS) == 11
 
         rows = parsed.subpages[0].rows
-        # Every map row (2..20) activates MOSAIC_CYAN + SEPARATED_MOSAICS
-        for map_row in range(2, 21):
+        # Every map row (2..22) activates MOSAIC_CYAN + SEPARATED_MOSAICS, with HOLD_MOSAICS seams
+        for map_row in range(2, 23):
             assert Ctrl.MOSAIC_CYAN in rows[map_row]
             assert Ctrl.SEPARATED_MOSAICS in rows[map_row]
+        assert any(Ctrl.HOLD_MOSAICS in rows[r] for r in range(2, 23))
 
-        # Test injecting negative, single-digit, and double-digit temperatures
+        # Test injecting negative, single-digit, and double-digit temperatures across all 11 cities
         new_temps = {
             "inverness": -3,
+            "aberdeen": 0,
             "edinburgh": 2,
             "belfast": 7,
+            "newcastle": 6,
             "manchester": 11,
+            "stafford": 9,
+            "cambridge": 12,
             "cardiff": 14,
             "london": 16,
+            "exeter": 15,
         }
         updated_tti = inject_p401_temperatures(raw_p401, new_temps)
         updated = parse_and_validate_tti(updated_tti, source_name="P401_updated")
@@ -251,7 +257,7 @@ class TestStarterTemplatesAndPages:
 
         for region, expected_temp in new_temps.items():
             r, c = P401_TEMP_SLOTS[region]
-            assert updated_rows[r][c - 1] == Ctrl.ALPHA_WHITE
+            assert Ctrl.ALPHA_WHITE in (updated_rows[r][c - 1], updated_rows[r][c - 2])
             slot_text = chr(updated_rows[r][c]) + chr(updated_rows[r][c + 1])
             assert slot_text == f"{expected_temp:2d}"
             assert updated_rows[r][c + 2] == Ctrl.MOSAIC_CYAN

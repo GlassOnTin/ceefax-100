@@ -813,17 +813,20 @@ def parse_and_validate_tti(content: str, *, source_name: str = "<tti>") -> Parse
     )
 
 
-# Fixed 2-character temperature slot coordinates (row, start_col) on P401 UK Weather Map.
-# At each slot: start_col - 1 is Ctrl.ALPHA_WHITE (or Ctrl.ALPHA_YELLOW),
-# start_col..start_col+1 are the two temperature characters (e.g. " 8" or "12"),
-# and start_col + 2 switches back to Ctrl.MOSAIC_CYAN (or text colour).
+# Fixed 2-character temperature slot coordinates (row, start_col) on P401 UK Weather Map
+# (11-region BBC Ceefax / Nathan Dane MIT separated-mosaic UK geometry).
 P401_TEMP_SLOTS: dict[str, tuple[int, int]] = {
-    "inverness": (5, 19),
-    "edinburgh": (9, 22),
-    "belfast": (12, 13),
+    "inverness": (3, 18),
+    "aberdeen": (6, 19),
+    "edinburgh": (9, 20),
+    "belfast": (11, 11),
+    "newcastle": (11, 21),
     "manchester": (14, 24),
-    "cardiff": (18, 20),
-    "london": (19, 28),
+    "stafford": (16, 22),
+    "cambridge": (17, 27),
+    "cardiff": (18, 21),
+    "london": (20, 26),
+    "exeter": (21, 18),
 }
 
 

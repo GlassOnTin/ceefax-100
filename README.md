@@ -73,3 +73,5 @@ cd ../web && npm install && npm test && npm run build
 Licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (`AGPL-3.0-only`); see [LICENSE](LICENSE).
 
 `web/public/fonts/bedstead.woff2` is [Bedstead](https://bjh21.me.uk/bedstead/) by Ben Harris, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The 11-region `P401` UK separated-mosaic coastline and `HOLD_MOSAICS` boundary geometry in [weather.py](generator/feeds/weather.py) and [P401_uk_weather_map.tti](templates/P401_uk_weather_map.tti) is adapted from [`peterkvt80/makenews/weathermap.php`](https://github.com/peterkvt80/makenews/blob/master/weathermap.php) (Copyright 2016 Peter Kwan, 2018 Nathan J. Dane, [MIT License](https://github.com/peterkvt80/makenews/blob/master/LICENSE)).

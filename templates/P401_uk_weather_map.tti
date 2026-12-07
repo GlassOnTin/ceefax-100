@@ -1,4 +1,4 @@
-DE,UK Weather Map (6 regional temperature slots)
+DE,UK Weather Map (11 regional temperature slots)
 DS,inserter
 SP,P401.tti
 PN,40100
@@ -7,28 +7,28 @@ PS,8000
 CT,18,T
 RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
-OL,1,D]CBBC WEATHER   UK MAP  TODAY MAX C    
-OL,2,CSCOTLANDVZ      x||t  #        FNOON  
-OL,3,GGales N VZ  h? ~?           GMAX C 
-OL,4,GShowers VZ  " ~px||$              
-OL,5,         VZ   *G 5V?!              
-OL,6,         VZ   h%               
-OL,7,         VZ   ~?'!                
-OL,8,CBORDERS VZ   b|0                 
-OL,9,GBright  VZ    kG 7V              
-OL,10,         VZ`|}0+o~0              
-OL,11,CN.IRELNDVZ~?  j0             
-OL,12,GBlusteryVZ"G 8V  *             
-OL,13,         VZ     #  }            
-OL,14,CNORTH   VZ     `|vG 8V            
-OL,15,GSunny   VZ     +ux||         
-OL,16,         VZ      z5        
-OL,17,CWALES/SWVZ    (?         
-OL,18,GDry     VZ     "#{G10V~?op         
-OL,19,CSE & LONVZ    x~G 9V%        
-OL,20,GCrisp   VZ  x~?//'##!"#! "/'!   CP402> 
-OL,21,FStrong NW winds easing; frost tonight. 
-OL,22,GDetailed regional text forecast on 402 
-OL,23,D]GDATA: MET OFFICE / OPEN-METEO UK     
-OL,24,AOutlook BNews     CFootball FMain Index
-FL,402,101,302,100,8FF,100
+OL,1,D]CBBC WEATHER   UK LIVE TEMP C         
+OL,2,CNOW  DEG C^ZV 4`~|}            G MAP 
+OL,3,G8C TO 8C  ZV`?0~G 8V%  F   Sunny spells
+OL,4,FWIND 22KMHVZj**gppp                 
+OL,5,           ^ZV({5                
+OL,6,            ZV!'~G 8V!                
+OL,7,           ^ZV ~ow1                 
+OL,8,           ^ZV*y?sp                 
+OL,9,           ^ZVj)"G  8V}                
+OL,10,       ^ZVp|t VxVg0               
+OL,11,       ZVnG 8VtV+"VG 8V               
+OL,12,       ZV+V`4V+|0             
+OL,13,        ZV+%*o!V" V *u             
+OL,14,             ^ZV`  V*G  8V}            
+OL,15,             ^ZVk|V            
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^VG  8V         
+OL,18,             ZVx|^G  8V'         
+OL,19,             ^ZV! +/'iVqp0        
+OL,20,             ^ZV  tG  8V/!        
+OL,21,             ZV zG 8V^/s/V/?           
+OL,22,            ZV8?' "'    "               
+OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
+OL,24,ASummary B5-Day    CShipping FMain Index
+FL,402,403,404,100,8FF,100

@@ -11,26 +11,26 @@ OL,1,D]C5-DAY UK OUTLOOK (1/2)
 OL,2,FSCOTLAND, N.IRE & NORTH                
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CINVERNESS                              
-OL,5,G MON  Max 11C  Min  3C  Drizzle        
+OL,5,G MON  Max 11C  Min  3C  Light drizz    
 OL,6,G TUE  Max 11C  Min  9C  Drizzle        
-OL,7,G WED  Max 10C  Min  3C  Light driz     
-OL,8,G THU  Max  7C  Min  4C  Thick driz     
+OL,7,G WED  Max 10C  Min  3C  Light drizz    
+OL,8,G THU  Max  7C  Min  4C  Thick drizz    
 OL,9,                                        
 OL,10,CEDINBURGH                              
-OL,11,G MON  Max 10C  Min  6C  Light driz     
-OL,12,G TUE  Max 11C  Min  9C  Light driz     
-OL,13,G WED  Max 10C  Min  6C  Light driz     
-OL,14,G THU  Max 10C  Min  6C  Light driz     
+OL,11,G MON  Max 10C  Min  7C  Light drizz    
+OL,12,G TUE  Max 11C  Min  9C  Light drizz    
+OL,13,G WED  Max 10C  Min  6C  Light drizz    
+OL,14,G THU  Max 10C  Min  6C  Light drizz    
 OL,15,                                        
 OL,16,CBELFAST                                
-OL,17,G MON  Max 11C  Min  9C  Overcast       
+OL,17,G MON  Max 11C  Min  9C  Cloudy         
 OL,18,G TUE  Max 12C  Min  9C  Drizzle        
 OL,19,G WED  Max 11C  Min  9C  Drizzle        
-OL,20,G THU  Max 12C  Min  9C  Light driz     
-OL,22,D]CUK MAP 401   SUMMARY 402   TRAVEL 430
+OL,20,G THU  Max 12C  Min  9C  Light drizz    
+OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 5-DAY METEOROLOGICAL OUTLOOK  
-OL,24,AUK Map  BSummary  CTravel   FMain Index
-FL,401,402,430,100,8FF,100
+OL,24,AUK Map  BSummary  CShipping FMain Index
+FL,401,402,404,100,8FF,100
 PN,40302
 SC,0002
 PS,8000
@@ -41,23 +41,23 @@ OL,1,D]C5-DAY UK OUTLOOK (2/2)
 OL,2,FMIDLANDS, WALES & SOUTH                
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CMANCHESTER                             
-OL,5,G MON  Max 10C  Min  6C  Overcast       
+OL,5,G MON  Max 10C  Min  6C  Cloudy         
 OL,6,G TUE  Max 10C  Min  6C  Light rain     
-OL,7,G WED  Max 10C  Min  8C  Thick driz     
+OL,7,G WED  Max 10C  Min  8C  Thick drizz    
 OL,8,G THU  Max 11C  Min  7C  Drizzle        
 OL,9,                                        
 OL,10,CCARDIFF                                
-OL,11,G MON  Max  9C  Min  6C  Overcast       
-OL,12,G TUE  Max 12C  Min  6C  Light driz     
-OL,13,G WED  Max 12C  Min 10C  Overcast       
-OL,14,G THU  Max 13C  Min  9C  Light driz     
+OL,11,G MON  Max  9C  Min  6C  Cloudy         
+OL,12,G TUE  Max 12C  Min  6C  Light drizz    
+OL,13,G WED  Max 12C  Min 10C  Cloudy         
+OL,14,G THU  Max 13C  Min  9C  Light drizz    
 OL,15,                                        
 OL,16,CLONDON                                 
-OL,17,G MON  Max  9C  Min  7C  Overcast       
-OL,18,G TUE  Max  9C  Min  7C  Overcast       
-OL,19,G WED  Max 12C  Min  8C  Overcast       
-OL,20,G THU  Max 12C  Min  8C  Light driz     
-OL,22,D]CUK MAP 401   SUMMARY 402   TRAVEL 430
+OL,17,G MON  Max  9C  Min  7C  Cloudy         
+OL,18,G TUE  Max  9C  Min  7C  Cloudy         
+OL,19,G WED  Max 12C  Min  8C  Cloudy         
+OL,20,G THU  Max 12C  Min  8C  Light drizz    
+OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 5-DAY METEOROLOGICAL OUTLOOK  
-OL,24,AUK Map  BSummary  CTravel   FMain Index
-FL,401,402,430,100,8FF,100
+OL,24,AUK Map  BSummary  CShipping FMain Index
+FL,401,402,404,100,8FF,100

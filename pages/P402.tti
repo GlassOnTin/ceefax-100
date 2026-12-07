@@ -7,23 +7,31 @@ PS,8000
 CT,18,T
 RE,0
 OL,0,  P402  CEEFAX 1 402 Sun 06 DecC16:05/42
-OL,1,D]CBBC WEATHER   UK REGIONAL SUMMARY    
+OL,1,D]CBBC WEATHER   11-CITY UK TELEMETRY   
 OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,3,CCITY        NOW MAX MIN  CONDITIONS    
+OL,3,CCITY       NOW  MAX  MIN  WND WEATHER  
 OL,4,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,5,GInverness    4 C 11 C  3 C Light driz  
-OL,7,GEdinburgh    7 C 10 C  6 C Overcast    
-OL,9,GBelfast     10 C 11 C  9 C Overcast    
-OL,11,GManchester   9 C 10 C  6 C Overcast    
-OL,13,GCardiff      9 C  9 C  6 C Overcast    
-OL,15,GLondon       9 C  9 C  7 C Overcast    
-OL,18,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,19,F5-DAY CITY OUTLOOK ON PAGE 403         
-OL,20,GUK RAIL, ROADS & FERRIES ON PAGE 430   
-OL,22,D]CUK MAP 401   5-DAY 403   TRAVEL 430  
-OL,23,D]GSOURCE: OPEN-METEO LIVE TELEMETRY    
-OL,24,AUK Map  B5-Day    CTravel   FMain Index
+OL,5,GInverness   5 C 11 C  3 C  1k Lt drizzl
+OL,6,FAberdeen    6 C 11 C  6 C 17k Drizzle  
+OL,7,GEdinburgh   8 C 10 C  7 C  6k Cloudy   
+OL,8,FNewcastle   8 C 10 C  7 C 10k Cloudy   
+OL,9,GManchester 10 C 10 C  6 C  6k Sun spell
+OL,10,FCardiff     9 C  9 C  6 C  8k Cloudy   
+OL,11,GCambridge   8 C  9 C  6 C  5k Cloudy   
+OL,12,FStafford    8 C  8 C  5 C  6k Cloudy   
+OL,13,GLondon      9 C  9 C  7 C  5k Cloudy   
+OL,14,FExeter      8 C  9 C  6 C 10k Cloudy   
+OL,15,GBelfast    10 C 11 C  9 C  8k Cloudy   
+OL,17,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,18,CWND = 10m wind speed (km/h, Open-Meteo)
+OL,19,F5-Day Outlook 403   Shipping Fcst 404  
+OL,20,GUK Rail, Roads & Ferries on page 430   
+OL,22,D]CUK MAP 401   5-DAY 403   SHIPPING 404
+OL,23,D]GSOURCE: OPEN-METEO 11-STATION LIVE   
+OL,24,AUK Map  B5-Day    CShipping FMain Index
 OL,28,@@@@@@Ds_@|wKpZA`UB_wLs_w}ww]_}_wMDF
-OL,26,@mD@OOXTOXYOXoD@OOXTOXYOXqD@OOXTOXYOXsD@
-OL,26,AOOXTOXYOXuD@OOXTOXYOXwD@OOXTOXYOX_@_@
-FL,401,403,430,100,8FF,100
+OL,26,@mD@NOXSOXXOXnD@NOXSOXXOXoD@NOXSOXXOXpD@
+OL,26,ANOXSOXXOXqD@NOXSOXXOXrD@NOXSOXXOXsD@NOX
+OL,26,BSOXXOXtD@NOXSOXXOXuD@NOXSOXXOXvD@NOXSOX
+OL,26,CXOXwD@NOXSOXXOX_@_@_@_@_@_@_@_@
+FL,401,403,404,100,8FF,100

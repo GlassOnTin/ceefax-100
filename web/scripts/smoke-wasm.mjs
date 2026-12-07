@@ -56,8 +56,8 @@ for (const entry of manifest.pages) {
       const pal = JSON.parse(engine.getPaletteState());
       assert.equal(pal.clut[16], "#001133");
       assert.equal(pal.screenColour, 16);
-      // Row 5 col 15 should carry G2 degree symbol U+00B0 in Level 2.5!
-      const degOff = (5 * 40 + 15) * 8;
+      // Row 5 col 14 should carry G2 degree symbol U+00B0 in Level 2.5!
+      const degOff = (5 * 40 + 14) * 8;
       const uniL25 = frame[degOff + 6] | (frame[degOff + 7] << 8);
       assert.equal(uniL25, 0x00b0);
 
@@ -92,15 +92,23 @@ const liveWeatherTti = compileLiveWeatherTti(
   p401Tpl,
   JSON.stringify({
     inverness: 1,
+    aberdeen: 3,
     edinburgh: 4,
     belfast: 8,
+    newcastle: 5,
     manchester: 9,
+    stafford: 8,
+    cambridge: 10,
     cardiff: 10,
     london: 11,
-    summary: "Clear spells overnight.",
+    exeter: 12,
+    wind_kmh: 19,
+    summary: "BBC WEATHER  LIVE 00:50  TEMP C  1/2",
   }),
 );
 assert(liveWeatherTti.includes("PN,40101") && liveWeatherTti.includes("PN,40102"));
+assert(liveWeatherTti.includes("1C TO 12C") && liveWeatherTti.includes("WIND 19KMH"));
+assert(liveWeatherTti.includes("/s/")); // Cornwall/South-West coastline intact on row 21!
 
 const liveNewsTti = compileLiveNewsTti(
   JSON.stringify({
