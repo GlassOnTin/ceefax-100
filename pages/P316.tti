@@ -10,7 +10,7 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CPREMIER LEAGUE                   1/3   
+OL,4,CPREMIER LEAGUE                   1/2   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,GFulham           v   Brentford      FIX
 OL,7,                                        
@@ -20,7 +20,7 @@ OL,10,GLiverpool        v   Leeds          FIX
 OL,11,                                        
 OL,12,GMan City         v   Chelsea        FIX
 OL,13,                                        
-OL,14,GDerby            v   Bristol City   FIX
+OL,14,GBolton           v   Wrexham        FIX
 OL,15,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
@@ -35,35 +35,14 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCHAMPIONSHIP                     2/3   
+OL,4,CSCOT PREMIERSHIP                 2/2   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GLincoln City     v   Stoke          FIX
+OL,6,GDundee Utd       v   St Mirren      FIX
 OL,7,                                        
-OL,8,GPreston          v   Portsmouth     FIX
+OL,8,GFalkirk          v   Aberdeen       FIX
 OL,9,                                        
-OL,10,GSouthampton      v   Burnley        FIX
+OL,10,GKilmarnock       v   Dundee         FIX
 OL,11,                                        
-OL,12,GDundee Utd       v   St Mirren      FIX
-OL,13,                                        
-OL,14,GFalkirk          v   Aberdeen       FIX
-OL,15,                                        
-OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
-OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
-OL,24,AFootballBTables   CPools    FMain Index
-FL,302,324,339,100,8FF,100
-PN,31603
-SC,0003
-PS,8000
-CT,15,T
-RE,0
-OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CSCOT PREMIERSHIP                 3/3   
-OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GKilmarnock       v   Dundee         FIX
-OL,7,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index

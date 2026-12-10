@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-09T15:10:07Z",
+  "generated_at": "2026-12-10T05:41:33Z",
   "page_count": 91,
   "pages": [
     {
@@ -523,7 +523,7 @@
       "page": "316",
       "file": "P316.tti",
       "description": "Live and Latest Football Scores",
-      "subpages": 3,
+      "subpages": 2,
       "fastext": [
         "302",
         "324",
@@ -955,7 +955,7 @@
       "page": "601",
       "file": "P601.tti",
       "description": "BBC One Listings",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "601",
         "602",

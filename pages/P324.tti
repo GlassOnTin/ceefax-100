@@ -70,15 +70,15 @@ OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G 1 Wolves        20 12  5  3  36 20  41
 OL,8,F 2 Boro          20 11  6  3  37 23  39
 OL,9,G 3 West Brom     20 11  6  3  32 19  39
-OL,10,F 4 Stoke         19 12  2  5  28 20  38
+OL,10,F 4 Stoke         20 12  2  6  28 22  38
 OL,11,G 5 Birmingham    20  9  6  5  36 24  33
 OL,12,F 6 Swansea       20 10  3  7  33 26  33
-OL,13,G 7 Southampton   19 10  5  4  35 20  31
+OL,13,G 7 Southampton   20 10  6  4  36 21  32
 OL,14,F 8 Sheffield Utd 20  7  8  5  30 24  29
 OL,15,G 9 QPR           20  7  8  5  27 22  29
 OL,16,F10 Wrexham       20  7  8  5  24 22  29
-OL,17,G11 Blackburn     20  8  5  7  29 30  29
-OL,18,F12 West Ham      20  7  7  6  40 28  28
+OL,17,G11 Portsmouth    20  8  5  7  23 22  29
+OL,18,F12 Blackburn     20  8  5  7  29 30  29
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
@@ -96,18 +96,18 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CEFL CHAMPIONSHIP (13-24)          4/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G13 Norwich City  20  8  4  8  39 30  28
-OL,8,F14 Bolton        20  8  3  9  31 37  27
-OL,9,G15 Portsmouth    19  7  5  7  22 22  26
+OL,7,G13 West Ham      20  7  7  6  40 28  28
+OL,8,F14 Norwich City  20  8  4  8  39 30  28
+OL,9,G15 Bolton        20  8  3  9  31 37  27
 OL,10,F16 Charlton      20  6  5  9  20 29  23
 OL,11,G17 Millwall      20  6  4 10  28 34  22
 OL,12,F18 Cardiff       20  5  7  8  32 39  22
-OL,13,G19 Bristol City  19  5  4 10  19 32  19
-OL,14,F20 Watford       20  4  5 11  17 33  17
-OL,15,G21 Lincoln City  19  4  4 11  17 34  16
-OL,16,F22 Burnley       19  2  9  8  26 36  15
-OL,17,G23 Preston       19  3  5 11  20 33  14
-OL,18,F24 Derby         19  2  6 11  15 36  12
+OL,13,G19 Lincoln City  20  5  4 11  19 34  19
+OL,14,F20 Bristol City  20  5  4 11  19 35  19
+OL,15,G21 Watford       20  4  5 11  17 33  17
+OL,16,F22 Burnley       20  2 10  8  27 37  16
+OL,17,G23 Derby         20  3  6 11  18 36  15
+OL,18,F24 Preston       20  3  5 12  20 34  14
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
