@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-12T03:57:09Z",
+  "generated_at": "2026-12-12T19:11:18Z",
   "page_count": 91,
   "pages": [
     {
@@ -523,7 +523,7 @@
       "page": "316",
       "file": "P316.tti",
       "description": "Live and Latest Football Scores",
-      "subpages": 2,
+      "subpages": 3,
       "fastext": [
         "302",
         "324",

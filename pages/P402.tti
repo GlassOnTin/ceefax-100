@@ -11,17 +11,17 @@ OL,1,D]CBBC WEATHER   11-CITY UK TELEMETRY
 OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,3,CCITY       NOW  MAX  MIN  WND WEATHER  
 OL,4,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,5,GInverness   1 C  9 C  0 C  5k Lt drizzl
-OL,6,FAberdeen   -1 C  8 C -1 C  6k Sun spell
-OL,7,GEdinburgh   0 C 10 C -1 C  2k Cloudy   
-OL,8,FNewcastle  -2 C  9 C -2 C  8k Sun spell
-OL,9,GManchester  0 C 10 C  0 C  4k Cloudy   
-OL,10,FCardiff     7 C 12 C  7 C  6k Cloudy   
-OL,11,GCambridge  -1 C 11 C -2 C  4k Clear sky
-OL,12,FStafford    1 C 10 C  0 C  6k Cloudy   
-OL,13,GLondon      1 C 10 C  1 C  4k Clear sky
-OL,14,FExeter     10 C 13 C 10 C  5k Lt drizzl
-OL,15,GBelfast     6 C 12 C  4 C  4k Cloudy   
+OL,5,GInverness   8 C 10 C  0 C 16k Lt drizzl
+OL,6,FAberdeen    5 C  8 C -1 C  5k Cloudy   
+OL,7,GEdinburgh   9 C 10 C -1 C 23k Mainly dr
+OL,8,FNewcastle   9 C  9 C -3 C 17k Drizzle  
+OL,9,GManchester 10 C 10 C  0 C 12k Lt rain  
+OL,10,FCardiff    12 C 12 C  8 C 21k Cloudy   
+OL,11,GCambridge   9 C 11 C -2 C 15k Cloudy   
+OL,12,FStafford   10 C 10 C  0 C 12k Cloudy   
+OL,13,GLondon      9 C 11 C  0 C 10k Cloudy   
+OL,14,FExeter     12 C 13 C  9 C 12k Cloudy   
+OL,15,GBelfast     9 C 12 C  4 C 18k Mainly dr
 OL,17,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,18,CWND = 10m wind speed (km/h, Open-Meteo)
 OL,19,F5-Day Outlook 403   Shipping Fcst 404  
