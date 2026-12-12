@@ -74,11 +74,11 @@ OL,10,F 4 Stoke         20 12  2  6  28 22  38
 OL,11,G 5 Birmingham    20  9  6  5  36 24  33
 OL,12,F 6 Swansea       20 10  3  7  33 26  33
 OL,13,G 7 Southampton   20 10  6  4  36 21  32
-OL,14,F 8 Sheffield Utd 20  7  8  5  30 24  29
-OL,15,G 9 QPR           20  7  8  5  27 22  29
-OL,16,F10 Wrexham       20  7  8  5  24 22  29
-OL,17,G11 Portsmouth    20  8  5  7  23 22  29
-OL,18,F12 Blackburn     20  8  5  7  29 30  29
+OL,14,F 8 Bolton        21  9  3  9  32 37  30
+OL,15,G 9 Sheffield Utd 20  7  8  5  30 24  29
+OL,16,F10 QPR           20  7  8  5  27 22  29
+OL,17,G11 Wrexham       21  7  8  6  24 23  29
+OL,18,F12 Portsmouth    20  8  5  7  23 22  29
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
@@ -96,9 +96,9 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CEFL CHAMPIONSHIP (13-24)          4/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G13 West Ham      20  7  7  6  40 28  28
-OL,8,F14 Norwich City  20  8  4  8  39 30  28
-OL,9,G15 Bolton        20  8  3  9  31 37  27
+OL,7,G13 Blackburn     20  8  5  7  29 30  29
+OL,8,F14 West Ham      20  7  7  6  40 28  28
+OL,9,G15 Norwich City  20  8  4  8  39 30  28
 OL,10,F16 Charlton      20  6  5  9  20 29  23
 OL,11,G17 Millwall      20  6  4 10  28 34  22
 OL,12,F18 Cardiff       20  5  7  8  32 39  22

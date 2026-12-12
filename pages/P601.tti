@@ -8,8 +8,8 @@ CT,18,T
 RE,0
 OL,0,  P601  CEEFAX 1 601 Sun 06 DecC16:05/42
 OL,1,S|,,,,,,l|4F````````````````````````````
-OL,2,S " ! j5j=5W {% {% +%( C         FRIDAY 
-OL,3,S    +>!j 5W z5 z5 z5` 0G   06:00-22:30 
+OL,2,S " ! j5j=5W {% {% +%( C       SATURDAY 
+OL,3,S    +>!j 5W z5 z5 z5` 0G   06:00-21:00 
 OL,4,S/,,,,,,.-%F````````````````````````````
 OL,5,G06:00 Breakfast                        
 OL,6,G09:00 Sunday with Laura Kuenssberg     
@@ -18,13 +18,13 @@ OL,8,G12:15 Bargain Hunt
 OL,9,G13:00 BBC News; Weather                
 OL,10,G13:15 Songs of Praise                  
 OL,11,G16:05 Points of View                   
-OL,12,G18:00 BBC News; Regional News          
-OL,13,G18:30 Countryfile                      
-OL,14,C19:30 Strictly Come Dancing Results    
-OL,15,C20:15 Antiques Roadshow                
-OL,16,C21:00 Have I Got News for You: Martin  
-OL,17,C22:00 BBC News at Ten                  
-OL,18,G22:30 Match of the Day 2               
+OL,12,G17:45 The Famous Finish Line           
+OL,13,G18:00 BBC News; Regional News          
+OL,14,G18:30 Strictly Come Dancing: Semi-Fina 
+OL,15,C19:30 Strictly Come Dancing Results    
+OL,16,C20:15 Antiques Roadshow                
+OL,17,C20:25 The Wheel                        
+OL,18,C21:00  Drama: Wolf Hall                
 OL,21,F888 SUBTITLES WHERE AVAILABLE     G1/2 
 OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
 OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
@@ -37,10 +37,11 @@ CT,18,T
 RE,0
 OL,0,  P601  CEEFAX 1 601 Sun 06 DecC16:05/42
 OL,1,S|,,,,,,l|4F````````````````````````````
-OL,2,S " ! j5j=5W {% {% +%( C         FRIDAY 
-OL,3,S    +>!j 5W z5 z5 z5` 0G   22:40-22:40 
+OL,2,S " ! j5j=5W {% {% +%( C       SATURDAY 
+OL,3,S    +>!j 5W z5 z5 z5` 0G   22:00-22:30 
 OL,4,S/,,,,,,.-%F````````````````````````````
-OL,5,G22:40 The Graham Norton Show: Timothee 
+OL,5,C22:00 BBC News at Ten                  
+OL,6,G22:30 Match of the Day: 12/12/2026     
 OL,21,F888 SUBTITLES WHERE AVAILABLE     G2/2 
 OL,22,D]CTV GUIDE 600   RADIO 640   FILMS 526 
 OL,23,D]GBBC1 601  BBC2 602  ITV1 603  CH4 604
