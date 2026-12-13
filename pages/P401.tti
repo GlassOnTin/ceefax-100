@@ -9,25 +9,25 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
 OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G6C TO 9C  ZV`?0~G 7V%  F         Cloudy
+OL,3,G7C TO 11C ZV`?0~G10V%  F         Cloudy
 OL,4,FWIND 12KMHVZj**gppp                 
-OL,5,           ^ZV({5                
-OL,6,            ZV!'~G 6V!                
-OL,7,           ^ZV ~ow1                 
+OL,5,           ^ZR({5                
+OL,6,            ZR!'~G 8R!B  Thick drizzle
+OL,7,           ^ZR ~ow1                 
 OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G  8V}                
-OL,10,       ^ZVp|t VxVg0               
-OL,11,       ZVnG 8VtV+"VG 7V               
-OL,12,       ZV+V`4V+|0             
-OL,13,        ZV+%*o!V" V *u             
+OL,9,           ^ZVj)"G 10V}                
+OL,10,       ^ZVp|t VxSg0 CLight drizzle
+OL,11,       ZVnG10VtV+"SG 8S               
+OL,12,       ZV+S`4S+|0             
+OL,13,        ZV+%*o!S" V *u             
 OL,14,             ^ZV`  V*G  8V}            
-OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG  7V}zt         
-OL,17,               ZVj^VG  8V         
-OL,18,             ZVx|^G  8V'         
+OL,15,             ^ZVk|S            
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^SG  7V         
+OL,18,             ZVx|^G 11V'         
 OL,19,             ^ZV! +/'iVqp0        
 OL,20,             ^ZV  tG  8V/!        
-OL,21,             ZV zG 9V^/s/V/?           
+OL,21,             ZV zG10V^/s/V/?           
 OL,22,            ZV8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
@@ -42,25 +42,25 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C    2/2   
 OL,2,CMIN  DEG C^ZV 4`~|}            G 2/2 
-OL,3,G6C TO 8C  ZV`?0~G 7V%  F         Cloudy
+OL,3,G7C TO 8C  ZV`?0~G 7V%  F         Cloudy
 OL,4,FWIND 12KMHVZj**gppp                 
-OL,5,           ^ZV({5                
-OL,6,            ZV!'~G 6V!                
-OL,7,           ^ZV ~ow1                 
+OL,5,           ^ZR({5                
+OL,6,            ZR!'~G 7R!B  Thick drizzle
+OL,7,           ^ZR ~ow1                 
 OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G  7V}                
-OL,10,       ^ZVp|t VxVg0               
-OL,11,       ZVnG 8VtV+"VG 6V               
-OL,12,       ZV+V`4V+|0             
-OL,13,        ZV+%*o!V" V *u             
+OL,9,           ^ZVj)"G  8V}                
+OL,10,       ^ZVp|t VxSg0 CLight drizzle
+OL,11,       ZVnG 8VtV+"SG 7S               
+OL,12,       ZV+S`4S+|0             
+OL,13,        ZV+%*o!S" V *u             
 OL,14,             ^ZV`  V*G  7V}            
-OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG  6V}zt         
-OL,17,               ZVj^VG  6V         
+OL,15,             ^ZVk|S            
+OL,16,             ^ZV'oG  7V}zt         
+OL,17,               ZVj^SG  7V         
 OL,18,             ZVx|^G  8V'         
 OL,19,             ^ZV! +/'iVqp0        
-OL,20,             ^ZV  tG  7V/!        
-OL,21,             ZV zG 7V^/s/V/?           
+OL,20,             ^ZV  tG  8V/!        
+OL,21,             ZV zG 8V^/s/V/?           
 OL,22,            ZV8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
