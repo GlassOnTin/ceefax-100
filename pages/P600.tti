@@ -7,7 +7,7 @@ PS,8000
 CT,18,T
 RE,0
 OL,0,  P600  CEEFAX 1 600 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   TV & RADIO GUIDE (SAT)  
+OL,1,D]CBBC CEEFAX   TV & RADIO GUIDE (SUN)  
 OL,3,CMTELEVISION & RADIO LISTINGS           
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -19,10 +19,10 @@ OL,10,CBBC INFO . 695   TELESOFTWARE . 700
 OL,11,CSUBTITLING & 8085 LAB ......... 888    
 OL,13,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,14,FTONIGHT'S HIGHLIGHTS:                  
-OL,15,GBBC1 19:30  Strictly Come Dancing Resu 
+OL,15,GBBC1 19:15  Strictly Come Dancing: Wee 
 OL,16,GBBC2 19:00  Live Snooker: Evening Sess 
 OL,17,GITV1 19:00   wheel of Fortune          
-OL,18,GCH4  19:00  Great Canal Journeys       
+OL,18,GCH4  19:00  Europe's Secret Christmas  
 OL,22,D]CBBC1 601  BBC2 602  ITV1 603  CH4 604
 OL,23,D]GRADIO 640   ENTERTAINMENT 500        
 OL,24,ABBC1    BBBC2     CITV1     FChannel 4 
