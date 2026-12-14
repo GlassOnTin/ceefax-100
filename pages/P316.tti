@@ -1,8 +1,8 @@
 DE,Live and Latest Football Scores
 DS,inserter
 SP,P316.tti
-PN,31601
-SC,0001
+PN,31600
+SC,0000
 PS,8000
 CT,15,T
 RE,0
@@ -10,44 +10,16 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CPREMIER LEAGUE                   1/2   
+OL,4,CPREMIER LEAGUE                   1/1   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GArsenal         4-1  Bournemouth     FT
-OL,7,FHavertz 9, degaard  Hill 32            
-OL,8,                                        
-OL,9,GBrighton        2-1  Everton         FT
-OL,10,FGross 21, Kostoula  Dibling 72         
-OL,11,                                        
-OL,12,GSunderland      2-2  Nottm Forest    FT
-OL,13,FIsidor 4, O'Nien 6  Ndoye 45+2, Delap  
-OL,14,                                        
-OL,15,GCoventry        0-6  Aston Villa     FT
-OL,16,F                    Jackson 13, Manzam 
-OL,17,                                        
-OL,18,GC Palace        2-1  Man Utd         FT
-OL,19,FMateta 35, Mateta   Mbeumo 81          
-OL,20,                                        
-OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
-OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
-OL,24,AFootballBTables   CPools    FMain Index
-FL,302,324,339,100,8FF,100
-PN,31602
-SC,0002
-PS,8000
-CT,15,T
-RE,0
-OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCHAMPIONSHIP                     2/2   
-OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GLincoln City    2-2  Norwich City    FT
-OL,7,FDraper 10, Hackett  Kvistgaard 5, Musa 
-OL,8,                                        
-OL,9,GHearts          3-0  Motherwell      FT
-OL,10,FKerjota 19, Walcot                     
-OL,11,                                        
+OL,6,GHull             v   Spurs          FIX
+OL,7,                                        
+OL,8,GLincoln City    2-2  Norwich City    FT
+OL,9,FDraper 10, Hackett  Kvistgaard 5, Musa 
+OL,10,                                        
+OL,11,GHearts          3-0  Motherwell      FT
+OL,12,FKerjota 19, Walcot                     
+OL,13,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index
