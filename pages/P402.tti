@@ -12,15 +12,15 @@ OL,2,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,3,CCITY       NOW  MAX  MIN  WND WEATHER  
 OL,4,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,5,GInverness   7 C 10 C  7 C 14k Sun spell
-OL,6,FAberdeen    9 C 10 C  8 C 12k Cloudy   
-OL,7,GEdinburgh   9 C 11 C  8 C 16k Cloudy   
-OL,8,FNewcastle  10 C 13 C  9 C 17k Lt drizzl
-OL,9,GManchester 11 C 14 C 10 C 11k Drizzle  
+OL,6,FAberdeen    8 C 10 C  8 C 12k Cloudy   
+OL,7,GEdinburgh   9 C 11 C  8 C 17k Cloudy   
+OL,8,FNewcastle   9 C 13 C  9 C 16k Cloudy   
+OL,9,GManchester 10 C 14 C 10 C  8k Lt rain  
 OL,10,FCardiff    12 C 14 C 12 C 11k Mainly dr
 OL,11,GCambridge  11 C 14 C 11 C 22k Clear sky
-OL,12,FStafford   12 C 14 C 11 C 22k Cloudy   
-OL,13,GLondon     12 C 14 C 12 C 16k Sun spell
-OL,14,FExeter     12 C 14 C 12 C 13k Clear sky
+OL,12,FStafford   11 C 14 C 11 C 21k Cloudy   
+OL,13,GLondon     12 C 14 C 12 C 18k Sun spell
+OL,14,FExeter     12 C 14 C 12 C 20k Sun spell
 OL,15,GBelfast     9 C 11 C  8 C  8k Cloudy   
 OL,17,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,18,CWND = 10m wind speed (km/h, Open-Meteo)

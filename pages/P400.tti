@@ -13,10 +13,11 @@ OL,4,
 OL,6,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,CUK WEATHER MAP (DAY & NIGHT) .. 401    
 OL,9,C11-CITY UK TEMPS & WIND ....... 402    
-OL,11,C5-DAY CITY FORECASTS .......... 403    
+OL,11,C5-DAY + RAIN (11 STATIONS) .... 403    
 OL,13,CMET OFFICE SHIPPING FORECAST .. 404    
-OL,15,CUK RAIL, ROADS & FERRIES ...... 430    
-OL,17,CUK AIRPORT FLIGHT CHECK ....... 440    
+OL,15,CSKIFAX ALPINE & HOLIDAY SUN ... 420    
+OL,17,CUK RAIL, ROADS & EA FLOODS .... 430    
+OL,18,CUK AIRPORT FLIGHT CHECK ....... 440    
 OL,19,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,20,FLive Open-Meteo 11-station UK data     
 OL,22,D]CMAP 401  SHIPPING 404  FLIGHTS 440   

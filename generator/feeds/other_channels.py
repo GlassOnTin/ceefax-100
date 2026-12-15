@@ -50,6 +50,8 @@ QUIZ_SCORE = _pg(585)
 PIXEL_PRESS = _pg(586)
 SOUND_CHECK = _pg(587)
 TELETEXT_HISTORY = _pg(588)
+MEGA_ZINE = _pg(589)
+PARK_AVENUE = _pg(590)
 
 _TRIBUTE_FL = FastextLinks(QUIZ_FIRST, PIXEL_PRESS, SOUND_CHECK, TELETEXT_HISTORY, 0x8FF, 0x100)
 _TRIBUTE_LABELS = ("Quiz 572", "Pixel 586", "Sound 587", "Story 588")
@@ -525,17 +527,18 @@ def _build_tribute_index() -> str:
     )
     rows[r] = _pair("COLOUR QUIZ", QUIZ_FIRST, "PIXEL PRESS", PIXEL_PRESS)
     rows[r + 1] = _pair("SOUND CHECK", SOUND_CHECK, "ORACLE & 4-TEL", TELETEXT_HISTORY)
-    rows[r + 3] = format_coloured_text_row(
+    rows[r + 2] = _pair("MEGA-ZINE", MEGA_ZINE, "PARK AVENUE", PARK_AVENUE)
+    rows[r + 4] = format_coloured_text_row(
         Ctrl.ALPHA_CYAN, "Bamboozle! started on Channel 4 page"
     )
-    rows[r + 4] = format_coloured_text_row(
+    rows[r + 5] = format_coloured_text_row(
         Ctrl.ALPHA_CYAN, "152 in 1994 (later 452 and 390)."
     )
-    rows[r + 6] = _divider()
-    rows[r + 8] = format_coloured_text_row(
+    rows[r + 7] = _divider()
+    rows[r + 9] = format_coloured_text_row(
         Ctrl.ALPHA_YELLOW, "How all three worked: see page 588."
     )
-    if r + 8 > 21:
+    if r + 9 > 21:
         raise ValueError("Tribute index copy overruns row 21")
     rows[22] = format_banner_row(
         Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "ORACLE 1975-92 TELETEXT LTD TO 2009"
@@ -772,8 +775,201 @@ def _build_teletext_history() -> str:
     )
 
 
-def build_other_channel_pages(today: date | None = None) -> dict[str, str]:
-    """Build P571-P588. `today` selects the daily quiz; it defaults to today's UTC date."""
+_ZINE_ISSUES: list[tuple[tuple[str, str], tuple[str, str], str]] = [
+    (
+        (
+            "Sid: Dear WLW, why did my old VCR only catch three frames of Club 140?",
+            "WLW: Patience builds character in 40-col rooms. Write again in dark ink.",
+        ),
+        (
+            "BADGER OF SLOUGH: Spotted a three-headed pigeon outside the biscuit factory!",
+            "WLW: The biscuit factory denies all three beaks and asks readers to stay calm.",
+        ),
+        "WLW NOTE: The biscuit factory keeps secret wafers inside the vending chute.",
+    ),
+    (
+        (
+            "Bert: Dear Fairyland, can I borrow 40 cols to advertise my brass kettle?",
+            "WLW: Only if the kettle hums a B-flat and pledges loyalty to Pixel Press.",
+        ),
+        (
+            "CHEDDAR GNOME: Have tea leaves replaced biscuits as Club 140 currency?",
+            "WLW: Chocolate digestives remain legal tender across Club 140 until Friday.",
+        ),
+        "WLW NOTE: All biscuits remain legal tender across Club 140 until Thursday.",
+    ),
+]
+
+
+def _build_p589_megazine(today: date, *, offline: bool = False) -> str:
+    """Tribute to Channel 4 Teletext Mega-Zine (Club 140, 1993-2009)."""
+    issue_idx = 0 if offline else (today.toordinal() % len(_ZINE_ISSUES))
+    letter_a, letter_b, hidden_note = _ZINE_ISSUES[issue_idx]
+    fl = FastextLinks(TRIBUTE_INDEX, PARK_AVENUE, PIXEL_PRESS, QUIZ_FIRST, 0x8FF, 0x100)
+
+    sub1: dict[int, str] = {
+        3: format_coloured_text_row(Ctrl.ALPHA_CYAN, "FAIRYLAND / CLUB 140 DISPATCHES"),
+    }
+    r = _copy(
+        sub1,
+        5,
+        Ctrl.ALPHA_WHITE,
+        "Launched on Channel 4 page 142 (later 140) in 1993, Mega-Zine published "
+        "anonymous reader letters edited by WLW with eccentric handles and running gags.",
+    )
+    _letters_rows(sub1, r + 1, [letter_a])
+
+    sub2: dict[int, str] = {
+        3: format_coloured_text_row(Ctrl.ALPHA_CYAN, "ZINESTER LETTERS & HANDLES"),
+    }
+    _letters_rows(sub2, 5, [letter_b])
+    _copy(
+        sub2,
+        14,
+        Ctrl.ALPHA_CYAN,
+        "WLW RULES OF CLUB 140:\n"
+        "1. Pick an unforgettable pseudonym.\n"
+        "2. Keep views short for 39 columns.\n"
+        "3. Never upset the Badger of Slough.",
+    )
+
+    sub3: dict[int, str] = {}
+    r3 = _copy(
+        sub3,
+        3,
+        Ctrl.ALPHA_WHITE,
+        "Wait with Page Hold paused or come back after tea: Mega-Zine's daily "
+        "editorial footnote sits quietly behind Conceal.",
+    )
+    sub3[r3 + 1] = format_coloured_text_row(
+        Ctrl.ALPHA_YELLOW, "PRESS REVEAL FOR WLW'S SECRET NOTE:"
+    )
+    _concealed(sub3, r3 + 3, hidden_note)
+    _copy(
+        sub3,
+        r3 + 7,
+        Ctrl.ALPHA_CYAN,
+        "Turn to page 590 for Park Avenue, Channel 4's long-running teletext soap.",
+    )
+
+    subs = []
+    for i, s_rows in enumerate((sub1, sub2, sub3), start=1):
+        shell = _subpage_shell(MEGA_ZINE, "MEGA-ZINE (CH4 140 TRIBUTE)", i, 3, s_rows)
+        shell[24] = format_fastext_ol24("Idx 571", "Park 590", "Pixel586", "Quiz 572")
+        subs.append(SubpageSpec(rows=shell, fastext=fl, cycle_seconds=16))
+
+    return build_tti(
+        PageSpec(
+            page_number=MEGA_ZINE,
+            description="Mega-Zine Channel 4 teletext letters tribute",
+            source_path="P589.tti",
+            subpages=subs,
+        )
+    )
+
+
+_PARK_AVENUE_EPISODES: list[tuple[str, str, str]] = [
+    (
+        "EPISODE 412: GARETH'S GARAGE KEYS",
+        "Dawn confronts Gareth in the Raindrop Cafe over a grease-stained envelope "
+        "left beside the jukebox, while Councillor Hollis inspects No. 14.",
+        "REVEAL: The envelope holds the lease for the old corner shop at No. 19!",
+    ),
+    (
+        "EPISODE 413: NO. 14 WATER MAIN",
+        "Water bubbles outside Mrs Patel's florist just before Friday's parish ribbon "
+        "cutting, forcing Barry to redirect delivery vans past Park Square.",
+        "REVEAL: Mayor Wilkins hid the shutoff valve under the ornamental sundial!",
+    ),
+    (
+        "EPISODE 414: MYSTERY CARAVAN",
+        "A cream caravan arrives by the bowling green at 06:15 as Arthur recognises "
+        "the scratched registration plate from summer 1984.",
+        "REVEAL: It belongs to Vera's long-lost brother Eddie from Scarborough!",
+    ),
+]
+
+
+def _build_p590_park_avenue(today: date, *, offline: bool = False) -> str:
+    """Tribute to Park Avenue, Channel 4's teletext soap opera (page 566)."""
+    ep_idx = 0 if offline else (today.toordinal() % len(_PARK_AVENUE_EPISODES))
+    ep_title, ep_plot, ep_spoiler = _PARK_AVENUE_EPISODES[ep_idx]
+    fl = FastextLinks(TRIBUTE_INDEX, MEGA_ZINE, SOUND_CHECK, TELETEXT_HISTORY, 0x8FF, 0x100)
+
+    from generator.tti_builder import bitmap_to_mosaics
+
+    terrace_top = bitmap_to_mosaics([
+        "..##....####......##....####....",
+        ".####..######....####..######...",
+        "##############..##############..",
+    ])
+    terrace_bot = bitmap_to_mosaics([
+        "##..######..##..##..######..##..",
+        "##..##..##..##..##..##..##..##..",
+        "##############..##############..",
+    ])
+
+    sub1: dict[int, str] = {
+        3: pad_ol_payload(
+            f"{esc(Ctrl.MOSAIC_YELLOW)}{terrace_top}"
+            f"{esc(Ctrl.ALPHA_CYAN)} CH4 p.566 SOAP"
+        ),
+        4: pad_ol_payload(
+            f"{esc(Ctrl.MOSAIC_CYAN)}{terrace_bot}"
+            f"{esc(Ctrl.ALPHA_WHITE)} PARK AVENUE"
+        ),
+        6: format_coloured_text_row(Ctrl.ALPHA_YELLOW, ep_title[:39]),
+    }
+    r = _copy(sub1, 8, Ctrl.ALPHA_WHITE, ep_plot)
+    _copy(
+        sub1,
+        r + 1,
+        Ctrl.ALPHA_CYAN,
+        "CAST TODAY: Dawn (Cafe), Gareth (Mechanics), Mrs Patel (Florist), "
+        "Councillor Hollis & Arthur at No. 14.",
+    )
+
+    sub2: dict[int, str] = {
+        3: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEXT ON PARK AVENUE (SPOILERS)"),
+    }
+    r2 = _copy(
+        sub2,
+        5,
+        Ctrl.ALPHA_WHITE,
+        "Park Avenue aired daily bite-sized episodes on Channel 4 p.566 with two "
+        "weekly instalments and reader polls deciding storylines.",
+    )
+    sub2[r2 + 1] = format_coloured_text_row(
+        Ctrl.ALPHA_YELLOW, "PRESS REVEAL FOR FRIDAY'S CLIFFHANGER:"
+    )
+    _concealed(sub2, r2 + 3, ep_spoiler)
+    _copy(
+        sub2,
+        r2 + 6,
+        Ctrl.ALPHA_CYAN,
+        "Vote on tomorrow's storyline via Mega-Zine letters on page 589.",
+    )
+
+    subs = []
+    for i, s_rows in enumerate((sub1, sub2), start=1):
+        shell = _subpage_shell(PARK_AVENUE, "PARK AVENUE (CH4 566 SOAP)", i, 2, s_rows)
+        shell[24] = format_fastext_ol24("Idx 571", "Zine 589", "Sound587", "Story588")
+        subs.append(SubpageSpec(rows=shell, fastext=fl, cycle_seconds=16))
+
+    return build_tti(
+        PageSpec(
+            page_number=PARK_AVENUE,
+            description="Park Avenue teletext soap opera tribute",
+            source_path="P590.tti",
+            subpages=subs,
+        )
+    )
+
+
+def build_other_channel_pages(
+    today: date | None = None, *, offline: bool = False
+) -> dict[str, str]:
+    """Build P571-P590. `today` selects the daily quiz; it defaults to today's UTC date."""
     if today is None:
         today = datetime.now(timezone.utc).date()
     pages: dict[str, str] = {
@@ -783,6 +979,8 @@ def build_other_channel_pages(today: date | None = None) -> dict[str, str]:
         "P586.tti": _build_pixel_press(),
         "P587.tti": _build_sound_check(),
         "P588.tti": _build_teletext_history(),
+        "P589.tti": _build_p589_megazine(today, offline=offline),
+        "P590.tti": _build_p590_park_avenue(today, offline=offline),
     }
     for number, (question, options, correct) in enumerate(daily_quiz(today), start=1):
         page = _pg(571 + number)

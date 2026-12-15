@@ -142,7 +142,7 @@ export async function fetchLiveUkWeatherJson(): Promise<string> {
   });
 }
 
-/** Fetch live Premier League & Championship match scores directly via CORS from ESPN. */
+/** Fetch live UK/European football match scores directly via CORS from ESPN. */
 export async function fetchLiveEspnScoresJson(): Promise<string | null> {
   const endpoints = [
     {
@@ -150,8 +150,24 @@ export async function fetchLiveEspnScoresJson(): Promise<string | null> {
       url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
     },
     {
+      comp: "CHAMPIONS LEAGUE",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
+    },
+    {
+      comp: "FA CUP",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+    },
+    {
+      comp: "CARABAO CUP",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard",
+    },
+    {
       comp: "CHAMPIONSHIP",
       url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard",
+    },
+    {
+      comp: "SCOT PREMIERSHIP",
+      url: "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard",
     },
   ];
 
@@ -233,15 +249,19 @@ export async function fetchLiveEspnScoresJson(): Promise<string | null> {
           status,
           scorers,
         });
-        if (items.length >= 15) break;
+        if (items.length >= 25) break;
       }
     } catch {
       // Ignore transient network errors
     }
-    if (items.length >= 15) break;
+    if (items.length >= 25) break;
   }
 
-  return items.length > 0 ? JSON.stringify(items) : null;
+  const sorted = [...items].sort(
+    (a, b) => (a.score !== " v " ? 0 : 1) - (b.score !== " v " ? 0 : 1),
+  );
+  const top = sorted.slice(0, 15);
+  return top.length > 0 ? JSON.stringify(top) : null;
 }
 
 /** Fetch live GBP reference exchange rates via CORS from Frankfurter (ECB). */

@@ -220,6 +220,29 @@ body {
   color: #84ffff;
 }
 
+.context-bar {
+  margin-top: 10px;
+  padding: 7px 10px;
+  background: #10141a;
+  border: 1px solid #2e3440;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+}
+
+.context-bar[hidden] {
+  display: none;
+}
+
+.context-label {
+  color: var(--ttx-yellow);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
 .hw-drawer {
   margin-top: 12px;
   background: #13161b;

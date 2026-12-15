@@ -1,8 +1,8 @@
 DE,Football Story 304
 DS,inserter
 SP,P304.tti
-PN,30400
-SC,0000
+PN,30401
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -28,7 +28,38 @@ OL,18,F"I know Luke (Shaw), I know Harry
 OL,19,F(Maguire) well and they are good lads, 
 OL,20,Fdecent lads," Rooney told The United   
 OL,21,FStand podcast.                         
-OL,22,D]CFOOTBALL STORY      NEXT PAGE 305    
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 305       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,305,302,316,100,8FF,100
+PN,30402
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P304  CEEFAX 1 304 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: 'LIABILITY' FERNANDES AMONG      
+OL,5,GRooney, winner of five Premier League  
+OL,6,Gtitles in a glittering 13-year career  
+OL,7,Gat Old Trafford, also questioned       
+OL,8,Gwhether Bryan Mbeumo, Matheus Cunha and
+OL,9,GBenjamin Sesko have enough quality to  
+OL,10,Gget the club back on track.            
+OL,11,                                        
+OL,12,F"But they're not good enough any more. 
+OL,13,FThe quicker they realise that, the     
+OL,14,Fbetter it is for the club. You can keep
+OL,15,Ftrying, and you think, 'Oh, my form    
+OL,16,Fwill come back'. It's not going to come
+OL,17,Fback for those two.                    
+OL,18,                                        
+OL,19,F"Rashford shouldn't be there at the    
+OL,20,Fminute. Maguire shouldn't, Luke        
+OL,21,Fshouldn't, Bruno (Fernandes) shouldn't.
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 305       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,305,302,316,100,8FF,100

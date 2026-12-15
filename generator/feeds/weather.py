@@ -76,6 +76,7 @@ class DayForecast:
     max_c: int
     min_c: int
     condition: str
+    precip_mm: float = 0.0
 
 
 @dataclass
@@ -89,15 +90,31 @@ class CityWeather:
     condition: str
     tonight_cond: str = "Clear sky"
     five_day: list[DayForecast] = field(default_factory=list)
+    sunrise: str = "08:00"
+    sunset: str = "16:00"
+    pressure_hpa: int = 1013
+    wind_dir: str = "SW"
 
 
 FALLBACK_FIVE_DAY: list[DayForecast] = [
-    DayForecast("MON", 8, 2, "Sunny spells"),
-    DayForecast("TUE", 7, 1, "Showers"),
-    DayForecast("WED", 6, 0, "Mainly dry"),
-    DayForecast("THU", 9, 4, "Rain"),
-    DayForecast("FRI", 10, 5, "Showers"),
+    DayForecast("MON", 8, 2, "Sunny spells", 0.2),
+    DayForecast("TUE", 7, 1, "Showers", 3.4),
+    DayForecast("WED", 6, 0, "Mainly dry", 0.0),
+    DayForecast("THU", 9, 4, "Rain", 6.8),
+    DayForecast("FRI", 10, 5, "Showers", 2.1),
 ]
+
+
+def _deg_to_compass(deg: float) -> str:
+    dirs = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+    idx = int(((deg % 360.0) + 22.5) // 45.0) % 8
+    return dirs[idx]
+
+
+def _hhmm_from_iso(iso_val: str, default: str) -> str:
+    if "T" in iso_val and len(iso_val.split("T", 1)[1]) >= 5:
+        return iso_val.split("T", 1)[1][:5]
+    return default
 
 FALLBACK_WEATHER: list[CityWeather] = [
     CityWeather("inverness", "Inverness", 5, 6, -1, 34, "Showers", "Frost risk", list(FALLBACK_FIVE_DAY)),
@@ -163,11 +180,11 @@ def fetch_uk_weather(*, offline: bool = False) -> list[CityWeather]:
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={lats}&longitude={lons}"
-        "&current=temperature_2m,weather_code,wind_speed_10m"
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min"
+        "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure"
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset"
         "&timezone=Europe%2FLondon&forecast_days=5"
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "Ceefax100-Weather/1.2"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Ceefax100-Weather/1.3"})
     try:
         with urllib.request.urlopen(req, timeout=10.0) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
@@ -183,10 +200,15 @@ def fetch_uk_weather(*, offline: bool = False) -> list[CityWeather]:
             t_now = round(float(cur.get("temperature_2m", 8.0)))
             w_code = int(cur.get("weather_code", 2))
             wind = round(float(cur.get("wind_speed_10m", 18.0)))
+            wind_deg = float(cur.get("wind_direction_10m", 225.0))
+            pressure = max(940, min(1060, round(float(cur.get("surface_pressure", 1013.0)))))
 
             maxs = daily.get("temperature_2m_max") or [t_now]
             mins = daily.get("temperature_2m_min") or [t_now - 4]
             d_codes = daily.get("weather_code") or [w_code]
+            precips = daily.get("precipitation_sum") or []
+            sunrises = daily.get("sunrise") or []
+            sunsets = daily.get("sunset") or []
             dates = daily.get("time") or []
 
             five: list[DayForecast] = []
@@ -198,17 +220,21 @@ def fetch_uk_weather(*, offline: bool = False) -> list[CityWeather]:
                     except ValueError:
                         d_label = f"D+{d_i}"
                 c_code = int(d_codes[d_i]) if d_i < len(d_codes) else w_code
+                rain_mm = float(precips[d_i]) if d_i < len(precips) and precips[d_i] is not None else 0.0
                 five.append(
                     DayForecast(
                         day_name=d_label,
                         max_c=max(-9, min(99, round(float(maxs[d_i])))),
                         min_c=max(-9, min(99, round(float(mins[d_i])))),
                         condition=WMO_CONDITIONS.get(c_code, "Variable"),
+                        precip_mm=max(0.0, min(99.9, rain_mm)),
                     )
                 )
 
             t_min0 = max(-9, min(99, round(float(mins[0]))))
             tonight_c = "Frost risk" if t_min0 <= 1 else WMO_CONDITIONS.get(w_code, "Clear sky")
+            sunrise_s = _hhmm_from_iso(str(sunrises[0]), "08:00") if sunrises else "08:00"
+            sunset_s = _hhmm_from_iso(str(sunsets[0]), "16:00") if sunsets else "16:00"
             results.append(
                 CityWeather(
                     key=k,
@@ -220,6 +246,10 @@ def fetch_uk_weather(*, offline: bool = False) -> list[CityWeather]:
                     condition=WMO_CONDITIONS.get(w_code, "Cloudy"),
                     tonight_cond=tonight_c,
                     five_day=five or list(FALLBACK_FIVE_DAY),
+                    sunrise=sunrise_s,
+                    sunset=sunset_s,
+                    pressure_hpa=pressure,
+                    wind_dir=_deg_to_compass(wind_deg),
                 )
             )
         return results
@@ -401,11 +431,220 @@ def _build_coloured_map_subpage(
     )
 
 
+_SKI_RESORTS: list[tuple[str, str, float, float]] = [
+    ("CHAMONIX", "France 1035m", 45.92, 6.87),
+    ("ZERMATT", "Swiss 1608m", 46.02, 7.75),
+    ("VAL D'ISERE", "France 1850m", 45.45, 6.98),
+    ("ST ANTON", "Austria 1304m", 47.13, 10.27),
+    ("CAIRNGORM", "Scot 650m", 57.13, -3.66),
+    ("GLENCOE", "Scot 350m", 56.63, -4.83),
+]
+
+_FALLBACK_SKI: list[tuple[str, str, int, int, int, int, str]] = [
+    ("CHAMONIX", "France", 65, 1650, -2, 5, "Light snow"),
+    ("ZERMATT", "Swiss", 110, 1450, -5, 12, "Snow"),
+    ("VAL D'ISERE", "France", 125, 1500, -4, 8, "Mainly dry"),
+    ("ST ANTON", "Austria", 85, 1300, -3, 10, "Light snow"),
+    ("CAIRNGORM", "Scot", 28, 700, 1, 2, "Snow shwrs"),
+    ("GLENCOE", "Scot", 22, 650, 2, 0, "Showers"),
+]
+
+_HOLIDAY_RESORTS: list[tuple[str, str, float, float]] = [
+    ("TENERIFE", "Canary", 28.05, -16.73),
+    ("LANZAROTE", "Canary", 28.96, -13.55),
+    ("FARO", "Algarve", 37.02, -7.93),
+    ("PALMA", "Majorca", 39.57, 2.65),
+    ("VALLETTA", "Malta", 35.90, 14.51),
+    ("ATHENS", "Greece", 37.98, 23.73),
+    ("TORQUAY", "Devon", 50.46, -3.53),
+    ("B'MOUTH", "Dorset", 50.72, -1.88),
+]
+
+_FALLBACK_HOLIDAY: list[tuple[str, str, int, int, int, str]] = [
+    ("TENERIFE", "Canary", 22, 24, 6, "Sunny"),
+    ("LANZAROTE", "Canary", 21, 23, 6, "Fair"),
+    ("FARO", "Algarve", 16, 18, 4, "Sun spell"),
+    ("PALMA", "Majorca", 15, 17, 3, "Sunny"),
+    ("VALLETTA", "Malta", 17, 19, 4, "Clear sky"),
+    ("ATHENS", "Greece", 15, 18, 3, "Sun spell"),
+    ("TORQUAY", "Devon", 10, 11, 1, "Mainly dr"),
+    ("B'MOUTH", "Dorset", 10, 11, 1, "Breezy"),
+]
+
+
+def _fetch_ski_and_sun(*, offline: bool = False) -> tuple[
+    list[tuple[str, str, int, int, int, int, str]],
+    list[tuple[str, str, int, int, int, str]],
+]:
+    if offline:
+        return list(_FALLBACK_SKI), list(_FALLBACK_HOLIDAY)
+
+    ski_out: list[tuple[str, str, int, int, int, int, str]] = list(_FALLBACK_SKI)
+    sun_out: list[tuple[str, str, int, int, int, str]] = list(_FALLBACK_HOLIDAY)
+    try:
+        lats = ",".join(f"{lat:.2f}" for _, _, lat, _ in _SKI_RESORTS)
+        lons = ",".join(f"{lon:.2f}" for _, _, _, lon in _SKI_RESORTS)
+        s_url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lats}&longitude={lons}"
+            "&current=temperature_2m,snow_depth,freezing_level_height,weather_code"
+            "&daily=snowfall_sum&timezone=auto&forecast_days=1"
+        )
+        req = urllib.request.Request(s_url, headers={"User-Agent": "Ceefax100-Skifax/1.0"})
+        with urllib.request.urlopen(req, timeout=8.0) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if isinstance(data, list) and len(data) == len(_SKI_RESORTS):
+            parsed_ski = []
+            for (name, ctry, _, _), item in zip(_SKI_RESORTS, data):
+                cur = item.get("current", {})
+                daily = item.get("daily", {})
+                snow_cm = max(0, min(999, round(float(cur.get("snow_depth") or 0.0) * 100.0)))
+                freeze_m = max(0, min(9999, round(float(cur.get("freezing_level_height") or 1500.0))))
+                t_now = max(-30, min(30, round(float(cur.get("temperature_2m") or 0.0))))
+                new_cm = round(float((daily.get("snowfall_sum") or [0.0])[0] or 0.0))
+                wmo = int(cur.get("weather_code") or 2)
+                cond = WMO_CONDITIONS.get(wmo, "Fair")[:10]
+                parsed_ski.append((name, ctry.split()[0], snow_cm, freeze_m, t_now, new_cm, cond))
+            ski_out = parsed_ski
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+        pass
+
+    try:
+        hlats = ",".join(f"{lat:.2f}" for _, _, lat, _ in _HOLIDAY_RESORTS)
+        hlons = ",".join(f"{lon:.2f}" for _, _, _, lon in _HOLIDAY_RESORTS)
+        h_url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={hlats}&longitude={hlons}"
+            "&current=temperature_2m,weather_code"
+            "&daily=temperature_2m_max,uv_index_max&timezone=auto&forecast_days=1"
+        )
+        req_h = urllib.request.Request(h_url, headers={"User-Agent": "Ceefax100-Holiday/1.0"})
+        with urllib.request.urlopen(req_h, timeout=8.0) as resp_h:
+            hdata = json.loads(resp_h.read().decode("utf-8"))
+        if isinstance(hdata, list) and len(hdata) == len(_HOLIDAY_RESORTS):
+            parsed_sun = []
+            for (name, region, _, _), item in zip(_HOLIDAY_RESORTS, hdata):
+                cur = item.get("current", {})
+                daily = item.get("daily", {})
+                t_now = max(-10, min(49, round(float(cur.get("temperature_2m") or 16.0))))
+                t_max = max(-10, min(49, round(float((daily.get("temperature_2m_max") or [t_now])[0] or t_now))))
+                uv = max(0, min(14, round(float((daily.get("uv_index_max") or [3.0])[0] or 3.0))))
+                wmo = int(cur.get("weather_code") or 1)
+                raw_cond = WMO_CONDITIONS.get(wmo, "Fair")
+                cond = _TABLE_SHORT_COND.get(raw_cond, raw_cond)[:9]
+                parsed_sun.append((name, region, t_now, t_max, uv, cond))
+            sun_out = parsed_sun
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+        pass
+
+    return ski_out, sun_out
+
+
+def _build_p420_skifax_holiday(*, offline: bool = False) -> str:
+    """P420 Skifax Alpine Snow & Holiday Resort Weather (2-subpage Open-Meteo feed)."""
+    ski, sun = _fetch_ski_and_sun(offline=offline)
+    div = f"{esc(Ctrl.MOSAIC_CYAN)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
+    fl = FastextLinks(0x401, 0x402, 0x430, 0x400, 0x8FF, 0x100)
+
+    sub1: dict[int, str] = {
+        0: format_header_ol0(0x420),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   SKIFAX SNOW REPORT 1/2"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}SKIFAX & MOUNTAIN CONDITIONS"
+        ),
+        4: " " * 40,
+        5: div,
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "RESORT      CM   FRZ  TMP NW WEATHER"
+        ),
+    }
+    x28_sea = build_x28_level25_packet(
+        clut2_3_rgb12=[0x013],
+        default_screen_colour=16,
+        default_row_colour=16,
+        black_bg_substitution=True,
+    )
+    for idx, (name, _ctry, snow_cm, freeze_m, t_now, new_cm, cond) in enumerate(ski):
+        col = Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN
+        row_txt = f"{name:<11s} {snow_cm:3d} {freeze_m:4d} {t_now:3d}C {new_cm:2d} {cond[:10]}"
+        sub1[7 + idx] = format_coloured_text_row(col, row_txt[:39])
+    sub1.update({
+        14: div,
+        15: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "FRZ = Freezing level (metres ASL)"
+        ),
+        16: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "NW  = 24h snowfall depth (cm)"
+        ),
+        18: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "Holiday Sun & Coast Forecast on 2/2."
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   TRAVEL 430   FLIGHTS 440"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX SKIFAX   LIVE ALPINE TELEMETRY"
+        ),
+        24: format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400"),
+    })
+
+    sub2: dict[int, str] = {
+        0: format_header_ol0(0x420),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   HOLIDAY WEATHER  420 2/2"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}HOLIDAY SUN & UK COASTS"
+        ),
+        4: " " * 40,
+        5: div,
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "RESORT     REGION  NOW MAX UV OUTLOOK"
+        ),
+    }
+    for idx, (name, region, t_now, t_max, uv, cond) in enumerate(sun):
+        col = Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN
+        row_txt = f"{name:<10s} {region[:7]:<7s} {t_now:2d}C {t_max:2d}C {uv:2d} {cond[:9]}"
+        sub2[7 + idx] = format_coloured_text_row(col, row_txt[:39])
+    sub2.update({
+        16: div,
+        17: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "Alpine & Highland Skifax report on 1/2."
+        ),
+        18: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Flight operations & UK gateways on 440."
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   TRAVEL 430   FLIGHTS 440"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX HOLIDAY   LIVE RESORT READINGS"
+        ),
+        24: format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400"),
+    })
+
+    return build_tti(
+        PageSpec(
+            page_number=0x420,
+            description="Ceefax Skifax and Holiday Weather",
+            source_path="P420.tti",
+            subpages=[
+                SubpageSpec(rows=sub1, fastext=fl, cycle_seconds=16, extra_packets=[x28_sea]),
+                SubpageSpec(rows=sub2, fastext=fl, cycle_seconds=16, extra_packets=[x28_sea]),
+            ],
+        )
+    )
+
+
 def build_weather_pages(
     cities: list[CityWeather],
     p401_template_path: Path | None = None,
+    *,
+    offline: bool = False,
 ) -> dict[str, str]:
-    """Build P400 (Index), P401 (2-subpage 11-region Map), P402 (11-City Table), P403 (5-Day)."""
+    """Build P400 (Index), P401 (Map), P402 (Table), P403 (5-Day), and P420 (Skifax & Sun)."""
     del p401_template_path  # Map geometry is generated directly with full 11-region grouping
     by_key = {c.key: c for c in FALLBACK_WEATHER}
     for c in cities:
@@ -498,46 +737,79 @@ def build_weather_pages(
         )
     )
 
-    # --- P403 5-Day UK City Outlook (2-subpage carousel: North & South!) ---
+    # --- P403 5-Day UK Outlook (4 subpages covering all 11 UK stations + sun/rain) ---
     p403_subs: list[SubpageSpec] = []
     groups = [
-        ("SCOTLAND, N.IRE & NORTH", [by_key["inverness"], by_key["edinburgh"], by_key["belfast"]]),
-        ("MIDLANDS, WALES & SOUTH", [by_key["manchester"], by_key["cardiff"], by_key["london"]]),
+        ("SCOTLAND: INVERNESS, ABERDEEN, EDIN.", [by_key["inverness"], by_key["aberdeen"], by_key["edinburgh"]]),
+        ("N. IRELAND & NORTH: BFS, NCL, MAN", [by_key["belfast"], by_key["newcastle"], by_key["manchester"]]),
+        ("WALES & MIDLANDS: CDF, STF, CAMB.", [by_key["cardiff"], by_key["stafford"], by_key["cambridge"]]),
+        ("SOUTHERN ENGLAND & SUN/PRESSURE", [by_key["london"], by_key["exeter"]]),
     ]
+    total_403 = len(groups)
     for s_idx, (g_title, g_cities) in enumerate(groups, start=1):
         f_rows: dict[int, str] = {
             0: format_header_ol0(0x403),
             1: format_banner_row(
-                Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"5-DAY UK OUTLOOK ({s_idx}/2)"
+                Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"11-CITY UK OUTLOOK ({s_idx}/{total_403})"
             ),
-            2: format_coloured_text_row(Ctrl.ALPHA_CYAN, g_title),
+            2: format_coloured_text_row(Ctrl.ALPHA_CYAN, g_title[:39]),
             3: divider,
         }
         rr = 4
+        x26_403: list[int] = []
         for city in g_cities:
-            f_rows[rr] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, city.label.upper())
+            hdr_line = (
+                f"{city.label.upper():<10s} Sun {city.sunrise}-{city.sunset} "
+                f"{city.pressure_hpa:4d}mb"
+            )
+            f_rows[rr] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, hdr_line[:39])
             rr += 1
             for df in city.five_day[:4]:
-                f_rows[rr] = format_coloured_text_row(
-                    Ctrl.ALPHA_WHITE,
-                    f" {df.day_name:<4s} Max {df.max_c:2d}C  Min {df.min_c:2d}C  {df.condition[:11]:<11s}"[:39],
+                rain_txt = f"{df.precip_mm:4.1f}mm"
+                day_line = (
+                    f" {df.day_name:<3s} {df.max_c:2d} C/{df.min_c:2d} C "
+                    f"{rain_txt} {df.condition[:11]}"
                 )
+                f_rows[rr] = format_coloured_text_row(Ctrl.ALPHA_WHITE, day_line[:39])
+                # Cols in format_coloured_text_row (+1 for Ctrl): " {day:3} {max:2} C/{min:2} C" -> space at 8 & 14
+                x26_403.extend([x26_set_row(rr, 0), x26_g2_char(8, 0x30), x26_g2_char(14, 0x30)])
                 rr += 1
             if rr < 21:
                 f_rows[rr] = " " * 40
                 rr += 1
+        if s_idx == total_403 and rr <= 18:
+            f_rows[rr] = format_coloured_text_row(
+                Ctrl.ALPHA_YELLOW, "UK SUNLIGHT & BAROMETER EXTREMES:"
+            )
+            hi_p = max(ordered_cities, key=lambda c: c.pressure_hpa)
+            lo_p = min(ordered_cities, key=lambda c: c.pressure_hpa)
+            f_rows[rr + 1] = format_coloured_text_row(
+                Ctrl.ALPHA_CYAN,
+                f"Pressure: {hi_p.label} {hi_p.pressure_hpa}mb / {lo_p.label} {lo_p.pressure_hpa}mb"[:39],
+            )
+            f_rows[rr + 2] = format_coloured_text_row(
+                Ctrl.ALPHA_WHITE,
+                f"Daylight: Inv {by_key['inverness'].sunrise}-{by_key['inverness'].sunset} Lon {by_key['london'].sunrise}-{by_key['london'].sunset}"[:39],
+            )
         f_rows[22] = format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   SUMMARY 402   SHIP 404"
         )
         f_rows[23] = format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX 5-DAY METEOROLOGICAL OUTLOOK"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX 11-STATION RAIN & SUN OUTLOOK"
         )
         f_rows[24] = format_fastext_ol24("UK Map", "Summary", "Shipping", "Main Index")
+        x28_403 = build_x28_level25_packet(
+            clut2_3_rgb12=[0x013],
+            default_screen_colour=16,
+            default_row_colour=16,
+            black_bg_substitution=True,
+        )
         p403_subs.append(
             SubpageSpec(
                 rows=f_rows,
                 fastext=FastextLinks(0x401, 0x402, 0x404, 0x100, 0x8FF, 0x100),
                 cycle_seconds=16,
+                extra_packets=[x28_403, *build_x26_packets(x26_403)],
             )
         )
     p403_tti = build_tti(
@@ -562,10 +834,11 @@ def build_weather_pages(
         6: divider,
         7: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK WEATHER MAP (DAY & NIGHT) .. 401"),
         9: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "11-CITY UK TEMPS & WIND ....... 402"),
-        11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "5-DAY CITY FORECASTS .......... 403"),
+        11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "5-DAY + RAIN (11 STATIONS) .... 403"),
         13: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "MET OFFICE SHIPPING FORECAST .. 404"),
-        15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK RAIL, ROADS & FERRIES ...... 430"),
-        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK AIRPORT FLIGHT CHECK ....... 440"),
+        15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "SKIFAX ALPINE & HOLIDAY SUN ... 420"),
+        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK RAIL, ROADS & EA FLOODS .... 430"),
+        18: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK AIRPORT FLIGHT CHECK ....... 440"),
         19: divider,
         20: format_coloured_text_row(
             Ctrl.ALPHA_CYAN, "Live Open-Meteo 11-station UK data"
@@ -597,4 +870,5 @@ def build_weather_pages(
         "P401.tti": p401_tti,
         "P402.tti": p402_tti,
         "P403.tti": p403_tti,
+        "P420.tti": _build_p420_skifax_holiday(offline=offline),
     }

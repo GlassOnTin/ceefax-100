@@ -1,8 +1,8 @@
 DE,Football Story 308
 DS,inserter
 SP,P308.tti
-PN,30800
-SC,0000
+PN,30801
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,25 +10,55 @@ OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CWHAT NOW AS DUNDEE SEARCH FOR EIGHTH   
-OL,5,CMANAGER IN EIGHT YEARS?                
-OL,6,GWhere does Steven Pressley's shock     
-OL,7,Gresignation leave Dundee as the Dens   
-OL,8,GPark club begin their search for an    
-OL,9,Geighth manager in eight years?         
+OL,4,CWHY LIVERPOOL AND IRAOLA MUST RESTORE  
+OL,5,CANFIELD FEAR FACTOR                    
+OL,6,GLiverpool have struggled at home this  
+OL,7,Gseason but this week gives Andoni      
+OL,8,GIraola's side the chance to end the    
+OL,9,Gyear at Anfield on a high.             
 OL,10,                                        
-OL,11,FThe Dundee managerial hot seat has been
-OL,12,Fjust that for a number of years now.   
-OL,13,                                        
-OL,14,FIncluding Mark McGhee, who was         
-OL,15,Fappointed on a short-term deal in 2022,
-OL,16,Fthe Dens Park club are now looking for 
-OL,17,Ftheir eighth manager in as many years. 
-OL,18,                                        
-OL,19,F"So they are probably appointing from a
-OL,20,Fposition of strength this time, rather 
-OL,21,Fthan in previous years."               
-OL,22,D]CFOOTBALL STORY      NEXT PAGE 309    
+OL,11,FIn a bid to find marginal gains and    
+OL,12,Fshift Liverpool's home fortunes, Andoni
+OL,13,FIraola has been trialling something    
+OL,14,Fdifferent recently.                    
+OL,15,                                        
+OL,16,FThis month, the Liverpool manager      
+OL,17,Fdecided his players would arrive at    
+OL,18,FAnfield separately, three to four hours
+OL,19,Fbefore the game, rather than on the    
+OL,20,Fteam bus 90 minutes before kick-off.   
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 309       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,309,302,316,100,8FF,100
+PN,30802
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: WHY LIVERPOOL AND IRAOLA MUST    
+OL,5,GThe main reasoning was to cut extra    
+OL,6,Gtravel time on matchdays - previously, 
+OL,7,Gthe squad would have their pre-match   
+OL,8,Gmeal at a city centre hotel, then      
+OL,9,Gtravel across Liverpool together.      
+OL,10,                                        
+OL,11,FUnder Iraola, Liverpool have only won  
+OL,12,Fthree of their eight Premier League    
+OL,13,Fgames at home - the fewest at this     
+OL,14,Fstage of a season since 2015-16 (also  
+OL,15,Fthree) when Jurgen Klopp replaced      
+OL,16,FBrendan Rodgers.                       
+OL,17,                                        
+OL,18,FUnder the German, Liverpool went       
+OL,19,Funbeaten in front of home fans in the  
+OL,20,Fleague from January 2017 until October 
+OL,21,F2022 - a run of 84 matches.            
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 309       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,309,302,316,100,8FF,100

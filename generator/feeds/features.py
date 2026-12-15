@@ -15,6 +15,12 @@ Includes:
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+import json
+import urllib.error
+import urllib.request
+
+from generator.sub_editor import USER_AGENT, to_ceefax_ascii
 from generator.tti_builder import (
     Ctrl,
     FastextLinks,
@@ -22,6 +28,7 @@ from generator.tti_builder import (
     SubpageSpec,
     bitmap_to_mosaics,
     build_tti,
+    build_x26_packets,
     build_x28_level25_packet,
     esc,
     format_banner_row,
@@ -29,6 +36,9 @@ from generator.tti_builder import (
     format_fastext_ol24,
     format_header_ol0,
     pad_ol_payload,
+    x26_bg_colour,
+    x26_fg_colour,
+    x26_set_row,
 )
 
 
@@ -271,9 +281,57 @@ def _build_p527_games_reviews() -> str:
     )
 
 
-def _build_p528_top40_charts() -> str:
+def _fetch_uk_music_chart(
+    kind: str, fallback: list[tuple[str, str, str, str, str]], *, offline: bool = False
+) -> tuple[list[tuple[str, str, str, str, str]], bool]:
+    """Fetch live UK songs or albums chart from Apple feeds with fast static fallback."""
+    if offline:
+        return list(fallback), False
+
+    apple_url = f"https://rss.applemarketingtools.com/api/v2/gb/music/most-played/10/{kind}.json"
+    itunes_kind = "topsongs" if kind == "songs" else "topalbums"
+    itunes_url = f"https://itunes.apple.com/gb/rss/{itunes_kind}/limit=12/json"
+
+    try:
+        req = urllib.request.Request(apple_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=4.0) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        items = data.get("feed", {}).get("results") or []
+        if items:
+            rows_out: list[tuple[str, str, str, str, str]] = []
+            for pos, item in enumerate(items[:12], start=1):
+                artist = to_ceefax_ascii(str(item.get("artistName", "VARIOUS"))).upper()
+                title = to_ceefax_ascii(str(item.get("name", "Untitled")))
+                rows_out.append((f"{pos:2d}", "(LIVE)", "*", artist, title))
+            return rows_out, True
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+        pass
+
+    try:
+        req2 = urllib.request.Request(itunes_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req2, timeout=5.0) as resp2:
+            data2 = json.loads(resp2.read().decode("utf-8"))
+        entries = data2.get("feed", {}).get("entry") or []
+        if entries:
+            rows_out = []
+            for pos, ent in enumerate(entries[:12], start=1):
+                artist = to_ceefax_ascii(
+                    str((ent.get("im:artist") or {}).get("label", "VARIOUS"))
+                ).upper()
+                title = to_ceefax_ascii(
+                    str((ent.get("im:name") or {}).get("label", "Untitled"))
+                )
+                rows_out.append((f"{pos:2d}", "(UK) ", "*", artist, title))
+            return rows_out, True
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+        pass
+
+    return list(fallback), False
+
+
+def _build_p528_top40_charts(*, offline: bool = False) -> str:
     div = _fun_divider(Ctrl.MOSAIC_CYAN)
-    singles = [
+    fallback_singles = [
         (" 1", "( 1)", " ", "GRACIE ABRAMS", "That's So True"),
         (" 2", "( 3)", "^", "WHAM!", "Last Christmas"),
         (" 3", "( 2)", " ", "GIGI PEREZ", "Sailor Song"),
@@ -287,37 +345,40 @@ def _build_p528_top40_charts() -> str:
         ("11", "(14)", "^", "BRENDA LEE", "Rockin' Around Tree"),
         ("12", "(10)", " ", "CHARLI XCX", "Apple"),
     ]
+    singles, singles_live = _fetch_uk_music_chart("songs", fallback_singles, offline=offline)
     sub1: dict[int, str] = {
         0: format_header_ol0(0x528),
         1: format_banner_row(
             Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "BBC RADIO 1   UK TOP SINGLES 528 1/2"
         ),
         2: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "TW  LW   ARTIST / TITLE"
+            Ctrl.ALPHA_CYAN, "TW  TAG  ARTIST / TRACK" if singles_live else "TW  LW   ARTIST / TITLE"
         ),
         3: div,
     }
-    for idx, (tw, lw, move, artist, song) in enumerate(singles):
+    for idx, (tw, lw, move, artist, song) in enumerate(singles[:12]):
         col = Ctrl.ALPHA_YELLOW if idx < 3 else (Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN)
         # Note: '^' maps to UK G0 up-arrow (0x5E) on SAA5050!
-        entry = f"{tw} {lw}{move} {artist[:15]:<15s} {song[:13]:<13s}"
+        entry = f"{tw} {lw:<4s}{move} {artist[:14]:<14s} {song[:14]:<14s}"
         sub1[4 + idx] = format_coloured_text_row(col, entry[:39])
     sub1[17] = div
     sub1[18] = format_coloured_text_row(
-        Ctrl.ALPHA_YELLOW, "^ Climber   * New Entry in Top 40"
+        Ctrl.ALPHA_YELLOW,
+        "Live UK Apple Music / iTunes Feed" if singles_live else "^ Climber   * New Entry in Top 40",
     )
     sub1[20] = format_coloured_text_row(
-        Ctrl.ALPHA_WHITE, "UK Official Top Albums on subpage 2/2."
+        Ctrl.ALPHA_WHITE, "UK Top Albums on subpage 2/2."
     )
     sub1[22] = format_banner_row(
         Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "CEEFAX MUSIC 535  RADIO 640  ENT 500"
     )
     sub1[23] = format_banner_row(
-        Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE, "COMPILED BY OFFICIAL CHARTS COMPANY"
+        Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE,
+        "UK LIVE CHART FEED / OFFICIAL CHARTS" if singles_live else "COMPILED BY OFFICIAL CHARTS COMPANY",
     )
     sub1[24] = format_fastext_ol24("CfxMusic", "Radio", "Films", "Ent 500")
 
-    albums = [
+    fallback_albums = [
         (" 1", "(NEW)", "*", "KENDRICK LAMAR", "GNX"),
         (" 2", "( 1)", " ", "SABRINA CARPENTER", "Short n' Sweet"),
         (" 3", "( 2)", " ", "MICHAEL BUBLE", "Christmas"),
@@ -331,19 +392,20 @@ def _build_p528_top40_charts() -> str:
         ("11", "( 9)", " ", "TAYLOR SWIFT", "Tortured Poets Dept"),
         ("12", "(15)", "^", "OASIS", "Time Flies 1994-2009"),
     ]
+    albums, albums_live = _fetch_uk_music_chart("albums", fallback_albums, offline=offline)
     sub2: dict[int, str] = {
         0: format_header_ol0(0x528),
         1: format_banner_row(
             Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "BBC RADIO 1   UK TOP ALBUMS 528  2/2"
         ),
         2: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "TW  LW   ARTIST / ALBUM"
+            Ctrl.ALPHA_CYAN, "TW  TAG  ARTIST / ALBUM" if albums_live else "TW  LW   ARTIST / ALBUM"
         ),
         3: div,
     }
-    for idx, (tw, lw, move, artist, album) in enumerate(albums):
+    for idx, (tw, lw, move, artist, album) in enumerate(albums[:12]):
         col = Ctrl.ALPHA_YELLOW if idx < 3 else (Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN)
-        entry = f"{tw} {lw}{move} {artist[:15]:<15s} {album[:13]:<13s}"
+        entry = f"{tw} {lw:<4s}{move} {artist[:14]:<14s} {album[:14]:<14s}"
         sub2[4 + idx] = format_coloured_text_row(col, entry[:39])
     sub2[17] = div
     sub2[18] = format_coloured_text_row(
@@ -356,7 +418,8 @@ def _build_p528_top40_charts() -> str:
         Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "CEEFAX MUSIC 535  RADIO 640  ENT 500"
     )
     sub2[23] = format_banner_row(
-        Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE, "COMPILED BY OFFICIAL CHARTS COMPANY"
+        Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE,
+        "UK LIVE ALBUM FEED / OFFICIAL CHARTS" if albums_live else "COMPILED BY OFFICIAL CHARTS COMPANY",
     )
     sub2[24] = format_fastext_ol24("CfxMusic", "Radio", "Films", "Ent 500")
 
@@ -673,8 +736,76 @@ def _build_fastext_quiz_pages() -> dict[str, str]:
     return out
 
 
-def _build_p546_jokes_and_riddles() -> str:
-    """3-subpage Fun Palace Jokes & Riddles with CONCEAL/REVEAL punchlines."""
+_JOKE_SETS = [
+    [
+        [
+            ("Why did the scarecrow win a BAFTA?", "He was outstanding in his field!"),
+            ("Why do teletext editors hate stairs?", "They prefer 24 flat teletext rows!"),
+            ("What do you call a sheep in Dover?", "A woolly jumper awaiting a ferry!"),
+        ],
+        [
+            ("Why'd the capacitor kiss the diode?", "He just could not resistor!"),
+            ("What is an astronaut's best key?", "The space bar (column 0x20)!"),
+            ("Why was six afraid of seven on BBC1?", "700 ate 800's telesoftware!"),
+        ],
+        [
+            ("RIDDLE: What has cities, no houses;", "forests, no trees; sea, no fish?", "Page 401 - a map!"),
+            ("RIDDLE: The more of me you take,", "the more you leave behind. What am I?", "Footsteps!"),
+        ],
+    ],
+    [
+        [
+            ("Why do British bakers work early?", "Every loaf needs a rise at dawn!"),
+            ("What runs round a pitch legless?", "The touchline on Saturday 316!"),
+            ("Why is the 8085 always polite?", "It checks Ready before every write!"),
+        ],
+        [
+            ("Why did the umbrella go into acting?", "It wanted to cover bigger openings!"),
+            ("What do you call a sleeping bull?", "A bulldozer waiting for Monday!"),
+            ("Why don't seagulls fly over the bay?", "Else they'd be bagels by dusk!"),
+        ],
+        [
+            ("RIDDLE: I speak without a mouth and", "hear without ears, woken by wind.", "An echo!"),
+            ("RIDDLE: What month of the year on UK", "calendars definitely has 28 days?", "All twelve of them!"),
+        ],
+    ],
+    [
+        [
+            ("Why did the clock feel underpaid?", "It worked overtime every leap year!"),
+            ("What tea do TV engineers drink?", "High-definition Assam at 625 lines!"),
+            ("Why did the bicycle stand still?", "Because it was two-tyred for Dover!"),
+        ],
+        [
+            ("How do trains hear on East Coast?", "Through their engineers!"),
+            ("What stays in a corner yet travels?", "A Royal Mail stamp bound for Skye!"),
+            ("Why do sailors love Shipping 404?", "It shows which waves wave back!"),
+        ],
+        [
+            ("RIDDLE: Forward I am heavy, but back", "I am not. Name this common word.", "Ton!"),
+            ("RIDDLE: What can fill a whole living", "room in TV glow yet takes zero space?", "Light!"),
+        ],
+    ],
+    [
+        [
+            ("What falls every winter yet never", "gets hurt anywhere in the Cairngorms?", "Snow!"),
+            ("Why was the BBC Micro glowing?", "It passed its Mode 7 self-test!"),
+            ("What kind of shorts never walk?", "Tiny 5-volt jumper wires on board!"),
+        ],
+        [
+            ("Why did the gardener plant copper?", "She wanted to grow spare coins!"),
+            ("What goes up when rain comes down?", "Every umbrella in Manchester!"),
+            ("Why are music scales so polite?", "They always start on a good note!"),
+        ],
+        [
+            ("RIDDLE: What breaks the very instant", "you mention its name aloud?", "Silence!"),
+            ("RIDDLE: Full of holes yet somehow", "still holds a kettleful of water?", "A kitchen sponge!"),
+        ],
+    ],
+]
+
+
+def _build_p546_jokes_and_riddles(*, offline: bool = False) -> str:
+    """3-subpage Fun Palace Jokes & Riddles with CONCEAL/REVEAL punchlines (daily rotation)."""
     div = _fun_divider(Ctrl.MOSAIC_YELLOW)
     grin_top = bitmap_to_mosaics([
         "..########..",
@@ -687,48 +818,8 @@ def _build_p546_jokes_and_riddles() -> str:
         "..########..",
     ])
 
-    pages_data = [
-        [
-            (
-                "Why did the scarecrow win a BAFTA?",
-                "He was outstanding in his field!",
-            ),
-            (
-                "Why do teletext editors hate stairs?",
-                "They prefer 24 flat rows on one level!",
-            ),
-            (
-                "What do you call a sheep in Dover?",
-                "A woolly jumper waiting for a ferry!",
-            ),
-        ],
-        [
-            (
-                "Why did the capacitor kiss the diode?",
-                "He just could not resistor!",
-            ),
-            (
-                "What is an astronaut's favourite key?",
-                "The space bar (column 0x20)!",
-            ),
-            (
-                "Why was six afraid of seven on BBC1?",
-                "Because 700 ate 800's telesoftware!",
-            ),
-        ],
-        [
-            (
-                "RIDDLE: What has cities, no houses;",
-                "forests, no trees; sea, no fish?",
-                "Page 401 - a map!",
-            ),
-            (
-                "RIDDLE: The more of me you take,",
-                "the more you leave behind. What am I?",
-                "Footsteps!",
-            ),
-        ],
-    ]
+    set_idx = 0 if offline else (datetime.now(timezone.utc).toordinal() % len(_JOKE_SETS))
+    pages_data = _JOKE_SETS[set_idx]
 
     subs: list[SubpageSpec] = []
     fl = FastextLinks(0x540, 0x560, 0x568, 0x500, 0x8FF, 0x100)
@@ -795,60 +886,182 @@ def _build_p546_jokes_and_riddles() -> str:
     )
 
 
-def _build_p558_recipe() -> str:
+_RECIPE_BANK: list[dict[str, object]] = [
+    {
+        "title": "STICKY GINGER PARKIN (YORKSHIRE)",
+        "yield": "INGREDIENTS (SERVES 8 - 20CM TIN):",
+        "ing": [
+            "200g medium oatmeal   100g plain flour",
+            "100g butter           100g dark sugar",
+            "200g black treacle    1½ tsp ginger",
+            "¾ tsp mixed spice     ¼ pint milk",
+            "1 beaten egg          ½ tsp bicarb",
+        ],
+        "method_hdr": "METHOD (160C / FAN 140C / GAS 3):",
+        "method": [
+            "1. Melt butter, sugar & treacle gently.",
+            "2. Stir oatmeal, flour & ginger in bowl",
+            "   then fold in warm syrup, egg & milk",
+            "   whisked with ½ tsp bicarbonate.",
+            "3. Bake 50 mins; wrap in tin 3 days!",
+        ],
+        "footer": "BBC FOOD & DRINK   WINTER WARMERS",
+    },
+    {
+        "title": "CLASSIC WELSH RAREBIT ON TOAST",
+        "yield": "INGREDIENTS (SERVES 4 - HOT GRILL):",
+        "ing": [
+            "225g mature Cheddar   25g unsalted btr",
+            "1 tbsp plain flour    ¼ pint brown ale",
+            "1 tsp Worcs sauce     ½ tsp Engl mustd",
+            "4 thick white slices  ¼ tsp black pep",
+            "Dash cayenne pepper   Tomatoes option",
+        ],
+        "method_hdr": "METHOD (HOT GRILL / 5 MINS):",
+        "method": [
+            "1. Grate cheese. Stir butter & flour in",
+            "   pan for 1 min, then whisk in brown",
+            "   ale slowly until glossy and thick.",
+            "2. Melt cheese off heat with mustard.",
+            "3. Spoon over toast & grill 3 mins.",
+        ],
+        "footer": "BBC FOOD & DRINK   SAVOURY SUPPERS",
+    },
+    {
+        "title": "CULLEN SKINK (SMOKED HADDOCK SOUP)",
+        "yield": "INGREDIENTS (SERVES 4 - DEEP PAN):",
+        "ing": [
+            "400g undyed haddock   ¾ pint whole milk",
+            "500g floury potatoes  1 medium onion",
+            "25g unsalted butter   ¼ pint water",
+            "2 tbsp fresh parsley  ½ tsp white pep",
+            "Bay leaf option       Salt to taste",
+        ],
+        "method_hdr": "METHOD (GENTLE SIMMER / 25 MINS):",
+        "method": [
+            "1. Poach haddock in milk & water 5m,",
+            "   then lift fish and flake carefully.",
+            "2. Soften onion in butter, add diced",
+            "   potato & poaching liquor; boil 15m.",
+            "3. Fold fish back in, crush ½ spuds.",
+        ],
+        "footer": "BBC FOOD & DRINK   SCOTTISH CLASSICS",
+    },
+    {
+        "title": "CLASSIC VICTORIA SPONGE CAKE",
+        "yield": "INGREDIENTS (MAKES ONE 20CM CAKE):",
+        "ing": [
+            "200g soft butter      200g caster sugr",
+            "200g self-rais flour  4 large eggs",
+            "1 tsp baking powder   2 tbsp warm milk",
+            "1 tsp vanilla ext     ½ jar strawb jam",
+            "150ml double cream    Icing sugar dust",
+        ],
+        "method_hdr": "METHOD (190C / FAN 170C / GAS 5):",
+        "method": [
+            "1. Beat butter & sugar till pale; beat",
+            "   eggs one by one with flour & powder.",
+            "2. Divide across two lined 20cm tins.",
+            "3. Bake 20 mins until golden & springy.",
+            "4. Cool on wire rack; fill jam & cream.",
+        ],
+        "footer": "BBC FOOD & DRINK   AFTERNOON TEA",
+    },
+    {
+        "title": "LANCASHIRE HOTPOT CASSEROLE",
+        "yield": "INGREDIENTS (SERVES 4 - OVEN DISH):",
+        "ing": [
+            "750g lamb neck chops  900g waxy spuds",
+            "2 large onions        2 medium carrots",
+            "¾ pint lamb stock     25g melted btr",
+            "1½ tbsp plain flour   1 tsp Worcs sc",
+            "2 bay leaves          ¼ tsp thyme",
+        ],
+        "method_hdr": "METHOD (160C / FAN 140C / 2 HRS):",
+        "method": [
+            "1. Brown lamb in pan; lift to pot with",
+            "   sliced onions, carrots, flour & bay.",
+            "2. Pour over hot stock & Worcs sauce.",
+            "3. Overlap sliced spuds in neat rings",
+            "   brushed with butter; bake 2 hrs.",
+        ],
+        "footer": "BBC FOOD & DRINK   NORTHERN KITCHEN",
+    },
+    {
+        "title": "SOMERSET APPLE & BLACKBERRY CRUMBLE",
+        "yield": "INGREDIENTS (SERVES 6 - BAKING DISH):",
+        "ing": [
+            "600g Bramley apples   200g blackberries",
+            "175g plain flour      110g cold butter",
+            "100g demerara sugar   ½ tsp cinnamon",
+            "2 tbsp caster sugar   ¼ tsp nutmeg",
+            "¼ tsp sea salt        Custard to serve",
+        ],
+        "method_hdr": "METHOD (190C / FAN 170C / 40 MINS):",
+        "method": [
+            "1. Peel & slice apples; toss in dish",
+            "   with blackberries, caster & spice.",
+            "2. Rub butter into flour till crumbs",
+            "   form, then stir through demerara.",
+            "3. Scatter topping; bake 40 mins hot.",
+        ],
+        "footer": "BBC FOOD & DRINK   COUNTRY PUDDINGS",
+    },
+    {
+        "title": "CORNISH SAFFRON TEA BUNS",
+        "yield": "INGREDIENTS (MAKES 12 WARM BUNS):",
+        "ing": [
+            "450g strong wht flr   100g currants",
+            "75g chilled butter    ¼ pint warm milk",
+            "75g caster sugar      7g fast yeast",
+            "1 good pinch saffron  ¼ tsp nutmeg",
+            "50g mixed peel        ½ tsp fine salt",
+        ],
+        "method_hdr": "METHOD (200C / FAN 180C / 15 MINS):",
+        "method": [
+            "1. Steep saffron threads in hot milk",
+            "   30 mins until bright amber gold.",
+            "2. Rub butter into flour; add sugar,",
+            "   yeast & saffron milk; knead 8 mins.",
+            "3. Prove 1 hr, fold fruit, bake 15m.",
+        ],
+        "footer": "BBC FOOD & DRINK   WEST COUNTRY BAKE",
+    },
+]
+
+
+def _build_p558_recipe(*, offline: bool = False) -> str:
     """Ceefax Kitchen Recipe of the Day using UK G0 fractions (½, ¼, ¾)."""
     div = _fun_divider(Ctrl.MOSAIC_YELLOW)
+    r_idx = 0 if offline else (datetime.now(timezone.utc).toordinal() % len(_RECIPE_BANK))
+    rec = _RECIPE_BANK[r_idx]
     rows: dict[int, str] = {
         0: format_header_ol0(0x558),
         1: format_banner_row(
             Ctrl.ALPHA_YELLOW, Ctrl.ALPHA_BLACK, "CEEFAX KITCHEN  RECIPE OF THE DAY 558"
         ),
         3: pad_ol_payload(
-            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}STICKY GINGER PARKIN (YORKSHIRE)"
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{str(rec['title'])[:37]}"
         ),
         4: " " * 40,
         5: div,
-        6: format_coloured_text_row(Ctrl.ALPHA_CYAN, "INGREDIENTS (SERVES 8 - 20CM TIN):"),
-        7: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "200g medium oatmeal   100g plain flour"
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "100g butter           100g dark sugar"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "200g black treacle    1½ tsp ginger"
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "¾ tsp mixed spice     ¼ pint milk"
-        ),
-        11: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "1 beaten egg          ½ tsp bicarb"
-        ),
-        13: format_coloured_text_row(Ctrl.ALPHA_CYAN, "METHOD (160C / FAN 140C / GAS 3):"),
-        14: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "1. Melt butter, sugar & treacle gently."
-        ),
-        15: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "2. Stir oatmeal, flour & ginger in bowl"
-        ),
-        16: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "   then fold in warm syrup, egg & milk"
-        ),
-        17: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "   whisked with ½ tsp bicarbonate."
-        ),
-        18: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "3. Bake 50 mins; wrap in tin 3 days!"
-        ),
+        6: format_coloured_text_row(Ctrl.ALPHA_CYAN, str(rec["yield"])[:39]),
+    }
+    for i, line in enumerate(rec["ing"]):  # type: ignore[arg-type]
+        rows[7 + i] = format_coloured_text_row(Ctrl.ALPHA_WHITE, str(line)[:39])
+    rows[13] = format_coloured_text_row(Ctrl.ALPHA_CYAN, str(rec["method_hdr"])[:39])
+    for i, line in enumerate(rec["method"]):  # type: ignore[arg-type]
+        rows[14 + i] = format_coloured_text_row(Ctrl.ALPHA_WHITE, str(line)[:39])
+    rows.update({
         20: div,
         22: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "STARS 550   LOTTERY 555   LETTERS 506"
         ),
         23: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "BBC FOOD & DRINK   WINTER WARMERS"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, str(rec["footer"])[:39]
         ),
         24: format_fastext_ol24("Stars", "Lottery", "Letters", "Ent 500"),
-    }
+    })
     return build_tti(
         PageSpec(
             page_number=0x558,
@@ -1193,8 +1406,225 @@ def _build_p560_mosaic_art_gallery() -> str:
     )
 
 
-def _build_p568_chess() -> str:
-    """BBC Ceefax 568 Chess Column + Mate-in-Two Diagram (1.Qh6! Queen sacrifice)."""
+_CHESS_BANK: list[dict[str, object]] = [
+    {
+        "white_desc": "White: Ke4, Qh4, Rg3, Nf6 (UPPER)",
+        "black_desc": "Black: Kh8, Bf8, Pawns e7, h7 (lower)",
+        "pieces": {"e4": "K", "h4": "Q", "g3": "R", "f6": "N", "h8": "k", "f8": "b", "e7": "p", "h7": "p"},
+        "key_1": "KEY: 1.Qh6! Bxh6 2.Rg8# (1...Bg7",
+        "key_2": "2.Qxg7#; 1...exf6 2.Qxf8#; 2.Qxh7#)",
+    },
+    {
+        "white_desc": "White: Kc5, Rh7, Ba6, Pb5 (UPPER)",
+        "black_desc": "Black: Ka8, Pawn b7 (lower)",
+        "pieces": {"c5": "K", "h7": "R", "a6": "B", "b5": "P", "a8": "k", "b7": "p"},
+        "key_1": "KEY: 1.Kb6! (pure Morphy zugzwang:",
+        "key_2": "1...Kb8 2.Rh8++; 1...bxa6 2.Rh8++)",
+    },
+    {
+        "white_desc": "White: Kg1, Qe1, Nf4, Nf6 (UPPER)",
+        "black_desc": "Black: Kh8, Rg8, Pawns g7, h7 (lower)",
+        "pieces": {"g1": "K", "e1": "Q", "f4": "N", "f6": "N", "h8": "k", "g8": "r", "g7": "p", "h7": "p"},
+        "key_1": "KEY: 1.Ng6+! hxg6 (only reply:",
+        "key_2": "h-file opened!) 2.Qh4++ checkmate!",
+    },
+    {
+        "white_desc": "White: Kf6, Re3, Bd5, Ng5 (UPPER)",
+        "black_desc": "Black: Kh8, Bg8, Pawn h7 (lower)",
+        "pieces": {"f6": "K", "e3": "R", "d5": "B", "g5": "N", "h8": "k", "g8": "b", "h7": "p"},
+        "key_1": "KEY: 1.Re8! (pins bishop on g8:",
+        "key_2": "1...h6 or h5 2.Rxg8++ checkmate!)",
+    },
+    {
+        "white_desc": "White: Kd7, Qd4, Nf4, Pf6 (UPPER)",
+        "black_desc": "Black: Kf7, Pawn e5 (lower)",
+        "pieces": {"d7": "K", "d4": "Q", "f4": "N", "f6": "P", "f7": "k", "e5": "p"},
+        "key_1": "KEY: 1.Qg1! (quiet corner wait:",
+        "key_2": "1...Kf8/e4 2.Qg7++; Kf6 2.Qg6++)",
+    },
+    {
+        "white_desc": "White: Kd8, Qg4, Rf8, Bd4 (UPPER)",
+        "black_desc": "Black: Kh6, Rf6, Pawns d5, e6 (lower)",
+        "pieces": {"d8": "K", "g4": "Q", "f8": "R", "d4": "B", "h6": "k", "f6": "r", "d5": "p", "e6": "p"},
+        "key_1": "KEY: 1.Bxf6! (decisive rook capture:",
+        "key_2": "1...Kh7 2.Qg7++; 1...e5/d4 2.Rh8++)",
+    },
+    {
+        "white_desc": "White: Kd7, Qe8, Rd5, Bg8 (UPPER)",
+        "black_desc": "Black: Kh6, Pawns f4, f7 (lower)",
+        "pieces": {"d7": "K", "e8": "Q", "d5": "R", "g8": "B", "h6": "k", "f4": "p", "f7": "p"},
+        "key_1": "KEY: 1.Qe5! (centralising zugzwang:",
+        "key_2": "1...Kg6/f3 2.Qg5++; 1...f6 2.Qxf6++)",
+    },
+    {
+        "white_desc": "White: Kh4, Qe8, Rd5, Be6 (UPPER)",
+        "black_desc": "Black: Kf6, Nh5, Pawn f7 (lower)",
+        "pieces": {"h4": "K", "e8": "Q", "d5": "R", "e6": "B", "f6": "k", "h5": "n", "f7": "p"},
+        "key_1": "KEY: 1.Rg5! (quiet knight pin:",
+        "key_2": "1...Nh5 mv 2.Qf7++; fxe6 2.Qf8++)",
+    },
+]
+
+
+def _build_p561_animation_flipbook() -> str:
+    """P561: 6-frame fast-cycle (CT,2,T) 2x3 sixel rocket & beacon animation."""
+    fl = FastextLinks(0x560, 0x568, 0x540, 0x500, 0x8FF, 0x100)
+    x28_space = build_x28_level25_packet(
+        clut2_3_rgb12=[0x002],
+        default_screen_colour=16,
+        default_row_colour=16,
+        black_bg_substitution=True,
+    )
+    stars = [
+        (3, 8), (5, 58), (8, 16), (11, 64), (14, 10), (17, 52),
+        (21, 22), (24, 62), (2, 34), (9, 44), (20, 48), (27, 14),
+    ]
+
+    subs: list[SubpageSpec] = []
+    for frame_i in range(6):
+        w, h = 72, 30
+        grid = [["." for _ in range(w)] for _ in range(h)]
+
+        # Twinkling stars rotating brightness/positions across 6 frames
+        for s_idx, (sr, sc) in enumerate(stars):
+            if (s_idx + frame_i) % 3 != 0:
+                grid[sr % h][sc % w] = "#"
+                grid[sr % h][(sc + 1) % w] = "#"
+
+        # Crescent Moon at top right drifting subtly
+        moon_x = 58
+        moon_y = 6
+        for dy in range(-4, 5):
+            for dx in range(-4, 5):
+                if dx * dx + dy * dy <= 16 and not (dx - 2) * (dx - 2) + dy * dy <= 12:
+                    if 0 <= moon_y + dy < h and 0 <= moon_x + dx < w:
+                        grid[moon_y + dy][moon_x + dx] = "#"
+
+        # Launch pad & Horizon hills at bottom (rows 26..29)
+        for col in range(w):
+            grid[27][col] = "#" if col % 2 == 0 or col < 24 or col > 48 else "."
+            grid[28][col] = "#"
+            grid[29][col] = "#"
+
+        # Ascending rocket sliding up rows & pulsing exhaust tail
+        base_y = 22 - frame_i * 3
+        cx = 26 + frame_i * 2
+        rocket_pts = [
+            (-4, 0), (-3, -1), (-3, 0), (-3, 1),
+            (-2, -1), (-2, 0), (-2, 1),
+            (-1, -1), (-1, 0), (-1, 1),
+            (0, -2), (0, -1), (0, 0), (0, 1), (0, 2),
+            (1, -2), (1, 0), (1, 2),
+        ]
+        for dr, dc in rocket_pts:
+            rr, cc = base_y + dr, cx + dc
+            if 0 <= rr < h and 0 <= cc < w:
+                grid[rr][cc] = "#"
+
+        # Animated exhaust plume underneath rocket
+        plume_len = 2 + (frame_i % 3) * 2
+        for p_r in range(2, 2 + plume_len):
+            for p_c in (-1, 0, 1) if p_r % 2 == 0 else (0,):
+                rr, cc = base_y + p_r, cx + p_c
+                if 0 <= rr < 27 and 0 <= cc < w:
+                    grid[rr][cc] = "#"
+
+        pixel_lines = ["".join(row) for row in grid]
+        row_cols = [
+            Ctrl.MOSAIC_CYAN, Ctrl.MOSAIC_YELLOW, Ctrl.MOSAIC_YELLOW,
+            Ctrl.MOSAIC_WHITE, Ctrl.MOSAIC_WHITE, Ctrl.MOSAIC_RED,
+            Ctrl.MOSAIC_RED, Ctrl.MOSAIC_YELLOW, Ctrl.MOSAIC_GREEN, Ctrl.MOSAIC_GREEN,
+        ]
+        art = _art_rows_from_grid(6, row_cols, pixel_lines, separated=False)
+
+        rows: dict[int, str] = {
+            0: format_header_ol0(0x561),
+            1: format_banner_row(
+                Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"CEEFAX ANIMATION   ROCKET LAUNCH {frame_i + 1}/6"
+            ),
+            3: pad_ol_payload(
+                f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}LIVE TELETEXT FLIPBOOK (2s VBI)"
+            ),
+            4: " " * 40,
+            **art,
+            17: format_coloured_text_row(
+                Ctrl.ALPHA_YELLOW,
+                f" STAGE {frame_i + 1}/6: ORBIT VECTOR T+{frame_i * 2:02d} SEC",
+            ),
+            19: pad_ol_payload(
+                f"{esc(Ctrl.ALPHA_RED)}{esc(Ctrl.FLASH)}* TRANSMITTING CT,2,T LIVE FRAME *"
+            ),
+            20: format_coloured_text_row(
+                Ctrl.ALPHA_CYAN, "Press HOLD (H) to freeze animation."
+            ),
+            22: format_banner_row(
+                Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "GALLERY 560  CHESS 568  8085 LAB 888"
+            ),
+            23: format_banner_row(
+                Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HARDWARE FLIPBOOK & FLASH DEMO"
+            ),
+            24: format_fastext_ol24("Art 560", "Chess 568", "Quiz 540", "Ent 500"),
+        }
+        subs.append(
+            SubpageSpec(
+                rows=rows,
+                fastext=fl,
+                cycle_seconds=2,
+                cycle_mode="T",
+                extra_packets=[x28_space],
+            )
+        )
+
+    return build_tti(
+        PageSpec(
+            page_number=0x561,
+            description="Animated Teletext Sixel Flipbook",
+            source_path="P561.tti",
+            subpages=subs,
+        )
+    )
+
+
+def _render_chess_board_rows(
+    pieces: dict[str, str],
+) -> tuple[list[tuple[Ctrl, str]], list[int]]:
+    """Render 8 algebraic chess rows plus Level 2.5 X/26 checkerboard & piece colours."""
+    out: list[tuple[Ctrl, str]] = []
+    triplets: list[int] = []
+    for r_offset, rank in enumerate(range(8, 0, -1)):
+        row_num = 6 + r_offset
+        cells: list[str] = []
+        has_upper = False
+        triplets.append(x26_set_row(row_num, 0))
+        for file_idx, file_ch in enumerate("abcdefgh"):
+            p = pieces.get(f"{file_ch}{rank}", ".")
+            if p.isupper():
+                has_upper = True
+            cells.append(p)
+            start_col = 6 + file_idx * 3
+            is_light = (rank + file_idx) % 2 == 0
+            triplets.append(x26_bg_colour(start_col, 18 if is_light else 17))
+            if p == ".":
+                triplets.append(x26_fg_colour(start_col + 1, 22 if is_light else 21))
+            elif p.isupper():
+                triplets.append(x26_fg_colour(start_col + 1, 19))
+            else:
+                triplets.append(x26_fg_colour(start_col + 1, 20))
+        triplets.append(x26_bg_colour(30, 0))
+        triplets.append(x26_fg_colour(30, 6 if has_upper else 7))
+        col = Ctrl.ALPHA_CYAN if has_upper else Ctrl.ALPHA_WHITE
+        line = f"  {rank} : " + "  ".join(cells) + " :"
+        out.append((col, line))
+    return out, triplets
+
+
+def _build_p568_chess(*, offline: bool = False) -> str:
+    """BBC Ceefax 568 Chess Column + Verified Mate-in-Two Diagram (Level 2.5 checkerboard)."""
+    c_idx = 0 if offline else (datetime.now(timezone.utc).toordinal() % len(_CHESS_BANK))
+    prob = _CHESS_BANK[c_idx]
+    pieces: dict[str, str] = prob["pieces"]  # type: ignore[assignment]
+    board_rows, x26_board = _render_chess_board_rows(pieces)
+
     rows: dict[int, str] = {
         0: format_header_ol0(0x568),
         1: format_banner_row(
@@ -1203,36 +1633,12 @@ def _build_p568_chess() -> str:
         2: format_coloured_text_row(
             Ctrl.ALPHA_YELLOW, "DAILY PROBLEM: WHITE TO MATE IN TWO"
         ),
-        3: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "White: Ke4, Qh4, Rg3, Nf6 (UPPER)"
-        ),
-        4: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Black: Kh8, Bf8, Pawns e7, h7 (lower)"
-        ),
-        6: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "  8 | .  .  .  .  .  b  .  k |"
-        ),
-        7: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "  7 | .  .  .  .  p  .  .  p |"
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "  6 | .  .  .  .  .  N  .  . |"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "  5 | .  .  .  .  .  .  .  . |"
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "  4 | .  .  .  .  K  .  .  Q |"
-        ),
-        11: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "  3 | .  .  .  .  .  .  R  . |"
-        ),
-        12: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "  2 | .  .  .  .  .  .  .  . |"
-        ),
-        13: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "  1 | .  .  .  .  .  .  .  . |"
-        ),
+        3: format_coloured_text_row(Ctrl.ALPHA_CYAN, str(prob["white_desc"])[:39]),
+        4: format_coloured_text_row(Ctrl.ALPHA_WHITE, str(prob["black_desc"])[:39]),
+    }
+    for i, (col, text_line) in enumerate(board_rows):
+        rows[6 + i] = format_coloured_text_row(col, text_line[:39])
+    rows.update({
         14: format_coloured_text_row(
             Ctrl.ALPHA_YELLOW, "      a  b  c  d  e  f  g  h"
         ),
@@ -1240,24 +1646,30 @@ def _build_p568_chess() -> str:
             Ctrl.ALPHA_YELLOW, "Press REVEAL for key move & mates:"
         ),
         17: pad_ol_payload(
-            f"{esc(Ctrl.ALPHA_GREEN)}{esc(Ctrl.CONCEAL)}"
-            "KEY: 1.Qh6! Bxh6 2.Rg8# (1...Bg7"
+            f"{esc(Ctrl.ALPHA_GREEN)}{esc(Ctrl.CONCEAL)}{str(prob['key_1'])[:36]}"
         ),
         18: pad_ol_payload(
-            f"{esc(Ctrl.ALPHA_GREEN)}{esc(Ctrl.CONCEAL)}"
-            "2.Qxg7#; 1...exf6 2.Qxf8#; 2.Qxh7#)"
+            f"{esc(Ctrl.ALPHA_GREEN)}{esc(Ctrl.CONCEAL)}{str(prob['key_2'])[:36]}"
         ),
         20: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Brainbox Quiz 540   Art Gallery 560"
+            Ctrl.ALPHA_CYAN, "Flipbook 561        Art Gallery 560"
         ),
         22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "QUIZ 540   JOKES 546   GALLERY 560"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "QUIZ 540   FLIP 561   GALLERY 560"
         ),
         23: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX CHESS   BRITISH CHESS FED."
         ),
         24: format_fastext_ol24("Quiz 540", "Jokes 546", "Art 560", "Ent 500"),
-    }
+    })
+    # Level 2.5 CLUT 2: 16=Black, 17=Dark square #354, 18=Light square #786,
+    # 19=White piece #FFE, 20=Black piece #F84, 21=Dark dot #687, 22=Light dot #454
+    x28_chess = build_x28_level25_packet(
+        clut2_3_rgb12=[0x000, 0x354, 0x786, 0xFFE, 0xF84, 0x687, 0x454],
+        default_screen_colour=0,
+        default_row_colour=0,
+        black_bg_substitution=False,
+    )
     return build_tti(
         PageSpec(
             page_number=0x568,
@@ -1267,6 +1679,7 @@ def _build_p568_chess() -> str:
                 SubpageSpec(
                     rows=rows,
                     fastext=FastextLinks(0x540, 0x546, 0x560, 0x500, 0x8FF, 0x100),
+                    extra_packets=[x28_chess, *build_x26_packets(x26_board)],
                 )
             ],
         )
@@ -1386,17 +1799,286 @@ def _build_p570_newsround() -> str:
     )
 
 
-def build_feature_pages() -> dict[str, str]:
-    """Build all Magazine 5 Fun Palace, Games, Jokes, Art, Chess, and Newsround pages."""
+_GARDEN_BY_MONTH: list[dict[str, object]] = [
+    {
+        "season": "JANUARY - DEEP WINTER PLANNER",
+        "jobs": [
+            "Wash greenhouse glazing & seed pots.",
+            "Prune apple & pear trees in dry spell",
+            "Place seed potatoes in trays to chit.",
+        ],
+        "sow": [
+            "Warm bench: sweet peas, chillies.",
+            "Check stored Dahlia tubers & apples.",
+        ],
+        "harvest": [
+            "Winter leeks, kale, parsnips.",
+            "Force rhubarb crowns under buckets.",
+        ],
+        "tip": "Spread sharp grit on icy paths.",
+    },
+    {
+        "season": "FEBRUARY - EARLY STIRRINGS",
+        "jobs": [
+            "Stand seed potatoes in cool light.",
+            "Clean compost bins & turn top layer.",
+            "Warm outdoor soil early under fleece.",
+        ],
+        "sow": [
+            "Indoor tray: tomatoes, leeks, lettuce",
+            "Direct (mild days): broad beans, peas",
+        ],
+        "harvest": [
+            "Purple sprouting broccoli & kale.",
+            "Artichokes & hardy winter spinach.",
+        ],
+        "tip": "Place slug traps inside cloches.",
+    },
+    {
+        "season": "MARCH - SPRING EQUINOX SOWING",
+        "jobs": [
+            "Plant onion sets, shallots & garlic.",
+            "Mow lawns on high cut; edge borders.",
+            "Finish pruning bush & climbing roses.",
+        ],
+        "sow": [
+            "Beds: carrots, parsnips, radish, peas",
+            "Glasshouse: peppers, sweet basil.",
+        ],
+        "harvest": [
+            "Spring greens, broccoli & rhubarb.",
+            "Overwintered salads from cold frames.",
+        ],
+        "tip": "Guard shoots on frosty nights.",
+    },
+    {
+        "season": "APRIL - MAIN SPRING PLANTING",
+        "jobs": [
+            "Plant maincrop spuds in 35cm drills.",
+            "Stake tall clumps & hoe flower beds.",
+            "Top-dress fruit bushes with compost.",
+        ],
+        "sow": [
+            "Beds: beetroot, chard, spinach.",
+            "Indoors: courgettes & sweetcorn.",
+        ],
+        "harvest": [
+            "Outdoor rhubarb & asparagus spears.",
+            "Spicy rocket & cut herb foliage.",
+        ],
+        "tip": "Water new fruit trees in drought.",
+    },
+    {
+        "season": "MAY - HARDEN OFF & WATCH FROST",
+        "jobs": [
+            "Earth up emerging potato foliage.",
+            "Erect bamboo canes for runner beans.",
+            "Damp down greenhouse paths in warmth.",
+        ],
+        "sow": [
+            "After last frost: French runners.",
+            "Outdoors: squash & sweetcorn blocks.",
+        ],
+        "harvest": [
+            "Early lettuce, spring onions, radish.",
+            "Gooseberries & new broad beans.",
+        ],
+        "tip": "Keep fleece handy for May frost.",
+    },
+    {
+        "season": "JUNE - PEAK GROWTH & PINCHING",
+        "jobs": [
+            "Pinch out tomato side-shoots weekly.",
+            "Tie cordon vines & sweet peas up.",
+            "Net fruiting strawberries & currants.",
+        ],
+        "sow": [
+            "Successional lettuce, radish & dill.",
+            "Direct: Florence fennel & pak choi.",
+        ],
+        "harvest": [
+            "New potatoes, berries & broad beans.",
+            "Peas in the pod & young courgettes.",
+        ],
+        "tip": "Water pot bases at dusk, not leaf.",
+    },
+    {
+        "season": "JULY - SUMMER HARVEST & FEED",
+        "jobs": [
+            "Feed tomatoes weekly with potash.",
+            "Summer-prune plums & espalier fruit.",
+            "Hoe dry weeds before seedheads form.",
+        ],
+        "sow": [
+            "Winter greens: cabbage & turnips.",
+            "Quick-crop coriander & wild rocket.",
+        ],
+        "harvest": [
+            "Courgettes, runner beans & currants.",
+            "Raspberries, shallots & early onions",
+        ],
+        "tip": "Deadhead roses weekly for blooms.",
+    },
+    {
+        "season": "AUGUST - LATE SUMMER PICKING",
+        "jobs": [
+            "Lift & dry onions in sunny warm air.",
+            "Prune fruited summer raspberry canes.",
+            "Save dry poppy & marigold seedheads.",
+        ],
+        "sow": [
+            "Overwintering spinach & lamb lettuce.",
+            "Japanese onions & mustard manure.",
+        ],
+        "harvest": [
+            "Sweetcorn, ripe tomatoes & plums.",
+            "Maincrop spuds, apples & blackberries",
+        ],
+        "tip": "Mulch beans well in dry spells.",
+    },
+    {
+        "season": "SEPTEMBER - AUTUMN STORE & BULBS",
+        "jobs": [
+            "Plant daffodils, crocus & alliums.",
+            "Scarify & aerate tired summer lawns.",
+            "Lift maincrop spuds into hessian.",
+        ],
+        "sow": [
+            "Cold frame: winter lettuce & parsley.",
+            "Plant hardy spring greens outdoors.",
+        ],
+        "harvest": [
+            "Orchard apples, pears, figs & squash.",
+            "Late runner beans & sweet peppers.",
+        ],
+        "tip": "Wash green algae off autumn glass.",
+    },
+    {
+        "season": "OCTOBER - TIDY, COMPOST & GARLIC",
+        "jobs": [
+            "Plant garlic cloves & autumn onions.",
+            "Dig over beds; spread leafmould.",
+            "Lift tender cannas & dahlia tubers.",
+        ],
+        "sow": [
+            "Outdoor overwinter peas & broad bean",
+            "Divide established rhubarb & chives.",
+        ],
+        "harvest": [
+            "Pumpkins, Bramleys, beetroot, celeric",
+            "Walnuts, quince & sweet chestnuts.",
+        ],
+        "tip": "Lag outdoor taps ahead of frosts.",
+    },
+    {
+        "season": "NOVEMBER - BARE-ROOT & LEAFMOULD",
+        "jobs": [
+            "Plant bare-root trees, roses & hedge.",
+            "Gather fallen oak leaves for compost.",
+            "Raise clay & terracotta pots on feet.",
+        ],
+        "sow": [
+            "Early winter broad beans in cloches.",
+            "Pot forced hyacinth & paperwhites.",
+        ],
+        "harvest": [
+            "Leeks & frost-sweetened parsnips.",
+            "Sprouts, red cabbage & tender swede.",
+        ],
+        "tip": "Grease-band orchard tree trunks.",
+    },
+    {
+        "season": "DECEMBER - WINTER REST & CHORES",
+        "jobs": [
+            "Prune outdoor acers, vines & apples.",
+            "Clean, oil & sharpen spades & blades",
+            "Bubble-wrap cold frames in frost.",
+        ],
+        "sow": [
+            "Microgreens & cress on windowsills;",
+            "sketch next spring's crop rotation.",
+        ],
+        "harvest": [
+            "Christmas sprouts, leeks, parsnips",
+            "& dark green hardy Cavolo Nero kale.",
+        ],
+        "tip": "Keep garden bird feeders stocked.",
+    },
+]
+
+
+def _build_p559_gardening(*, offline: bool = False) -> str:
+    """P559 BBC Ceefax Gardening & Allotment Calendar (monthly UK guide)."""
+    div = _fun_divider(Ctrl.MOSAIC_GREEN)
+    month_idx = 11 if offline else (datetime.now(timezone.utc).month - 1) % 12
+    cal = _GARDEN_BY_MONTH[month_idx]
+    rows: dict[int, str] = {
+        0: format_header_ol0(0x559),
+        1: format_banner_row(
+            Ctrl.ALPHA_GREEN, Ctrl.ALPHA_BLACK, "BBC CEEFAX   GARDENERS' GUIDE 559"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{str(cal['season'])[:37]}"
+        ),
+        4: " " * 40,
+        5: div,
+        6: format_coloured_text_row(Ctrl.ALPHA_GREEN, "JOBS THIS MONTH:"),
+    }
+    rr = 7
+    for line in cal["jobs"]:  # type: ignore[attr-defined]
+        rows[rr] = format_coloured_text_row(Ctrl.ALPHA_WHITE, f"* {str(line)[:37]}")
+        rr += 1
+    rows[rr] = format_coloured_text_row(Ctrl.ALPHA_CYAN, "SOW & PLANT:")
+    rr += 1
+    for line in cal["sow"]:  # type: ignore[attr-defined]
+        rows[rr] = format_coloured_text_row(Ctrl.ALPHA_WHITE, f"  {str(line)[:37]}")
+        rr += 1
+    rows[rr] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, "HARVEST BASKET:")
+    rr += 1
+    for line in cal["harvest"]:  # type: ignore[attr-defined]
+        rows[rr] = format_coloured_text_row(Ctrl.ALPHA_WHITE, f"  {str(line)[:37]}")
+        rr += 1
+    if rr < 19:
+        rows[rr] = " " * 40
+    rows.update({
+        19: div,
+        20: format_coloured_text_row(Ctrl.ALPHA_GREEN, f"TIP: {str(cal['tip'])[:34]}"),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "RECIPES 558   WEATHER 401   FROST 403"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "BBC GARDENERS' WORLD & RHS CALENDAR"
+        ),
+        24: format_fastext_ol24("Recipes", "Weather", "5-Day", "Ent 500"),
+    })
+    return build_tti(
+        PageSpec(
+            page_number=0x559,
+            description="Ceefax Gardening and Allotment Calendar",
+            source_path="P559.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=rows,
+                    fastext=FastextLinks(0x558, 0x401, 0x403, 0x500, 0x8FF, 0x100),
+                )
+            ],
+        )
+    )
+
+
+def build_feature_pages(*, offline: bool = False) -> dict[str, str]:
+    """Build all Magazine 5 Fun Palace, Games, Jokes, Art, Chess, Garden, and Newsround pages."""
     out: dict[str, str] = {
         "P506.tti": _build_p506_backchat(),
         "P527.tti": _build_p527_games_reviews(),
-        "P528.tti": _build_p528_top40_charts(),
+        "P528.tti": _build_p528_top40_charts(offline=offline),
         "P535.tti": _build_p535_ceefax_music(),
-        "P546.tti": _build_p546_jokes_and_riddles(),
-        "P558.tti": _build_p558_recipe(),
+        "P546.tti": _build_p546_jokes_and_riddles(offline=offline),
+        "P558.tti": _build_p558_recipe(offline=offline),
+        "P559.tti": _build_p559_gardening(offline=offline),
         "P560.tti": _build_p560_mosaic_art_gallery(),
-        "P568.tti": _build_p568_chess(),
+        "P561.tti": _build_p561_animation_flipbook(),
+        "P568.tti": _build_p568_chess(offline=offline),
         "P570.tti": _build_p570_newsround(),
     }
     out.update(_build_fastext_quiz_pages())

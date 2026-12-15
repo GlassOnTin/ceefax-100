@@ -1,0 +1,165 @@
+DE,Animated Teletext Sixel Flipbook
+DS,inserter
+SP,P561.tti
+PN,56101
+SC,0001
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 1/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                 p           0        
+OL,7, S                           h?q        
+OL,8, S        p                  ku         
+OL,9, W                            #%        
+OL,10, W     p                                
+OL,11, Q                          p           
+OL,12, Q            h}          p             
+OL,13, S            >?4                       
+OL,14, R            "'                 #      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 1/6: ORBIT VECTOR T+00 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100
+PN,56102
+SC,0002
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 2/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                             0        
+OL,7, S    #                      h?q        
+OL,8, S                           ku         
+OL,9, W                      #     #%  p     
+OL,10, W     p                                
+OL,11, Q             h}                       
+OL,12, Q             >?4        p             
+OL,13, S           # bw                       
+OL,14, R              !                #      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 2/6: ORBIT VECTOR T+02 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100
+PN,56103
+SC,0003
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 3/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                 p           0        
+OL,7, S    #                      h?!        
+OL,8, S        p                  ku         
+OL,9, W                      #     #%  p     
+OL,10, W              h}                      
+OL,11, Q              >?4         p           
+OL,12, Q              bw                      
+OL,13, S           #  (=                      
+OL,14, R                                      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 3/6: ORBIT VECTOR T+04 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100
+PN,56104
+SC,0004
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 4/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                 p           0        
+OL,7, S                           h?q        
+OL,8, S        p                  ku         
+OL,9, W               h}           #%        
+OL,10, W     p         >?4                    
+OL,11, Q               "'         p           
+OL,12, Q                        p             
+OL,13, S                                      
+OL,14, R                               #      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 4/6: ORBIT VECTOR T+06 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100
+PN,56105
+SC,0005
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 5/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                             0        
+OL,7, S    #                      h?q        
+OL,8, S                h}         ku         
+OL,9, W                >?4   #     #%  p     
+OL,10, W     p          bw                    
+OL,11, Q                 !                    
+OL,12, Q                        p             
+OL,13, S           #                          
+OL,14, R                               #      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 5/6: ORBIT VECTOR T+08 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100
+PN,56106
+SC,0006
+PS,8000
+CT,2,T
+RE,0
+OL,0,  P561  CEEFAX 1 561 Sun 06 DecC16:05/42
+OL,1,D]CCEEFAX ANIMATION   ROCKET LAUNCH 6/6 
+OL,3,CMLIVE TELETEXT FLIPBOOK (2s VBI)       
+OL,4,                                        
+OL,6, V                 p           0        
+OL,7, S    #            h}        h?!        
+OL,8, S        p        >?4       ku         
+OL,9, W                 bw   #     #%  p     
+OL,10, W                 (=                   
+OL,11, Q                          p           
+OL,12, Q                                      
+OL,13, S           #                          
+OL,14, R                                      
+OL,15, R}}}}}}}}}}}}  
+OL,17,C STAGE 6/6: ORBIT VECTOR T+10 SEC      
+OL,19,AH* TRANSMITTING CT,2,T LIVE FRAME *    
+OL,20,FPress HOLD (H) to freeze animation.    
+OL,22,E]CGALLERY 560  CHESS 568  8085 LAB 888 
+OL,23,D]GHARDWARE FLIPBOOK & FLASH DEMO       
+OL,24,AArt 560 BChess 568CQuiz 540 FEnt 500   
+OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
+FL,560,568,540,500,8FF,100

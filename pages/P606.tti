@@ -1,0 +1,51 @@
+DE,TV Pick of the Day and Now and Next
+DS,inserter
+SP,P606.tti
+PN,60601
+SC,0001
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P606  CEEFAX 1 606 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   TV PICK OF THE DAY 1/2  
+OL,3,CMTONIGHT'S VIEWING CHOICES             
+OL,4,                                        
+OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,FPEAK-HOUR TELEVISION LINEUP (20:00+):  
+OL,8,CBBC1  20:15  Antiques Roadshow         
+OL,9,G  Full schedule & details: page 601    
+OL,11,CBBC2  21:00  QI XL: Xs and Exes        
+OL,12,F  Full schedule & details: page 602    
+OL,14,CITV1  20:00  Midsomer Murders          
+OL,15,G  Full schedule & details: page 603    
+OL,17,CCH4   20:00  Prue and Sandi's South Afr
+OL,18,F  Full schedule & details: page 604    
+OL,20,CNow & Next listings (as of 23:32): 2/2 
+OL,22,D]CBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,23,D]GTV GUIDE 600   CH5 605   RADIO 640   
+OL,24,ABBC1    BBBC2     CITV1     FTV Guide  
+FL,601,602,603,600,8FF,100
+PN,60602
+SC,0002
+PS,8000
+CT,16,T
+RE,0
+OL,0,  P606  CEEFAX 1 606 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   NOW & NEXT ON TV   2/2  
+OL,3,CMNOW & NEXT TELEVISION                 
+OL,4,                                        
+OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,FUK BROADCAST WINDOW CHECK (23:32 UTC): 
+OL,8,GBBC1 NOW  22:30  Match of the Day 2    
+OL,9,F     NEXT 06:00 Breakfast (Tom)        
+OL,11,GBBC2 NOW  22:45  Film: The Ladykillers 
+OL,12,F     NEXT 09:00 Gardeners' World Compi 
+OL,14,GITV1 NOW  22:00  ITV News at Ten       
+OL,15,F     NEXT 09:25 ITV News (Tom)         
+OL,17,GCH4  NOW  21:00  24 Hours in Police Cus
+OL,18,F     NEXT 14:10 Countdown (Tom)        
+OL,20,C888 Teletext Subtitles check on P888.  
+OL,22,D]CBBC1 601  BBC2 602  ITV1 603  CH4 604
+OL,23,D]GTV GUIDE 600   CH5 605   RADIO 640   
+OL,24,ABBC1    BBBC2     CITV1     FTV Guide  
+FL,601,602,603,600,8FF,100

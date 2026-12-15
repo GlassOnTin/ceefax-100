@@ -956,6 +956,16 @@ def x26_set_row(row: int, col: int = 0) -> int:
     return (addr & 0x3F) | (0x04 << 6) | ((col & 0x3F) << 11)
 
 
+def x26_fg_colour(col: int, clut_idx: int) -> int:
+    """Level 2.5 non-spacing foreground colour (0..31) from column `col` onward."""
+    return (col & 0x3F) | (0x00 << 6) | ((clut_idx & 0x1F) << 11)
+
+
+def x26_bg_colour(col: int, clut_idx: int) -> int:
+    """Level 2.5 non-spacing background colour (0..31) from column `col` onward."""
+    return (col & 0x3F) | (0x03 << 6) | ((clut_idx & 0x1F) << 11)
+
+
 def x26_g2_char(col: int, g2_byte: int) -> int:
     return (col & 0x3F) | (0x0F << 6) | ((g2_byte & 0x7F) << 11)
 

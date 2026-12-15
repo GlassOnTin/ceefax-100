@@ -34,17 +34,27 @@ const UK_MONTHS = [
 
 export function parsePageFromHash(hash: string): string | null {
   const clean = hash.replace(/^#/, "").trim();
-  if (/^[1-8][0-9]{2}$/.test(clean)) {
-    return clean.toUpperCase();
+  const bareMatch = clean.match(/^([1-8][0-9]{2})(?:\/\d+)?$/);
+  if (bareMatch) {
+    return bareMatch[1].toUpperCase();
   }
-  // Support NMS-style `#page=302` or `#id=...:page=302`
+  // Support `#page=302` or `#page=550/7` or `#id=...:page=302`
   for (const part of clean.split(":")) {
     const [k, v] = part.split("=");
-    if (k === "page" && v && /^[1-8][0-9]{2}$/.test(v)) {
-      return v.toUpperCase();
+    if (k === "page" && v) {
+      const m = v.match(/^([1-8][0-9]{2})(?:\/\d+)?$/);
+      if (m) return m[1].toUpperCase();
     }
   }
   return null;
+}
+
+export function parseSubpageFromHash(hash: string): number | null {
+  const clean = hash.replace(/^#/, "").trim();
+  const m = clean.match(/(?:^|page=)[1-8][0-9]{2}\/(\d+)$/);
+  if (!m) return null;
+  const sub1 = Number(m[1]);
+  return Number.isInteger(sub1) && sub1 >= 1 ? sub1 - 1 : null;
 }
 
 export function formatUkBroadcastClock(now: Date = new Date()): { date10: string; clock8: string } {
@@ -164,7 +174,22 @@ export class CarouselController {
 
   setLoadedPageMeta(subpageCount: number, cycleSeconds: number): void {
     this.subpageCount = Math.max(1, subpageCount);
-    this.cycleSeconds = Math.max(4, cycleSeconds);
+    this.cycleSeconds = Math.max(1, cycleSeconds);
+    this.subpageIndex = 0;
+    this.lastSubpageAdvanceMs = performance.now();
+  }
+
+  setSubpageIndex(idx: number): void {
+    const clamped = Math.max(0, Math.min(this.subpageCount - 1, idx));
+    this.subpageIndex = clamped;
+    this.lastSubpageAdvanceMs = performance.now();
+  }
+
+  jumpImmediate(pageCode: string): void {
+    this.activePage = pageCode.toUpperCase();
+    this.huntingTarget = null;
+    this.digitBuffer = "";
+    this.reveal = false;
     this.subpageIndex = 0;
     this.lastSubpageAdvanceMs = performance.now();
   }

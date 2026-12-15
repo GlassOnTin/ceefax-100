@@ -10,14 +10,23 @@ import { fileURLToPath } from "node:url";
 
 import { initSync, patchTtiRows } from "../src/wasm-pkg/ceefax_wasm_core.js";
 import {
+  extractTelesoftwarePayload,
+} from "../node_modules/.cache/ceefax-live-wire-test/telesoftware.js";
+import {
   carouselLeadRows,
+  entIndexRows,
+  extraSportLeadRows,
+  extraSportRoundupRows,
   flattenPatches,
+  footballIndexRows,
   fullHeadline,
   headlinesPageRows,
   newsflashRows,
   newsIndexRows,
   readLeadParagraph,
   readRows,
+  sportHeadlinesRows,
+  sportMainIndexRows,
   storyPagePatches,
   summaryRows,
   toTeletextAscii,
@@ -104,6 +113,25 @@ assert.deepEqual(wireParagraphs("Summary.", ["Body one is long enough to be kept
   "Summary.",
   "Body one is long enough to be kept as a paragraph on its own.",
 ]);
+// Sport & Entertainment layout helpers fit cleanly onto P300/P301/P302/P340/P500
+{
+  const fbSample = Array.from({ length: 8 }, (_, i) => ({ title: `Club ${i + 1} claim crucial win - BBC Sport` }));
+  const p302Sub0 = footballIndexRows(fbSample, 0);
+  const p302Sub1 = footballIndexRows(fbSample, 1);
+  assert.equal(p302Sub0.length, 9);
+  assert.equal(p302Sub1.length, 9);
+  assert.ok(p302Sub0[0].cells.every((_, idx) => idx < 40) && p302Sub0[0].cells.length === 40);
+  assert.equal(sportMainIndexRows(fbSample[0].title, fbSample).length, 4);
+  assert.equal(sportHeadlinesRows(fbSample).length, 9);
+  assert.equal(entIndexRows(fbSample.slice(0, 3)).length, 3);
+  assert.equal(extraSportLeadRows("ENGLAND TEST WIN", ["Opening summary sentence here."]).length, 15);
+  assert.equal(extraSportRoundupRows([{ title: "Cricket wire", summary: "Brief match notes." }]).length, 14);
+}
+{
+  const p701Raw = readFileSync(resolve(here, "../../pages/P701.tti"), "ascii");
+  const ts = extractTelesoftwarePayload(p701Raw);
+  assert.ok(ts && ts.programBytes.length > 100 && ts.crcValid, "P701 CRC-16 must verify");
+}
 console.log(
-  `Live wire layout OK: ${patches.length} story rows match the Python generator on P104, P101, P100, P102, P103 and P150.`,
+  `Live wire layout OK: ${patches.length} story rows + Sport/Ent sections verified on P104, P101, P100, P102, P103, P150, P300-340 and P500.`,
 );

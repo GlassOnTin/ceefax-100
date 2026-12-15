@@ -44,6 +44,15 @@ export const BBC_FEEDS = {
   politics: ["https://feeds.bbci.co.uk/news/politics/rss.xml"],
 } as const;
 
+export const BBC_SECTION_FEEDS = {
+  football: ["https://feeds.bbci.co.uk/sport/football/rss.xml"],
+  sport: ["https://feeds.bbci.co.uk/sport/rss.xml"],
+  cricket: ["https://feeds.bbci.co.uk/sport/cricket/rss.xml"],
+  f1: ["https://feeds.bbci.co.uk/sport/formula1/rss.xml"],
+  rugby: ["https://feeds.bbci.co.uk/sport/rugby-union/rss.xml"],
+  ent: ["https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"],
+} as const;
+
 export interface RowPatch {
   row: number;
   cells: number[];
@@ -99,6 +108,8 @@ export interface LiveWireOptions {
   /** Fetch article text through web relays. Off keeps the RSS relay for headlines only. */
   allowRelays: boolean;
   relays?: readonly Relay[];
+  /** Also refresh Sport (300-310, 340, 360, 370) and Entertainment (500-503, 526). */
+  includeSections?: boolean;
 }
 
 export interface LiveWireReport {
@@ -612,6 +623,199 @@ export function newsflashRows(title: string, lead: string): RowPatch[] {
   }));
 }
 
+/** P302: subpage 0 or 1 football headline index (row 4 lead + rows 7..14 list). */
+export function footballIndexRows(stories: readonly { title: string }[], subpageIndex: number): RowPatch[] {
+  if (!stories.length) {
+    return [];
+  }
+  const base = subpageIndex * 4;
+  const leadIdx = base % stories.length;
+  const leadPg = 303 + (base % 8);
+  const patches: RowPatch[] = [
+    {
+      row: 4,
+      cells: paddedRow(
+        String.fromCharCode(DOUBLE_HEIGHT) +
+          headline35(stories[leadIdx].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          String(leadPg),
+      ),
+    },
+  ];
+  let row = 7;
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const idx = (base + offset) % Math.min(8, stories.length);
+    const pg = 303 + ((base + offset) % 8);
+    const colour = offset <= 4 ? Colour.WHITE : Colour.CYAN;
+    patches.push({
+      row,
+      cells: paddedRow(
+        String.fromCharCode(colour) +
+          indexTitle(stories[idx].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          String(pg),
+      ),
+    });
+    row += 1;
+    if (offset === 4) {
+      patches.push({ row, cells: blankRow() });
+      row += 1;
+    }
+  }
+  return patches;
+}
+
+/** P300: row 4 double-height football lead + rows 16/18/20 sport ticker. */
+export function sportMainIndexRows(leadTitle: string, sportItems: readonly { title: string }[]): RowPatch[] {
+  const patches: RowPatch[] = [
+    {
+      row: 4,
+      cells: paddedRow(
+        String.fromCharCode(DOUBLE_HEIGHT) +
+          headline35(leadTitle).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          "303",
+      ),
+    },
+  ];
+  const tickerRows = [16, 18, 20];
+  tickerRows.forEach((row, idx) => {
+    if (idx < sportItems.length) {
+      const col = idx % 2 === 0 ? Colour.WHITE : Colour.CYAN;
+      patches.push({ row, cells: colourRow(col, indexTitle(sportItems[idx].title).slice(0, 38)) });
+    }
+  });
+  return patches;
+}
+
+/** P301: row 4 sport lead + rows 7..14 headline list. */
+export function sportHeadlinesRows(sportItems: readonly { title: string }[]): RowPatch[] {
+  if (!sportItems.length) {
+    return [];
+  }
+  const patches: RowPatch[] = [
+    {
+      row: 4,
+      cells: paddedRow(
+        String.fromCharCode(DOUBLE_HEIGHT) +
+          headline35(sportItems[0].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          "302",
+      ),
+    },
+  ];
+  let row = 7;
+  sportItems.slice(1, 8).forEach((item, idx) => {
+    if (row >= 20) return;
+    const col = idx < 4 ? Colour.WHITE : Colour.CYAN;
+    const pg = String(303 + (idx % 8));
+    patches.push({
+      row,
+      cells: paddedRow(
+        String.fromCharCode(col) +
+          indexTitle(item.title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          pg,
+      ),
+    });
+    row += 1;
+    if (idx === 3 && row < 20) {
+      patches.push({ row, cells: blankRow() });
+      row += 1;
+    }
+  });
+  return patches;
+}
+
+/** P500: row 3 double-height lead + rows 7 & 9 top arts links. */
+export function entIndexRows(stories: readonly { title: string }[]): RowPatch[] {
+  if (stories.length < 3) {
+    return [];
+  }
+  return [
+    {
+      row: 3,
+      cells: paddedRow(
+        String.fromCharCode(DOUBLE_HEIGHT) +
+          headline35(stories[0].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          "501",
+      ),
+    },
+    {
+      row: 7,
+      cells: paddedRow(
+        String.fromCharCode(Colour.WHITE) +
+          indexTitle(stories[1].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          "502",
+      ),
+    },
+    {
+      row: 9,
+      cells: paddedRow(
+        String.fromCharCode(Colour.WHITE) +
+          indexTitle(stories[2].title).padEnd(35) +
+          String.fromCharCode(Colour.YELLOW) +
+          "503",
+      ),
+    },
+  ];
+}
+
+/** P340/P360/P370 subpage 0 (rows 5 & 8..20) and subpage 1 (rows 7..20). */
+export function extraSportLeadRows(title: string, paragraphs: readonly string[]): RowPatch[] {
+  const patches: RowPatch[] = [
+    {
+      row: 5,
+      cells: paddedRow(String.fromCharCode(DOUBLE_HEIGHT) + headline35(title, 35).slice(0, 36)),
+    },
+    { row: 6, cells: blankRow() },
+  ];
+  const rowsMap = new Map<number, number[]>();
+  let rr = 8;
+  paragraphs.slice(0, 3).forEach((para, idx) => {
+    const col = idx === 0 ? Colour.WHITE : Colour.CYAN;
+    for (const line of wrapText(para, 38)) {
+      if (rr >= 21) break;
+      rowsMap.set(rr, colourRow(col, line));
+      rr += 1;
+    }
+    if (rr < 20) {
+      rowsMap.set(rr, blankRow());
+      rr += 1;
+    }
+  });
+  for (let r = 8; r <= 20; r += 1) {
+    patches.push({ row: r, cells: rowsMap.get(r) ?? blankRow() });
+  }
+  return patches;
+}
+
+export function extraSportRoundupRows(stories: readonly { title: string; summary: string }[]): RowPatch[] {
+  const rowsMap = new Map<number, number[]>();
+  let rr = 7;
+  stories.slice(0, 4).forEach((st, idx) => {
+    if (rr >= 20) return;
+    rowsMap.set(rr, colourRow(Colour.YELLOW, headline35(st.title).slice(0, 38)));
+    rr += 1;
+    const col = idx % 2 === 0 ? Colour.WHITE : Colour.CYAN;
+    for (const line of wrapText(st.summary || st.title, 38).slice(0, 2)) {
+      if (rr >= 21) break;
+      rowsMap.set(rr, colourRow(col, line));
+      rr += 1;
+    }
+    if (rr < 20) {
+      rr += 1;
+    }
+  });
+  const patches: RowPatch[] = [];
+  for (let r = 7; r <= 20; r += 1) {
+    patches.push({ row: r, cells: rowsMap.get(r) ?? blankRow() });
+  }
+  return patches;
+}
+
 // ---------------------------------------------------------------------------
 // Copy
 // ---------------------------------------------------------------------------
@@ -979,9 +1183,79 @@ export function flattenPatches(patches: readonly RowPatch[]): Uint8Array {
   return out;
 }
 
+/** Shared story-slot reconciliation for any page group (`pages`: array of string page numbers). */
+async function syncStorySlots(
+  slots: readonly StorySlot[],
+  pageRange: readonly string[],
+  host: LiveWireHost,
+  deps: FetchDeps,
+  put: (pageCode: string, tti: string) => void,
+  report: LiveWireReport,
+): Promise<void> {
+  const broadcast = new Map<string, { page: string; rows: Map<number, number[]>; key: string }>();
+  for (const page of pageRange) {
+    const tti = host.getPage(page);
+    if (!tti) continue;
+    const rows = readRows(tti, 0);
+    broadcast.set(page, { page, rows, key: storyKey(headlineOf(rows)) });
+  }
+  const byKey = new Map<string, string>();
+  for (const entry of broadcast.values()) {
+    if (entry.key && !byKey.has(entry.key)) {
+      byKey.set(entry.key, entry.page);
+    }
+  }
+
+  const fresh: StorySlot[] = [];
+  for (const slot of slots) {
+    const liveKey = storyKey(toTeletextAscii(slot.item.title));
+    const here = broadcast.get(slot.page);
+    if (here && here.key === liveKey) {
+      report.keptFromBroadcast += 1;
+      continue;
+    }
+    const elsewhere = byKey.get(liveKey);
+    const source = elsewhere ? broadcast.get(elsewhere) : undefined;
+    const tti = here ? host.getPage(slot.page) : undefined;
+    if (here && tti && source) {
+      put(slot.page, host.patchRows(tti, 0, allStoryRows((row) => source.rows.get(row) ?? blankRow())));
+      report.keptFromBroadcast += 1;
+      continue;
+    }
+    if (host.getPage(slot.page)) {
+      fresh.push(slot);
+    } else {
+      report.errors.push(`Page ${slot.page} is not in the carousel`);
+    }
+  }
+
+  const bodies = new Map<string, Promise<string[]>>();
+  await runPool(fresh, 4, async (slot) => {
+    const tti = host.getPage(slot.page);
+    if (!tti) return;
+    if (!bodies.has(slot.item.link)) {
+      bodies.set(
+        slot.item.link,
+        deps.relays.length ? fetchArticleParagraphs(slot.item.link, deps) : Promise.resolve([]),
+      );
+    }
+    const body = (await bodies.get(slot.item.link)) ?? [];
+    const paragraphs = wireParagraphs(slot.item.description, body);
+    if (!paragraphs.length) return;
+    const patches = storyPagePatches(fullHeadline(slot.item.title), paragraphs);
+    put(slot.page, host.patchRows(tti, 0, patches));
+    if (body.length) {
+      report.refetchedInFull += 1;
+    } else {
+      report.refetchedAsSummary += 1;
+    }
+  });
+}
+
 /**
- * Rebuild the news magazine from the live feeds. Nothing changes unless a feed
- * answers, and each page keeps everything outside the rows that carry live copy.
+ * Rebuild the news magazine (and optional Sport & Entertainment magazines) from
+ * the live BBC RSS feeds. Nothing changes unless a feed answers, and each page
+ * keeps masthead, footers, and Fastext links as the generator wrote them.
  */
 export async function runLiveWire(host: LiveWireHost, options: LiveWireOptions): Promise<LiveWireReport> {
   const report: LiveWireReport = {
@@ -1027,70 +1301,8 @@ export async function runLiveWire(host: LiveWireHost, options: LiveWireOptions):
   world.forEach((item, index) => slots.push({ item, page: String(115 + index) }));
   politics.forEach((item, index) => slots.push({ item, page: String(118 + index) }));
 
-  // What the broadcast carries now, read once before any page is changed
-  const broadcast = new Map<string, { page: string; rows: Map<number, number[]>; key: string }>();
-  for (let page = 104; page <= 119; page += 1) {
-    const tti = host.getPage(String(page));
-    if (!tti) {
-      continue;
-    }
-    const rows = readRows(tti, 0);
-    broadcast.set(String(page), { page: String(page), rows, key: storyKey(headlineOf(rows)) });
-  }
-  const byKey = new Map<string, string>();
-  for (const entry of broadcast.values()) {
-    if (entry.key && !byKey.has(entry.key)) {
-      byKey.set(entry.key, entry.page);
-    }
-  }
-
-  const fresh: StorySlot[] = [];
-  for (const slot of slots) {
-    const liveKey = storyKey(toTeletextAscii(slot.item.title));
-    const here = broadcast.get(slot.page);
-    if (here && here.key === liveKey) {
-      report.keptFromBroadcast += 1; // already on this page in full
-      continue;
-    }
-    const elsewhere = byKey.get(liveKey);
-    const source = elsewhere ? broadcast.get(elsewhere) : undefined;
-    const tti = here ? host.getPage(slot.page) : undefined;
-    if (here && tti && source) {
-      put(slot.page, host.patchRows(tti, 0, allStoryRows((row) => source.rows.get(row) ?? blankRow())));
-      report.keptFromBroadcast += 1; // the story moved within the magazine
-      continue;
-    }
-    if (host.getPage(slot.page)) {
-      fresh.push(slot);
-    } else {
-      report.errors.push(`Page ${slot.page} is not in the carousel`);
-    }
-  }
-  const bodies = new Map<string, Promise<string[]>>(); // one relay request per article
-  await runPool(fresh, 4, async (slot) => {
-    const tti = host.getPage(slot.page);
-    if (!tti) {
-      return;
-    }
-    if (!bodies.has(slot.item.link)) {
-      bodies.set(
-        slot.item.link,
-        deps.relays.length ? fetchArticleParagraphs(slot.item.link, deps) : Promise.resolve([]),
-      );
-    }
-    const body = (await bodies.get(slot.item.link)) ?? [];
-    const paragraphs = wireParagraphs(slot.item.description, body);
-    if (!paragraphs.length) {
-      return;
-    }
-    const patches = storyPagePatches(fullHeadline(slot.item.title), paragraphs);
-    put(slot.page, host.patchRows(tti, 0, patches));
-    if (body.length) {
-      report.refetchedInFull += 1;
-    } else {
-      report.refetchedAsSummary += 1;
-    }
-  });
+  const newsPages = Array.from({ length: 16 }, (_, i) => String(104 + i));
+  await syncStorySlots(slots, newsPages, host, deps, put, report);
 
   // The lists follow the pages: a slot the feeds did not fill keeps its broadcast headline
   const titleOf = new Map<string, string>();
@@ -1153,8 +1365,95 @@ export async function runLiveWire(host: LiveWireHost, options: LiveWireOptions):
     put("150", host.patchRows(newsflash, 0, newsflashRows(ukListed[0].title, readLeadParagraph(readRows(leadPage, 0)))));
   }
 
+  if (options.includeSections) {
+    await runLiveSectionsInternal(host, deps, put, report);
+  }
+
   report.updatedPages = [...updated].sort();
   return report;
+}
+
+async function runLiveSectionsInternal(
+  host: LiveWireHost,
+  deps: FetchDeps,
+  put: (pageCode: string, tti: string) => void,
+  report: LiveWireReport,
+): Promise<void> {
+  const loadOpt = async (feeds: readonly string[], limit: number): Promise<FeedItem[]> => {
+    const lists = await Promise.all(feeds.map((feed) => fetchFeedItems(feed, deps)));
+    const items = pickStories(lists, limit);
+    report.feedItems += items.length;
+    return items;
+  };
+
+  const [football, sport, cricket, f1, rugby, ent] = await Promise.all([
+    loadOpt(BBC_SECTION_FEEDS.football, 8),
+    loadOpt(BBC_SECTION_FEEDS.sport, 8),
+    loadOpt(BBC_SECTION_FEEDS.cricket, 4),
+    loadOpt(BBC_SECTION_FEEDS.f1, 4),
+    loadOpt(BBC_SECTION_FEEDS.rugby, 4),
+    loadOpt(BBC_SECTION_FEEDS.ent, 4),
+  ]);
+
+  if (football.length) {
+    const fbSlots: StorySlot[] = football.slice(0, 8).map((item, i) => ({ item, page: String(303 + i) }));
+    const fbPages = Array.from({ length: 8 }, (_, i) => String(303 + i));
+    await syncStorySlots(fbSlots, fbPages, host, deps, put, report);
+    const p302 = host.getPage("302");
+    if (p302) {
+      let tti = p302;
+      for (const sub of [0, 1]) {
+        tti = host.patchRows(tti, sub, footballIndexRows(football, sub));
+      }
+      put("302", tti);
+    }
+    const p300 = host.getPage("300");
+    if (p300) {
+      put("300", host.patchRows(p300, 0, sportMainIndexRows(football[0].title, sport)));
+    }
+  }
+
+  const p301 = host.getPage("301");
+  if (p301 && sport.length) {
+    put("301", host.patchRows(p301, 0, sportHeadlinesRows(sport)));
+  }
+
+  const extras: Array<[string, FeedItem[]]> = [
+    ["340", cricket],
+    ["360", f1],
+    ["370", rugby],
+  ];
+  await runPool(extras, 3, async ([pageCode, items]) => {
+    if (!items.length) return;
+    const tti = host.getPage(pageCode);
+    if (!tti) return;
+    const lead = items[0];
+    const body = deps.relays.length ? await fetchArticleParagraphs(lead.link, deps) : [];
+    const paras = wireParagraphs(lead.description, body);
+    let patched = tti;
+    if (paras.length) {
+      patched = host.patchRows(patched, 0, extraSportLeadRows(lead.title, paras));
+    }
+    const roundup = items.slice(0, 4).map((it) => ({
+      title: it.title,
+      summary: toTeletextAscii(it.description),
+    }));
+    patched = host.patchRows(patched, 1, extraSportRoundupRows(roundup));
+    put(pageCode, patched);
+  });
+
+  if (ent.length) {
+    const entPages = ["501", "502", "503", "526"];
+    const entSlots: StorySlot[] = ent.slice(0, 3).map((item, i) => ({ item, page: String(501 + i) }));
+    if (ent.length >= 1) {
+      entSlots.push({ item: ent[Math.min(3, ent.length - 1)], page: "526" });
+    }
+    await syncStorySlots(entSlots, entPages, host, deps, put, report);
+    const p500 = host.getPage("500");
+    if (p500 && ent.length >= 3) {
+      put("500", host.patchRows(p500, 0, entIndexRows(ent)));
+    }
+  }
 }
 
 function defaultStorage(): Storage | null {

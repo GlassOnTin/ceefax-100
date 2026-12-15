@@ -7,7 +7,7 @@ import json
 import urllib.error
 import urllib.request
 
-from generator.feeds.news import build_story_rows
+from generator.feeds.news import build_paginated_story_rows, build_story_rows
 from generator.sub_editor import (
     USER_AGENT,
     WireArticle,
@@ -34,7 +34,11 @@ BBC_SPORT_RSS = "https://feeds.bbci.co.uk/sport/rss.xml"
 
 ESPN_SCOREBOARD_URLS: list[tuple[str, str]] = [
     ("PREMIER LEAGUE", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"),
+    ("CHAMPIONS LEAGUE", "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"),
+    ("FA CUP", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard"),
+    ("CARABAO CUP", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard"),
     ("CHAMPIONSHIP", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard"),
+    ("LEAGUE ONE", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard"),
     ("SCOT PREMIERSHIP", "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard"),
 ]
 
@@ -292,7 +296,11 @@ def fetch_espn_scores(*, offline: bool = False) -> list[MatchScore]:
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
             continue
 
-    return matches if matches else list(FALLBACK_SCORES)
+    # Prioritise live/recent finished games so midweek Cup/UCL cards sit on top
+    played = [m for m in matches if m.home_goals is not None]
+    upcoming = [m for m in matches if m.home_goals is None]
+    ordered = (played + upcoming)[:15]
+    return ordered if ordered else list(FALLBACK_SCORES)
 
 
 def fetch_espn_tables(*, offline: bool = False) -> list[tuple[str, list[TableEntry]]]:
@@ -508,35 +516,44 @@ def build_football_pages(*, offline: bool = False) -> dict[str, str]:
         )
     )
 
-    # --- P303..P310 Individual Multi-Paragraph Football Stories (8 pages) ---
+    # --- P303..P310 Individual Multi-Paragraph Football Stories (1-2 subpages) ---
     for i, st in enumerate(fb_stories[:8]):
         p_dec = 303 + i
         p_hex = int(str(p_dec), 16)
         nxt_dec = 303 + ((i + 1) % 8)
         nxt_hex = int(str(nxt_dec), 16)
-        s_rows: dict[int, str] = {
-            0: format_header_ol0(p_hex),
-            **mast,
-            **build_story_rows(st.story_headline(), st.paragraphs),
-        }
-        s_rows[22] = format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"FOOTBALL STORY      NEXT PAGE {nxt_dec}"
+        page_slices = build_paginated_story_rows(
+            st.story_headline(), st.paragraphs, max_subpages=2
         )
-        s_rows[23] = format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HEADLINES 302  SCORES 316  TABLES 324"
-        )
-        s_rows[24] = format_fastext_ol24("Next", "Football", "Scores", "Main Index")
+        total_sub = len(page_slices)
+        subs: list[SubpageSpec] = []
+        for s_idx, body_rows in enumerate(page_slices, start=1):
+            label_tag = "FOOTBALL STORY" if total_sub == 1 else f"FOOTBALL ({s_idx}/{total_sub})"
+            s_rows: dict[int, str] = {
+                0: format_header_ol0(p_hex),
+                **mast,
+                **body_rows,
+                22: format_banner_row(
+                    Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"{label_tag:<16s} NEXT PAGE {nxt_dec}"
+                ),
+                23: format_banner_row(
+                    Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HEADLINES 302  SCORES 316  TABLES 324"
+                ),
+                24: format_fastext_ol24("Next", "Football", "Scores", "Main Index"),
+            }
+            subs.append(
+                SubpageSpec(
+                    rows=s_rows,
+                    fastext=FastextLinks(nxt_hex, 0x302, 0x316, 0x100, 0x8FF, 0x100),
+                    cycle_seconds=18,
+                )
+            )
         out[f"P{p_dec}.tti"] = build_tti(
             PageSpec(
                 page_number=p_hex,
                 description=f"Football Story {p_dec}",
                 source_path=f"P{p_dec}.tti",
-                subpages=[
-                    SubpageSpec(
-                        rows=s_rows,
-                        fastext=FastextLinks(nxt_hex, 0x302, 0x316, 0x100, 0x8FF, 0x100),
-                    )
-                ],
+                subpages=subs,
             )
         )
 

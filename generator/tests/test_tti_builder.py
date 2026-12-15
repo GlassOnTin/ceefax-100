@@ -300,7 +300,7 @@ class TestStarterTemplatesAndPages:
         from generator.broadcast import generate_full_carousel
 
         pages = generate_full_carousel(offline=True, use_llm=False)
-        assert len(pages) == 109
+        assert len(pages) == 118
 
         available_hex = {
             f"{parse_and_validate_tti(tti, source_name=name).page_number:03X}"
@@ -331,7 +331,7 @@ class TestStarterTemplatesAndPages:
                 assert m in available_hex, f"Dead P100 directory link: {m}"
 
         p199 = parse_and_validate_tti(pages["P199.tti"], source_name="P199.tti")
-        assert len(p199.subpages) == 3
+        assert len(p199.subpages) == 4
         for sub in p199.subpages:
             for r in range(5, 18):
                 if r in sub.rows:
@@ -339,12 +339,12 @@ class TestStarterTemplatesAndPages:
                     for m in re.findall(r"\b([1-8][0-9]{2})\b", line):
                         assert m in available_hex, f"Dead P199 A-Z link: {m}"
 
-        # Magazine sub-indexes (P200, P300, P400, P500, P600, P700) directory rows must resolve
+        # Magazine sub-indexes (P300, P400, P500, P600) directory rows must resolve
         for idx_page, row_span in [
             ("P300.tti", range(7, 14)),
-            ("P400.tti", range(7, 18)),
-            ("P500.tti", range(11, 18)),
-            ("P600.tti", range(6, 12)),
+            ("P400.tti", range(7, 19)),
+            ("P500.tti", range(11, 20)),
+            ("P600.tti", range(6, 13)),
         ]:
             parsed_idx = parse_and_validate_tti(pages[idx_page], source_name=idx_page)
             for r in row_span:
@@ -383,6 +383,36 @@ class TestStarterTemplatesAndPages:
         p568 = parse_and_validate_tti(pages["P568.tti"], source_name="P568.tti")
         assert "1.Qh6!" not in render_row_preview(p568.subpages[0].rows[17], reveal=False)
         assert "1.Qh6!" in render_row_preview(p568.subpages[0].rows[17], reveal=True)
+        assert "OL,28," in pages["P568.tti"]
+        assert "OL,26," in pages["P568.tti"]
+
+        p561 = parse_and_validate_tti(pages["P561.tti"], source_name="P561.tti")
+        assert len(p561.subpages) == 6
+        assert p561.subpages[0].cycle_time == 2
+        assert Ctrl.FLASH in p561.subpages[0].rows[19]
+
+        p420 = parse_and_validate_tti(pages["P420.tti"], source_name="P420.tti")
+        assert len(p420.subpages) == 2
+
+        p403 = parse_and_validate_tti(pages["P403.tti"], source_name="P403.tti")
+        assert len(p403.subpages) == 4
+
+        p141 = parse_and_validate_tti(pages["P141.tti"], source_name="P141.tti")
+        p142 = parse_and_validate_tti(pages["P142.tti"], source_name="P142.tti")
+        assert len(p141.subpages) >= 2 and len(p142.subpages) >= 2
+
+        p559 = parse_and_validate_tti(pages["P559.tti"], source_name="P559.tti")
+        assert len(p559.subpages) == 1
+
+        p551 = parse_and_validate_tti(pages["P551.tti"], source_name="P551.tti")
+        assert len(p551.subpages) == 1
+
+        p589 = parse_and_validate_tti(pages["P589.tti"], source_name="P589.tti")
+        p590 = parse_and_validate_tti(pages["P590.tti"], source_name="P590.tti")
+        assert len(p589.subpages) == 3 and len(p590.subpages) == 2
+
+        p606 = parse_and_validate_tti(pages["P606.tti"], source_name="P606.tti")
+        assert len(p606.subpages) == 2
 
         p404 = parse_and_validate_tti(pages["P404.tti"], source_name="P404.tti")
         assert len(p404.subpages) == 2
@@ -860,3 +890,49 @@ class TestLiveWireFixture:
             "The generator's news layout changed; regenerate the live-wire fixture so the "
             "TypeScript port in web/src/liveWire.ts is checked against the new rows"
         )
+
+
+class TestEnhancementsGroups1To4:
+    """Verify rotating banks, Acorn BBC BASIC II CRC, and X/26 colour helpers."""
+
+    def test_rotating_banks_and_telesoftware_crc(self) -> None:
+        from datetime import date, timedelta
+        from generator.feeds.features import (
+            _CHESS_BANK,
+            _JOKE_SETS,
+            _RECIPE_BANK,
+            _build_p546_jokes_and_riddles,
+            _build_p558_recipe,
+            _build_p568_chess,
+        )
+        from generator.feeds.heritage import (
+            _P701_PROGRAM_LINES,
+            _build_p701_telesoftware_block,
+            _ccitt_crc16,
+            _encode_bbc_basic_ii,
+        )
+        from generator.feeds.other_channels import _build_p589_megazine, _build_p590_park_avenue
+
+        # All joke, recipe & chess banks validate cleanly via date rotation
+        assert len(_JOKE_SETS) >= 4
+        assert len(_RECIPE_BANK) >= 7
+        assert len(_CHESS_BANK) >= 8
+        p546 = parse_and_validate_tti(_build_p546_jokes_and_riddles(offline=False))
+        p558 = parse_and_validate_tti(_build_p558_recipe(offline=False))
+        p568 = parse_and_validate_tti(_build_p568_chess(offline=False))
+        assert len(p546.subpages) == 3 and len(p558.subpages) == 1 and len(p568.subpages) == 1
+
+        # Consecutive days on Mega-Zine & Park Avenue remain valid & rotate content
+        d1 = date(2026, 12, 15)
+        d2 = d1 + timedelta(days=1)
+        assert _build_p589_megazine(d1) != _build_p589_megazine(d2)
+        assert _build_p590_park_avenue(d1) != _build_p590_park_avenue(d2)
+
+        # P701 Acorn BBC BASIC II tokenized bytecode starts/ends with 0x0D..0x0DFF and verifies CCITT CRC-16
+        raw = _encode_bbc_basic_ii(_P701_PROGRAM_LINES)
+        assert raw[0] == 0x0D and raw[-2:] == b"\x0d\xff"
+        crc_hex = f"{_ccitt_crc16(raw):04X}"
+        p701_txt = _build_p701_telesoftware_block()
+        assert f"|Z|CRC={crc_hex}|EOF|" in p701_txt
+        parsed = parse_and_validate_tti(p701_txt)
+        assert len(parsed.subpages) == 2

@@ -1,8 +1,8 @@
 DE,Football Story 307
 DS,inserter
 SP,P307.tti
-PN,30700
-SC,0000
+PN,30701
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,24 +10,54 @@ OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CWHY LIVERPOOL AND IRAOLA MUST RESTORE  
-OL,5,CANFIELD FEAR FACTOR                    
-OL,6,GLiverpool have struggled at home this  
-OL,7,Gseason but this week gives Andoni      
-OL,8,GIraola's side the chance to end the    
-OL,9,Gyear at Anfield on a high.             
+OL,4,CIS MAN CITY APPEAL THE BEGINNING OF THE
+OL,5,CEND OR JUST THE END OF THE BEGINNING?  
+OL,6,GIt is the story that seemingly has no  
+OL,7,Gdefinitive end point - but when will we
+OL,8,Gfinally find out what is going to      
+OL,9,Ghappen to Man City?                    
 OL,10,                                        
-OL,11,FIn a bid to find marginal gains and    
-OL,12,Fshift Liverpool's home fortunes, Andoni
-OL,13,FIraola has been trialling something    
-OL,14,Fdifferent recently.                    
-OL,15,                                        
-OL,16,FThis month, the Liverpool manager      
-OL,17,Fdecided his players would arrive at    
-OL,18,FAnfield separately, three to four hours
-OL,19,Fbefore the game, rather than on the    
-OL,20,Fteam bus 90 minutes before kick-off.   
-OL,22,D]CFOOTBALL STORY      NEXT PAGE 308    
+OL,11,FFive days of intense legal wrangling   
+OL,12,Fbegan at the International Dispute     
+OL,13,FResolution Centre in London on Monday. 
+OL,14,                                        
+OL,15,FCity, led by Lord Pannick KC, are      
+OL,16,Ftrying to argue mistakes were made by  
+OL,17,Fan independent panel in finding the    
+OL,18,Fclub guilty of 114 of 115 charges      
+OL,19,Frelated to breaches of Premier League  
+OL,20,Ffinancial rules and non-compliance.    
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 308       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,308,302,316,100,8FF,100
+PN,30702
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: IS MAN CITY APPEAL THE           
+OL,5,GLord Pannick told BBC Sport as he      
+OL,6,Garrived he was feeling "confident" of  
+OL,7,Gvictory.                               
+OL,8,                                        
+OL,9,FThe club, 78 days on, still insist the 
+OL,10,Fjudgement contained "material errors,  
+OL,11,Fof law, principle and fact, and is     
+OL,12,Funsafe".                               
+OL,13,                                        
+OL,14,FIt is the Premier League in the        
+OL,15,Fposition of control, with the 958-page 
+OL,16,Fdocument released on 6 December        
+OL,17,Ffiercely critical of senior City       
+OL,18,Fexecutives, and scathing about the     
+OL,19,Freliability of some of the club's      
+OL,20,Fwitnesses.                             
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 308       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,308,302,316,100,8FF,100

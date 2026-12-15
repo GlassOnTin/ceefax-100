@@ -385,6 +385,70 @@ STORY_FIRST_ROW = 4  # first row under the BBC blocks masthead
 STORY_LAST_ROW = 21  # rows 22-23 carry the footer banners, row 24 Fastext
 
 
+def _pack_story_rows_slice(
+    headline: str,
+    paragraphs: Sequence[str],
+    *,
+    first_row: int = STORY_FIRST_ROW,
+    last_row: int = STORY_LAST_ROW,
+    max_headline_rows: int = 3,
+) -> tuple[dict[int, str], list[str]]:
+    """Pack `headline` and leading `paragraphs` onto one screen; return (rows, unprinted_paragraphs)."""
+    rows: dict[int, str] = {}
+    r = first_row
+    for line in wrap_ceefax_text(headline, width=COLS - 1)[:max_headline_rows]:
+        rows[r] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, line)
+        r += 1
+
+    colour = Ctrl.ALPHA_WHITE
+    cut_tried = False
+    remaining: list[str] = []
+    for idx, para in enumerate(paragraphs):
+        lines = wrap_ceefax_text(para, width=COLS - 1)
+        if not lines:
+            continue
+        gap = 0 if colour is Ctrl.ALPHA_WHITE else 1  # blank row after the lead
+        if r + gap + len(lines) - 1 > last_row:
+            if not cut_tried:
+                # The first paragraph that will not fit is cut after its leading
+                # whole sentences, which ends the story in reading order.
+                cut_tried = True
+                rows_left = last_row - r - gap + 1
+                tail = _leading_sentences(para, rows_left)
+                if tail:
+                    if gap:
+                        rows[r] = " " * COLS
+                        r += 1
+                    for line in tail:
+                        rows[r] = format_coloured_text_row(colour, line)
+                        r += 1
+                    # Compute remaining sentences from the partially printed paragraph
+                    sents = [s for s in re.split(r"(?<=[.!?])\s+", para.strip()) if s]
+                    fitted_sents: list[str] = []
+                    for sent in sents:
+                        if len(wrap_ceefax_text(" ".join(fitted_sents + [sent]), width=COLS - 1)) > rows_left:
+                            break
+                        fitted_sents.append(sent)
+                    leftover_text = " ".join(sents[len(fitted_sents):]).strip()
+                    if leftover_text:
+                        remaining.append(leftover_text)
+                    remaining.extend(p for p in paragraphs[idx + 1 :] if p.strip())
+                    break
+            remaining.append(para)
+            continue
+        if gap:
+            rows[r] = " " * COLS
+            r += 1
+        for line in lines:
+            rows[r] = format_coloured_text_row(colour, line)
+            r += 1
+        colour = Ctrl.ALPHA_CYAN
+        if r > last_row:
+            remaining.extend(p for p in paragraphs[idx + 1 :] if p.strip())
+            break
+    return rows, remaining
+
+
 def build_story_rows(
     headline: str,
     paragraphs: Sequence[str],
@@ -403,46 +467,101 @@ def build_story_rows(
     first sentence fits, later paragraphs that fit whole fill the rows that
     remain.
     """
-    rows: dict[int, str] = {}
-    r = first_row
-    for line in wrap_ceefax_text(headline, width=COLS - 1)[:max_headline_rows]:
-        rows[r] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, line)
-        r += 1
-
-    colour = Ctrl.ALPHA_WHITE
-    cut_tried = False
-    for para in paragraphs:
-        lines = wrap_ceefax_text(para, width=COLS - 1)
-        if not lines:
-            continue
-        gap = 0 if colour is Ctrl.ALPHA_WHITE else 1  # blank row after the lead
-        if r + gap + len(lines) - 1 > last_row:
-            if not cut_tried:
-                # The first paragraph that will not fit is cut after its leading
-                # whole sentences, which ends the story in reading order.
-                cut_tried = True
-                tail = _leading_sentences(para, last_row - r - gap + 1)
-                if tail:
-                    if gap:
-                        rows[r] = " " * COLS
-                        r += 1
-                    for line in tail:
-                        rows[r] = format_coloured_text_row(colour, line)
-                        r += 1
-                    break
-            # Not even its first sentence fits: a later, shorter paragraph may still
-            # fit whole in the rows that remain.
-            continue
-        if gap:
-            rows[r] = " " * COLS
-            r += 1
-        for line in lines:
-            rows[r] = format_coloured_text_row(colour, line)
-            r += 1
-        colour = Ctrl.ALPHA_CYAN
-        if r > last_row:
-            break
+    rows, _ = _pack_story_rows_slice(
+        headline,
+        paragraphs,
+        first_row=first_row,
+        last_row=last_row,
+        max_headline_rows=max_headline_rows,
+    )
     return rows
+
+
+def build_paginated_story_rows(
+    headline: str,
+    paragraphs: Sequence[str],
+    *,
+    max_subpages: int = 3,
+) -> list[dict[int, str]]:
+    """Lay out a long story across 1..`max_subpages` screens without cutting early."""
+    pages_rows: list[dict[int, str]] = []
+    first_rows, rem = _pack_story_rows_slice(headline, paragraphs)
+    pages_rows.append(first_rows)
+    short_hl = compress_headline_35(headline, 31)
+    while rem and len(pages_rows) < max_subpages:
+        cont_hl = f"CONT: {short_hl}"
+        cont_rows, next_rem = _pack_story_rows_slice(
+            cont_hl,
+            rem,
+            max_headline_rows=1,
+        )
+        if not cont_rows or len(cont_rows) <= 1:
+            break
+        pages_rows.append(cont_rows)
+        if len(next_rem) >= len(rem) and next_rem == rem:
+            break
+        rem = next_rem
+    return pages_rows
+
+
+def build_multi_story_page(
+    page_dec: int,
+    story: WireArticle,
+    next_dec: int,
+    *,
+    mast_kind: str = "HOME",
+    max_subpages: int = 3,
+    extra_fallback_paras: Sequence[str] = (),
+) -> str:
+    """Build a multi-subpage In-Depth story page (`1/N..N/N`)."""
+    p_hex = int(str(page_dec), 16)
+    next_hex = int(str(next_dec), 16)
+    mast = _news_masthead(mast_kind)
+    paras = list(story.paragraphs)
+    # Guarantee a rich multi-subpage reading experience if offline/short feed has < 2 screens
+    page_slices = build_paginated_story_rows(
+        story.story_headline(), paras, max_subpages=max_subpages
+    )
+    if len(page_slices) < 2 and extra_fallback_paras:
+        paras = paras + list(extra_fallback_paras)
+        page_slices = build_paginated_story_rows(
+            story.story_headline(), paras, max_subpages=max_subpages
+        )
+
+    total = len(page_slices)
+    subs: list[SubpageSpec] = []
+    for s_idx, body_rows in enumerate(page_slices, start=1):
+        rows: dict[int, str] = {
+            0: format_header_ol0(p_hex),
+            **mast,
+            **body_rows,
+            22: format_banner_row(
+                Ctrl.ALPHA_BLUE,
+                Ctrl.ALPHA_YELLOW,
+                f"{story.category[:14]:<14s} ({s_idx}/{total}) NEXT {next_dec}",
+            ),
+            23: format_banner_row(
+                Ctrl.ALPHA_BLUE,
+                Ctrl.ALPHA_WHITE,
+                "IN DEPTH 141/142  HEADLINES 101  100",
+            ),
+            24: format_fastext_ol24("Next", "Headlines", "Summary", "Main Index"),
+        }
+        subs.append(
+            SubpageSpec(
+                rows=rows,
+                fastext=FastextLinks(next_hex, 0x101, 0x103, 0x100, 0x8FF, 0x100),
+                cycle_seconds=18,
+            )
+        )
+    return build_tti(
+        PageSpec(
+            page_number=p_hex,
+            description=f"{story.category} In Depth - {page_dec}",
+            source_path=f"P{page_dec}.tti",
+            subpages=subs,
+        )
+    )
 
 
 def build_story_page(
@@ -534,7 +653,7 @@ def build_news_pages(bundle: dict[str, list[WireArticle]]) -> dict[str, str]:
         f"{esc(Ctrl.ALPHA_YELLOW)}{'UK REGIONS':<16s}{esc(Ctrl.ALPHA_WHITE)}160"
     )
     p101_rows[22] = format_banner_row(
-        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUMMARY 103   NEWSFLASH 150   FIN 200"
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "DEPTH 141  WORLD 142  FLASH 150  103"
     )
     p101_rows[23] = format_banner_row(
         Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "From the BBC News wire  Main Menu 100"
@@ -674,6 +793,52 @@ def build_news_pages(bundle: dict[str, list[WireArticle]]) -> dict[str, str]:
         p_dec = 118 + i
         nxt = 118 + ((i + 1) % 2)
         out[f"P{p_dec}.tti"] = build_story_page(p_dec, st, nxt)
+
+    # --- P141 Home News In Depth & P142 World News In Depth (multi-subpage reports) ---
+    uk_depth = max(uk, key=lambda s: sum(len(p) for p in s.paragraphs))
+    uk_depth_extra = [
+        f"RELATED WIRE ({st.category}): {st.title}. {st.paragraphs[0]}"
+        for st in uk[1:4]
+        if st is not uk_depth and st.paragraphs
+    ]
+    out["P141.tti"] = build_multi_story_page(
+        141,
+        WireArticle(
+            title=uk_depth.title,
+            headline_35=uk_depth.headline_35,
+            headline=uk_depth.headline,
+            short_index_35=uk_depth.short_index_35,
+            category="HOME IN DEPTH",
+            paragraphs=uk_depth.paragraphs,
+        ),
+        142,
+        mast_kind="HOME",
+        max_subpages=3,
+        extra_fallback_paras=uk_depth_extra,
+    )
+
+    world_pool = [s for s in world if s.title != uk_depth.title] or list(world)
+    wrld_depth = max(world_pool, key=lambda s: sum(len(p) for p in s.paragraphs))
+    wrld_depth_extra = [
+        f"FOREIGN DESK: {st.title}. {st.paragraphs[0]}"
+        for st in (world_pool + list(politics))
+        if st is not wrld_depth and st.title != uk_depth.title and st.paragraphs
+    ][:3]
+    out["P142.tti"] = build_multi_story_page(
+        142,
+        WireArticle(
+            title=wrld_depth.title,
+            headline_35=wrld_depth.headline_35,
+            headline=wrld_depth.headline,
+            short_index_35=wrld_depth.short_index_35,
+            category="WORLD DEPTH",
+            paragraphs=wrld_depth.paragraphs,
+        ),
+        104,
+        mast_kind="WORLD",
+        max_subpages=3,
+        extra_fallback_paras=wrld_depth_extra,
+    )
 
     # --- P150 Boxed Newsflash (PS,8010 C5 Newsflash + START_BOX 0x0B / END_BOX 0x0A) ---
     flash_lines = wrap_ceefax_text(f"{lead.headline_35}: {lead.paragraphs[0]}", width=32)[:3]

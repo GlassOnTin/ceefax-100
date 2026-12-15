@@ -220,4 +220,50 @@ def build_horoscope_pages(*, use_llm: bool = True) -> dict[str, str]:
         )
     )
 
-    return {"P500.tti": p500_tti, "P550.tti": p550_tti}
+    # P551 Zodiac Sign Directory & Quick Reference
+    p551_rows: dict[int, str] = {
+        0: format_header_ol0(0x551),
+        1: format_banner_row(
+            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, f"CEEFAX STARGAZER   SIGN DIRECTORY 551"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}ZODIAC 12-SIGN DIRECTORY"
+        ),
+        4: " " * 40,
+        5: divider,
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "SUB SIGN        DATES            PICK"
+        ),
+    }
+    for s_idx, (sign, dates, _text, lucky) in enumerate(entries, start=1):
+        col = Ctrl.ALPHA_WHITE if s_idx % 2 == 1 else Ctrl.ALPHA_CYAN
+        line = f"{s_idx:2d}  {sign:<11s} {dates:<16s} {lucky:03X}"
+        p551_rows[6 + s_idx] = format_coloured_text_row(col, line[:39])
+    p551_rows.update({
+        19: divider,
+        20: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "Dial 550 & click any Sign pill to jump!"
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "STARS 550   LOTTERY 555   RECIPES 558"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_WHITE, "ENTERTAINMENT 500   HOROSCOPES 550"
+        ),
+        24: format_fastext_ol24("Stars550", "Lottery", "Ent 500", "Main Index"),
+    })
+    p551_tti = build_tti(
+        PageSpec(
+            page_number=0x551,
+            description="Horoscope Zodiac Sign Directory",
+            source_path="P551.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=p551_rows,
+                    fastext=FastextLinks(0x550, 0x555, 0x500, 0x100, 0x8FF, 0x100),
+                )
+            ],
+        )
+    )
+
+    return {"P500.tti": p500_tti, "P550.tti": p550_tti, "P551.tti": p551_tti}

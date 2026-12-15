@@ -20,7 +20,8 @@ import initWasm, {
   patchTtiRows,
 } from "./wasm-pkg/ceefax_wasm_core.js";
 import { AudioSynth } from "./audioSynth";
-import { CarouselController, parsePageFromHash } from "./carousel";
+import { CarouselController, parsePageFromHash, parseSubpageFromHash } from "./carousel";
+import { extractTelesoftwarePayload } from "./telesoftware";
 import {
   composeLocalAiHoroscopesJson,
   composeLocalAiNewsJson,
@@ -104,6 +105,7 @@ async function bootstrap(): Promise<void> {
   const liveComposeBox = el<HTMLDivElement>("live-compose-box");
   const inputCustomHeadline = el<HTMLInputElement>("input-custom-headline");
   const btnComposeP109 = el<HTMLButtonElement>("btn-compose-p109");
+  const contextBar = el<HTMLElement>("context-bar");
 
   const renderer = new CrtRenderer(canvas);
   const carousel = new CarouselController();
@@ -138,7 +140,94 @@ async function bootstrap(): Promise<void> {
   );
 
   const hashPage = parsePageFromHash(window.location.hash);
+  const hashSubpage = parseSubpageFromHash(window.location.hash);
   const initialPage = hashPage && carousel.hasPage(hashPage) ? hashPage : "100";
+
+  const ZODIAC_LABELS = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag", "Cap", "Aqu", "Pis"] as const;
+
+  function triggerBlobDownload(filename: string, bytes: BlobPart, mime: string): void {
+    const blob = new Blob([bytes], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderContextBar(pageCode: string): void {
+    contextBar.replaceChildren();
+    if (isWebSocketChannel()) {
+      contextBar.hidden = true;
+      return;
+    }
+    if (pageCode === "550" || pageCode === "551") {
+      const lbl = document.createElement("span");
+      lbl.className = "context-label";
+      lbl.textContent = "SIGN JUMP (550):";
+      contextBar.appendChild(lbl);
+      const curSub = carousel.getSubpageIndex();
+      ZODIAC_LABELS.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-btn" + (pageCode === "550" && curSub === idx ? " accent" : "");
+        btn.textContent = `${idx + 1} ${name}`;
+        btn.addEventListener("click", () => {
+          audio.playBeep(1174.66, 0.03);
+          if (carousel.getActivePage() !== "550") {
+            carousel.jumpImmediate("550");
+            mountPageIntoWasm("550");
+          }
+          carousel.setSubpageIndex(idx);
+          engine.stageSubpageOn8085(idx);
+          window.history.replaceState(null, "", `#page=550/${idx + 1}`);
+          updateStatusIndicators();
+          renderContextBar("550");
+        });
+        contextBar.appendChild(btn);
+      });
+      contextBar.hidden = false;
+      return;
+    }
+    if (pageCode === "700" || pageCode === "701") {
+      const p701 = carousel.getPageTti("701");
+      const parsed = p701 ? extractTelesoftwarePayload(p701) : null;
+      if (!parsed) {
+        contextBar.hidden = true;
+        return;
+      }
+      const lbl = document.createElement("span");
+      lbl.className = "context-label";
+      lbl.textContent = `TELESOFTWARE ${parsed.programName}:`;
+      const badge = document.createElement("span");
+      badge.className = "ai-badge";
+      badge.textContent = `CRC=${parsed.computedCrc} ${parsed.crcValid ? "VERIFIED" : "MISMATCH"} · ${parsed.programBytes.length}B`;
+      const btnBin = document.createElement("button");
+      btnBin.type = "button";
+      btnBin.className = "mini-btn accent";
+      btnBin.textContent = `Save ${parsed.programName}.bbc (BBC BASIC II)`;
+      btnBin.addEventListener("click", () => {
+        audio.playBeep(1318.5, 0.04);
+        const copy = new Uint8Array(parsed.programBytes.length);
+        copy.set(parsed.programBytes);
+        triggerBlobDownload(`${parsed.programName}.bbc`, copy.buffer, "application/octet-stream");
+      });
+      const btnBas = document.createElement("button");
+      btnBas.type = "button";
+      btnBas.className = "mini-btn";
+      btnBas.textContent = `Save ${parsed.programName}.bas (ASCII)`;
+      btnBas.addEventListener("click", () => {
+        audio.playBeep(1174.66, 0.04);
+        triggerBlobDownload(`${parsed.programName}.bas`, parsed.sourceListing, "text/plain;charset=ascii");
+      });
+      contextBar.append(lbl, badge, btnBin, btnBas);
+      contextBar.hidden = false;
+      return;
+    }
+    contextBar.hidden = true;
+  }
 
   function isWebSocketChannel(): boolean {
     return TV_CHANNELS[activeChannelIdx]?.mode === "websocket";
@@ -156,6 +245,7 @@ async function bootstrap(): Promise<void> {
     document.title = `BBC CEEFAX 1 — P${pageCode} ${meta.description}`;
     window.history.replaceState(null, "", `#page=${pageCode}`);
     updateStatusIndicators();
+    renderContextBar(pageCode);
   }
 
   function switchChannel(newIdx: number): void {
@@ -175,6 +265,7 @@ async function bootstrap(): Promise<void> {
       wsTuner.disconnect();
       mountPageIntoWasm(carousel.getActivePage());
     }
+    renderContextBar(carousel.getActivePage());
     updateStatusIndicators();
   }
 
@@ -223,14 +314,26 @@ async function bootstrap(): Promise<void> {
     carousel.startHunt(initialPage, 10);
   }
   mountPageIntoWasm(initialPage);
+  if (hashSubpage !== null) {
+    carousel.setSubpageIndex(hashSubpage);
+    engine.stageSubpageOn8085(carousel.getSubpageIndex());
+    updateStatusIndicators();
+    renderContextBar(initialPage);
+  }
 
   window.addEventListener("hashchange", () => {
     const target = parsePageFromHash(window.location.hash);
+    const subIdx = parseSubpageFromHash(window.location.hash);
     if (!target) return;
     if (isWebSocketChannel()) {
       wsTuner.requestPage(target);
     } else if (target !== carousel.getActivePage() && carousel.hasPage(target)) {
       carousel.startHunt(target);
+    } else if (subIdx !== null && target === carousel.getActivePage()) {
+      carousel.setSubpageIndex(subIdx);
+      engine.stageSubpageOn8085(carousel.getSubpageIndex());
+      updateStatusIndicators();
+      renderContextBar(target);
     }
   });
 
@@ -357,6 +460,7 @@ async function bootstrap(): Promise<void> {
           engine.stageSubpageOn8085(carousel.getSubpageIndex());
           audio.playBeep(1174.66, 0.03);
           updateStatusIndicators();
+          if (carousel.getActivePage() === "550") renderContextBar("550");
         }
         break;
       case "sub-prev":
@@ -364,6 +468,7 @@ async function bootstrap(): Promise<void> {
           engine.stageSubpageOn8085(carousel.getSubpageIndex());
           audio.playBeep(1046.5, 0.03);
           updateStatusIndicators();
+          if (carousel.getActivePage() === "550") renderContextBar("550");
         }
         break;
       case "music": {
@@ -525,7 +630,11 @@ async function bootstrap(): Promise<void> {
         patchRows: (tti, subpageIndex, patches) =>
           patchTtiRows(tti, subpageIndex, flattenPatches(patches)),
       },
-      { allowRelays: chkLiveWireRelays.checked, relays: ownRelay ? [ownRelay] : undefined },
+      {
+        allowRelays: chkLiveWireRelays.checked,
+        includeSections: true,
+        relays: ownRelay ? [ownRelay] : undefined,
+      },
     );
     liveNewsMsg.textContent = describeLiveWire(report);
   }
@@ -698,6 +807,9 @@ async function bootstrap(): Promise<void> {
     } else if (tick.subpageAdvanced) {
       engine.stageSubpageOn8085(carousel.getSubpageIndex());
       updateStatusIndicators();
+      if (carousel.getActivePage() === "550") {
+        renderContextBar("550");
+      }
     }
 
     if (slowBusReplay) {

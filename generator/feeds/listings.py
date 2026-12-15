@@ -31,6 +31,41 @@ from generator.tti_builder import (
 
 BBC_ENT_RSS = "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
 TVMAZE_UK_URL = "https://api.tvmaze.com/schedule?country=GB"
+EA_FLOODS_URL = "https://environment.data.gov.uk/flood-monitoring/id/floods"
+
+
+def _fetch_ea_flood_lines(*, offline: bool = False) -> tuple[str, str]:
+    """Fetch live England flood warnings/alerts summary from Environment Agency API."""
+    if offline:
+        return (
+            "EA FLOOD WATCH: Standard seasonal watch",
+            "River catchments & coasts open cleanly.",
+        )
+    req = urllib.request.Request(EA_FLOODS_URL, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=8.0) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        items = payload.get("items") or []
+        active = [
+            it for it in items if int(it.get("severityLevel", 4)) in (1, 2, 3)
+        ]
+        severe = sum(1 for it in active if int(it.get("severityLevel", 4)) <= 2)
+        if not active:
+            return (
+                "EA FLOOD WATCH: 0 active warnings live",
+                "Catchments and coastal defences clear.",
+            )
+        top = active[0]
+        area = to_ceefax_ascii(str(top.get("eaAreaName") or top.get("eaRegionName") or "UK"))
+        desc = to_ceefax_ascii(str(top.get("description") or "Low-lying paths"))
+        l1 = f"EA FLOODS LIVE: {len(active)} active ({severe} warn)"[:39]
+        l2 = f"{area}: {desc}"[:39]
+        return (l1, l2)
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+        return (
+            "EA FLOOD WATCH: Standard seasonal watch",
+            "Check local catchment alerts if wet.",
+        )
 
 FALLBACK_ENT: list[WireArticle] = [
     WireArticle(
@@ -203,6 +238,8 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
     now = datetime.now(timezone.utc)
     day_upper = now.strftime("%A").upper()
 
+    ea_l1, ea_l2 = _fetch_ea_flood_lines(offline=offline)
+
     # --- P430 UK Travel News (Rail, Trunk Roads, Airports) ---
     div_cyan = f"{esc(Ctrl.MOSAIC_CYAN)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
     p430_rows: dict[int, str] = {
@@ -223,6 +260,8 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         14: format_coloured_text_row(Ctrl.ALPHA_WHITE, "Heathrow, Gatwick, Manchester, Edin:"),
         15: format_coloured_text_row(Ctrl.ALPHA_CYAN, "Departures operating to schedule; check"),
         16: format_coloured_text_row(Ctrl.ALPHA_CYAN, "CalMac & NorthLink swells on West Coast"),
+        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, ea_l1),
+        18: format_coloured_text_row(Ctrl.ALPHA_WHITE, ea_l2),
         19: div_cyan,
         20: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "UK Map 401  Shipping 404  Flights 440"),
         22: format_banner_row(
@@ -281,8 +320,9 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "LOTTERY .... 555   RECIPES .... 558"),
         16: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "ART GALLERY  560   CHESS ...... 568"),
         17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEWSROUND .. 570   ITV/C4 TEXT  571"),
-        19: div_mag,
-        20: format_coloured_text_row(Ctrl.ALPHA_CYAN, "BBC1 & BBC2 Fun Palace Features"),
+        18: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "GARDENING .. 559   FLIPBOOK ... 561"),
+        19: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "SIGN INDEX . 551   ZINE / SOAP  589"),
+        20: div_mag,
         22: format_banner_row(
             Ctrl.ALPHA_MAGENTA, Ctrl.ALPHA_YELLOW, "QUIZ 540  JOKES 546  ART 560  STARS 550"[:37]
         ),
@@ -394,6 +434,7 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         9: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "READ HEAR  650   HORSE RACING . 660"),
         10: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "BBC INFO . 695   TELESOFTWARE . 700"),
         11: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "SUBTITLING & 8085 LAB ......... 888"),
+        12: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "TV PICK OF DAY & NOW/NEXT ..... 606"),
         13: div_cyan,
         14: format_coloured_text_row(Ctrl.ALPHA_CYAN, "TONIGHT'S HIGHLIGHTS:"),
     }
@@ -476,6 +517,111 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
                 subpages=subs,
             )
         )
+
+    # P606 TV Pick of the Day & Now/Next Highlights (2 subpages)
+    hhmm_now = "19:30" if offline else now.strftime("%H:%M")
+    p606_picks: list[tuple[str, str, str, str]] = []
+    p606_next: list[tuple[str, str, str, str]] = []
+    for ch_key, label_ch in [("BBC1", "BBC1"), ("BBC2", "BBC2"), ("ITV1", "ITV1"), ("C4", "CH4 ")]:
+        progs = tv_sched.get(ch_key) or FALLBACK_TV[ch_key]
+        prime = next((p for p in progs if p[0] >= "20:00"), progs[-1])
+        cur_p = next((p for p in reversed(progs) if p[0] <= hhmm_now), progs[0])
+        nxt_p = next((p for p in progs if p[0] > cur_p[0]), None)
+        nxt_label = f"{nxt_p[0]} {nxt_p[1]}" if nxt_p else f"{progs[0][0]} {progs[0][1]} (Tom)"
+        p606_picks.append((label_ch, prime[0], prime[1].strip(), cur_p[1].strip()))
+        p606_next.append((label_ch, cur_p[0], cur_p[1].strip(), nxt_label.strip()))
+
+    p606_sub1: dict[int, str] = {
+        0: format_header_ol0(0x606),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   TV PICK OF THE DAY 1/2"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}TONIGHT'S VIEWING CHOICES"
+        ),
+        4: " " * 40,
+        5: div_cyan,
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "PEAK-HOUR TELEVISION LINEUP (20:00+):"
+        ),
+    }
+    rr = 8
+    for idx_k, (ch_lbl, p_time, p_title, _) in enumerate(p606_picks):
+        p606_sub1[rr] = format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, f"{ch_lbl}  {p_time}  {p_title[:27]}"[:39]
+        )
+        p606_sub1[rr + 1] = format_coloured_text_row(
+            Ctrl.ALPHA_WHITE if idx_k % 2 == 0 else Ctrl.ALPHA_CYAN,
+            f"  Full schedule & details: page {601 + idx_k}",
+        )
+        rr += 3
+    p606_sub1.update({
+        20: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, f"Now & Next listings (as of {hhmm_now}): 2/2"
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC1 601  BBC2 602  ITV1 603  CH4 604"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "TV GUIDE 600   CH5 605   RADIO 640"
+        ),
+        24: format_fastext_ol24("BBC1", "BBC2", "ITV1", "TV Guide"),
+    })
+
+    p606_sub2: dict[int, str] = {
+        0: format_header_ol0(0x606),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   NOW & NEXT ON TV   2/2"
+        ),
+        3: pad_ol_payload(
+            f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}NOW & NEXT TELEVISION"
+        ),
+        4: " " * 40,
+        5: div_cyan,
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, f"UK BROADCAST WINDOW CHECK ({hhmm_now} UTC):"
+        ),
+    }
+    rr = 8
+    for ch_lbl, cur_t, cur_n, nxt_str in p606_next:
+        p606_sub2[rr] = format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, f"{ch_lbl} NOW  {cur_t}  {cur_n[:23]}"[:39]
+        )
+        p606_sub2[rr + 1] = format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, f"     NEXT {nxt_str[:28]}"[:39]
+        )
+        rr += 3
+    p606_sub2.update({
+        20: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "888 Teletext Subtitles check on P888."
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC1 601  BBC2 602  ITV1 603  CH4 604"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "TV GUIDE 600   CH5 605   RADIO 640"
+        ),
+        24: format_fastext_ol24("BBC1", "BBC2", "ITV1", "TV Guide"),
+    })
+    out["P606.tti"] = build_tti(
+        PageSpec(
+            page_number=0x606,
+            description="TV Pick of the Day and Now and Next",
+            source_path="P606.tti",
+            subpages=[
+                SubpageSpec(
+                    rows=p606_sub1,
+                    fastext=FastextLinks(0x601, 0x602, 0x603, 0x600, 0x8FF, 0x100),
+                    cycle_seconds=16,
+                ),
+                SubpageSpec(
+                    rows=p606_sub2,
+                    fastext=FastextLinks(0x601, 0x602, 0x603, 0x600, 0x8FF, 0x100),
+                    cycle_seconds=16,
+                ),
+            ],
+        )
+    )
 
     # P640 BBC National Radio Highlights
     p640_rows: dict[int, str] = {

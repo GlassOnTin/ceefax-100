@@ -1,8 +1,8 @@
 DE,Football Story 310
 DS,inserter
 SP,P310.tti
-PN,31000
-SC,0000
+PN,31001
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,24 +10,53 @@ OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CIRAOLA WANTS MONTH OFF FOR PLAYERS TO  
-OL,5,CMAXIMISE PERFORMANCE                   
-OL,6,GEuropean governing bodies say players  
-OL,7,Gshould have three consecutive weeks of 
-OL,8,Gprotected off-season rest as part of a 
-OL,9,Gnew deal agreed to improve player      
-OL,10,Gwelfare.                               
-OL,11,                                        
-OL,12,FLiverpool head coach Andoni Iraola says
-OL,13,Fplayers should be given at least one   
-OL,14,Fmonth off in the summer to enable them 
-OL,15,Fto perform at their best.              
-OL,16,                                        
-OL,17,FWorkload in football continues to be a 
-OL,18,Fhot topic, with a growing number of    
-OL,19,Fgames across domestic leagues and on   
-OL,20,Fthe international stage.               
-OL,22,D]CFOOTBALL STORY      NEXT PAGE 303    
+OL,4,CTHE WEIRD AND WONDERFUL PHENOMENON OF  
+OL,5,C'POSITIONLESS' PLAYERS                 
+OL,6,GBBC Sport aims to highlight the weird  
+OL,7,Gand wonderful phenomenon of            
+OL,8,G'positionless' players and the thinking
+OL,9,Gbehind this approach.                  
+OL,10,                                        
+OL,11,FWhen discussing football tactics,      
+OL,12,Fconversations tend to begin at a team's
+OL,13,Fformation.                             
+OL,14,                                        
+OL,15,FBut in the world of coaching, some of  
+OL,16,Fthe smartest minds have often pushed   
+OL,17,Fback on the importance and accuracy of 
+OL,18,Fformations.                            
+OL,19,                                        
+OL,20,FThis is what people mean when they talk
+OL,21,Fabout 'positional play'.               
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 303       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,303,302,316,100,8FF,100
+PN,31002
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: THE WEIRD AND WONDERFUL          
+OL,5,GDuring a match, the shape of a team    
+OL,6,Goften looks very different to how they 
+OL,7,Gline up on paper depending on where the
+OL,8,Gball is, the score, and which side is  
+OL,9,Gattacking or defending.                
+OL,10,                                        
+OL,11,FAnd in recent seasons, this variety has
+OL,12,Fonly increased - making some players'  
+OL,13,Fpositions even harder to define.       
+OL,14,                                        
+OL,15,FFootball now is best understood as a   
+OL,16,Fgame of 11 players doing certain roles 
+OL,17,Firrespective of where it may take them 
+OL,18,Fon a pitch.                            
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 303       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,303,302,316,100,8FF,100

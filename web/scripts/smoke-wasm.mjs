@@ -79,6 +79,24 @@ for (const entry of manifest.pages) {
       assert.equal(frameL1[degOff + 2], 0); // black bg
       engine.setRenderLevel(2);
     }
+
+    if (entry.page === "561") {
+      assert.equal(meta.subpageCount, 6);
+      assert.equal(meta.cycleSeconds, 2);
+    }
+
+    if (entry.page === "568") {
+      const pal = JSON.parse(engine.getPaletteState());
+      assert.equal(pal.clut[17], "#335544");
+      assert.equal(pal.clut[18], "#778866");
+      // Row 6 checkerboard: light square a8 (col 7) bg=18, dark square b8 (col 10) bg=17
+      assert.equal(frame[(6 * 40 + 7) * 8 + 2], 18);
+      assert.equal(frame[(6 * 40 + 10) * 8 + 2], 17);
+      engine.setRenderLevel(1);
+      const frameL1 = engine.renderFrame(sub, "  P568  ", "568", "Sun 06 Dec", "18:55/00", false, false, true, false);
+      assert.equal(frameL1[(6 * 40 + 7) * 8 + 2], 0);
+      engine.setRenderLevel(2);
+    }
   }
 }
 

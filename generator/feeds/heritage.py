@@ -540,124 +540,222 @@ def _build_extra_sport_page(
     )
 
 
-def _build_p404_shipping_forecast() -> str:
-    """Met Office Shipping Forecast across classic sea areas (2 subpages)."""
+_SEA_ZONES: list[tuple[str, str, float, float]] = [
+    ("viking", "VIKING, NORTH UTSIRE, SOUTH UTSIRE", 60.5, 3.0),
+    ("forties", "FORTIES, CROMARTY, FORTH, TYNE", 57.5, 1.0),
+    ("dogger", "DOGGER, FISHER, GERMAN BIGHT", 54.8, 2.5),
+    ("thames", "HUMBER, THAMES, DOVER, WIGHT", 51.2, 1.5),
+    ("portland", "PORTLAND, PLYMOUTH, BISCAY, FITZROY", 49.8, -3.5),
+    ("irish", "SOLE, LUNDY, FASTNET, IRISH SEA", 53.6, -4.6),
+    ("rockall", "SHANNON, ROCKALL, MALIN, HEBRIDES", 57.5, -10.5),
+    ("iceland", "BAILEY, FAIR ISLE, FAEROES, SE ICELAND", 63.0, -14.0),
+]
+
+_FALLBACK_SEA_REPORTS: list[tuple[str, str, str, int, int, float]] = [
+    ("viking", "NW 6 to gale 8. Rough or very rough.", "Wintry showers. Good, occasionally mod", 8, 998, 4.1),
+    ("forties", "Westerly 5 to 7, veering NW 6 later.", "Moderate or rough. Squally showers.", 7, 1003, 2.8),
+    ("dogger", "SW 5 or 6, becoming cyclonic 4 or 5.", "Moderate. Rain then fair. Good.", 6, 1008, 1.9),
+    ("thames", "Westerly 4 or 5, backing SW 5 later.", "Slight or moderate. Mainly fair. Good.", 5, 1014, 1.1),
+    ("portland", "SW 5 or 6, occasionally 7 in west.", "Moderate or rough. Occasional drizzle.", 7, 1012, 2.4),
+    ("irish", "West 5 or 6, backing SW 6 or 7 later.", "Rough in west. Passing showers. Good.", 7, 1009, 2.2),
+    ("rockall", "Westerly gale 8, severe gale 9 Rockall", "Very rough or high. Hail squalls. Mod.", 9, 991, 5.8),
+    ("iceland", "Cyclonic 6 to gale 8, N 7 in SE Icelnd", "Rough or very rough. Snow showers.", 8, 976, 5.2),
+]
+
+
+def _beaufort_force(kmh: float) -> int:
+    thresholds = (2, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118)
+    for b, limit in enumerate(thresholds):
+        if kmh < limit:
+            return b
+    return 12
+
+
+def _compass_word(deg: float) -> str:
+    names = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+    return names[int(((deg % 360.0) + 22.5) // 45.0) % 8]
+
+
+def _sea_state_text(wave_m: float) -> str:
+    if wave_m < 0.5:
+        return "Smooth or slight"
+    if wave_m < 1.25:
+        return "Slight or moderate"
+    if wave_m < 2.5:
+        return "Moderate or rough"
+    if wave_m < 4.0:
+        return "Rough or very rough"
+    return "Very rough or high"
+
+
+def _short_sea_state(wave_m: float) -> str:
+    if wave_m < 0.5:
+        return "Smooth"
+    if wave_m < 1.25:
+        return "Slight"
+    if wave_m < 2.5:
+        return "Moderate"
+    if wave_m < 4.0:
+        return "Rough"
+    if wave_m < 6.0:
+        return "Very rough"
+    return "High"
+
+
+def _marine_weather_text(wmo_code: int, force: int) -> str:
+    if wmo_code in (71, 73, 75):
+        return "Snow showers. Mod."
+    if wmo_code in (95, 96, 99) or (wmo_code in (80, 81, 82) and force >= 7):
+        return "Squally showers."
+    if wmo_code in (45, 48):
+        return "Fog patches. Poor."
+    if wmo_code in (51, 53, 55, 61, 63, 65):
+        return "Rain or drizzle."
+    if wmo_code in (80, 81, 82):
+        return "Passing showers."
+    return "Fair. Good vis."
+
+
+def _fetch_live_shipping_reports(*, offline: bool = False) -> list[tuple[str, str, str, int, int, float]]:
+    if offline:
+        return list(_FALLBACK_SEA_REPORTS)
+
+    lats = ",".join(f"{lat:.2f}" for _, _, lat, _ in _SEA_ZONES)
+    lons = ",".join(f"{lon:.2f}" for _, _, _, lon in _SEA_ZONES)
+    f_url = (
+        "https://api.open-meteo.com/v1/forecast"
+        f"?latitude={lats}&longitude={lons}"
+        "&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m,surface_pressure,weather_code"
+        "&timezone=UTC"
+    )
+    m_url = (
+        "https://marine-api.open-meteo.com/v1/marine"
+        f"?latitude={lats}&longitude={lons}"
+        "&current=wave_height"
+    )
+    try:
+        req_f = urllib.request.Request(f_url, headers={"User-Agent": USER_AGENT})
+        req_m = urllib.request.Request(m_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req_f, timeout=8.0) as rf:
+            f_data = json.loads(rf.read().decode("utf-8"))
+        with urllib.request.urlopen(req_m, timeout=8.0) as rm:
+            m_data = json.loads(rm.read().decode("utf-8"))
+        if not isinstance(f_data, list) or len(f_data) != len(_SEA_ZONES):
+            return list(_FALLBACK_SEA_REPORTS)
+        if not isinstance(m_data, list) or len(m_data) != len(_SEA_ZONES):
+            m_data = [{} for _ in _SEA_ZONES]
+
+        out: list[tuple[str, str, str, int, int, float]] = []
+        for (key, _, _, _), fd, md in zip(_SEA_ZONES, f_data, m_data):
+            cur = fd.get("current", {})
+            mcur = md.get("current", {})
+            ws = float(cur.get("wind_speed_10m", 25.0))
+            wg = float(cur.get("wind_gusts_10m", ws + 8.0))
+            wdir = float(cur.get("wind_direction_10m", 225.0))
+            pres = round(float(cur.get("surface_pressure", 1010.0)))
+            wmo = int(cur.get("weather_code", 2))
+            wh = float(mcur.get("wave_height") or 1.5)
+
+            b_min = max(2, _beaufort_force(ws))
+            b_max = max(b_min, min(11, _beaufort_force(wg)))
+            cdir = _compass_word(wdir)
+            if b_max >= 8:
+                wind_line = f"{cdir} {b_min} to gale {b_max}, gusts {round(wg)}km/h."
+            elif b_max > b_min:
+                wind_line = f"{cdir} {b_min} to {b_max}, occ {min(11, b_max + 1)}. {_sea_state_text(wh)}."
+            else:
+                wind_line = f"{cdir} force {b_min}. {_sea_state_text(wh)}."
+            wx_line = f"{_short_sea_state(wh)} ({wh:.1f}m). {_marine_weather_text(wmo, b_max)}"
+            out.append((key, wind_line[:39], wx_line[:39], b_max, pres, wh))
+        return out
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+        return list(_FALLBACK_SEA_REPORTS)
+
+
+def _build_p404_shipping_forecast(*, offline: bool = False) -> str:
+    """Met Office Shipping Forecast across classic sea areas (2 subpages, Open-Meteo live)."""
     div = _div(Ctrl.MOSAIC_CYAN)
     fl = FastextLinks(0x401, 0x402, 0x430, 0x400, 0x8FF, 0x100)
+    reports = _fetch_live_shipping_reports(offline=offline)
+
+    gale_names = [
+        _SEA_ZONES[i][1].split(",")[0].strip()
+        for i, rep in enumerate(reports)
+        if rep[3] >= 8
+    ]
+    if gale_names:
+        warn_line = f"GALE WARNINGS: {' '.join(gale_names[:4])}"[:39]
+        warn_col = Ctrl.ALPHA_RED
+    else:
+        strong = [
+            _SEA_ZONES[i][1].split(",")[0].strip()
+            for i, rep in enumerate(reports)
+            if rep[3] >= 6
+        ]
+        if strong:
+            warn_line = f"STRONG WINDS: {' '.join(strong[:4])}"[:39]
+            warn_col = Ctrl.ALPHA_YELLOW
+        else:
+            warn_line = "NO GALE WARNINGS CURRENTLY IN FORCE"
+            warn_col = Ctrl.ALPHA_GREEN
+
+    min_rep = min(zip(_SEA_ZONES, reports), key=lambda pair: pair[1][4])
+    low_area = min_rep[0][1].split(",")[-1].strip()
+    low_mb = min_rep[1][4]
+    sys_kind = "LOW" if low_mb < 1015 else "HIGH"
+    synopsis = f"GENERAL SYNOPSIS: {sys_kind} {low_area} {low_mb} MB"[:39]
 
     sub1: dict[int, str] = {
         0: format_header_ol0(0x404),
         1: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MET OFFICE   SHIPPING FORECAST  1/2"
         ),
-        2: format_coloured_text_row(
-            Ctrl.ALPHA_RED, "GALE WARNINGS: VIKING FORTIES HEBRIDES"
-        ),
+        2: format_coloured_text_row(warn_col, warn_line),
         3: div,
-        4: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "VIKING, NORTH UTSIRE, SOUTH UTSIRE"
-        ),
-        5: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "NW 6 to gale 8. Rough or very rough."
-        ),
-        6: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Wintry showers. Good, occasionally mod"
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "FORTIES, CROMARTY, FORTH, TYNE"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Westerly 5 to 7, veering NW 6 later."
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Moderate or rough. Squally showers."
-        ),
-        12: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "DOGGER, FISHER, GERMAN BIGHT"
-        ),
-        13: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "SW 5 or 6, becoming cyclonic 4 or 5."
-        ),
-        14: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Moderate. Rain then fair. Good."
-        ),
-        16: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "HUMBER, THAMES, DOVER, WIGHT"
-        ),
-        17: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Westerly 4 or 5, backing SW 5 later."
-        ),
-        18: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Slight or moderate. Mainly fair. Good."
-        ),
-        20: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "Western & Atlantic areas on 2/2."
-        ),
-        22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   SUMMARY 402   TRAVEL 430"
-        ),
-        23: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "ON BEHALF OF MARITIME & COASTGUARD"
-        ),
-        24: format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400"),
     }
+    for idx in range(4):
+        rr = 4 + idx * 4
+        _, title, _, _ = _SEA_ZONES[idx]
+        _, wind_line, wx_line, _, _, _ = reports[idx]
+        sub1[rr] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, title[:39])
+        sub1[rr + 1] = format_coloured_text_row(Ctrl.ALPHA_WHITE, wind_line[:39])
+        sub1[rr + 2] = format_coloured_text_row(Ctrl.ALPHA_CYAN, wx_line[:39])
+    sub1[20] = format_coloured_text_row(
+        Ctrl.ALPHA_YELLOW, "Western & Atlantic areas on 2/2."
+    )
+    sub1[22] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   SUMMARY 402   TRAVEL 430"
+    )
+    sub1[23] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "MARITIME & OPEN-METEO MARINE LIVE"
+    )
+    sub1[24] = format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400")
 
     sub2: dict[int, str] = {
         0: format_header_ol0(0x404),
         1: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "MET OFFICE   SHIPPING FORECAST  2/2"
         ),
-        2: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "GENERAL SYNOPSIS: LOW ICELAND 976 MB"
-        ),
+        2: format_coloured_text_row(Ctrl.ALPHA_CYAN, synopsis),
         3: div,
-        4: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "PORTLAND, PLYMOUTH, BISCAY, FITZROY"
-        ),
-        5: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "SW 5 or 6, occasionally 7 in west."
-        ),
-        6: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Moderate or rough. Occasional drizzle."
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "SOLE, LUNDY, FASTNET, IRISH SEA"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "West 5 or 6, backing SW 6 or 7 later."
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Rough in west. Passing showers. Good."
-        ),
-        12: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "SHANNON, ROCKALL, MALIN, HEBRIDES"
-        ),
-        13: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Westerly gale 8, severe gale 9 Rockall"
-        ),
-        14: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Very rough or high. Hail squalls. Mod."
-        ),
-        16: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "BAILEY, FAIR ISLE, FAEROES, SE ICELAND"
-        ),
-        17: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Cyclonic 6 to gale 8, N 7 in SE Icelnd"
-        ),
-        18: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Rough or very rough. Snow showers."
-        ),
-        20: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "Radio 4 LW 198 kHz: 00:48 & 05:20."
-        ),
-        22: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   SUMMARY 402   RADIO 640"
-        ),
-        23: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "ON BEHALF OF MARITIME & COASTGUARD"
-        ),
-        24: format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400"),
     }
+    for idx in range(4):
+        rr = 4 + idx * 4
+        _, title, _, _ = _SEA_ZONES[4 + idx]
+        _, wind_line, wx_line, _, _, _ = reports[4 + idx]
+        sub2[rr] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, title[:39])
+        sub2[rr + 1] = format_coloured_text_row(Ctrl.ALPHA_WHITE, wind_line[:39])
+        sub2[rr + 2] = format_coloured_text_row(Ctrl.ALPHA_CYAN, wx_line[:39])
+    sub2[20] = format_coloured_text_row(
+        Ctrl.ALPHA_YELLOW, "Radio 4 LW 198 kHz: 00:48 & 05:20."
+    )
+    sub2[22] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "UK MAP 401   SUMMARY 402   RADIO 640"
+    )
+    sub2[23] = format_banner_row(
+        Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "MARITIME & OPEN-METEO MARINE LIVE"
+    )
+    sub2[24] = format_fastext_ol24("UK Map", "Summary", "Travel", "Wthr 400")
 
     return build_tti(
         PageSpec(
@@ -672,8 +770,34 @@ def _build_p404_shipping_forecast() -> str:
     )
 
 
-def _build_p440_flights() -> str:
+def _airport_ops_status(weather_by_city: dict | None, city_key: str, default_status: str) -> str:
+    if not weather_by_city or city_key not in weather_by_city:
+        return default_status
+    cw = weather_by_city[city_key]
+    cond = cw.condition.lower()
+    if "fog" in cond or "mist" in cond:
+        return f"FOG ADV ({cw.temp_c}C)"
+    if "snow" in cond or cw.temp_c <= 1:
+        return f"DE-ICING ({cw.temp_c}C)"
+    if cw.wind_kmh >= 40:
+        return f"GUSTS {cw.wind_kmh}KM/H"
+    if "heavy" in cond or "thunder" in cond:
+        return f"WX DELAY {cw.wind_kmh}K"
+    return f"ON TIME ({cw.temp_c}C {cw.wind_dir})"
+
+
+def _build_p440_flights(weather_by_city: dict | None = None) -> str:
     div = _div(Ctrl.MOSAIC_CYAN)
+    airports = [
+        ("Heathrow T2-T5", "LHR", "london", "ON SCHEDULE"),
+        ("London Gatwick", "LGW", "london", "ON SCHEDULE"),
+        ("Manchester", "MAN", "manchester", "ON SCHEDULE"),
+        ("London Stansted", "STN", "cambridge", "ON SCHEDULE"),
+        ("Edinburgh", "EDI", "edinburgh", "DE-ICING CARE"),
+        ("Glasgow Intl", "GLA", "edinburgh", "ON SCHEDULE"),
+        ("Belfast Intl", "BFS", "belfast", "ON SCHEDULE"),
+        ("Cardiff Wales", "CWL", "cardiff", "ON SCHEDULE"),
+    ]
     rows: dict[int, str] = {
         0: format_header_ol0(0x440),
         1: format_banner_row(
@@ -687,40 +811,30 @@ def _build_p440_flights() -> str:
         6: format_coloured_text_row(
             Ctrl.ALPHA_CYAN, "AIRPORT          CODE  STATUS"
         ),
-        7: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Heathrow T2-T5   LHR   ON SCHEDULE"
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "London Gatwick   LGW   ON SCHEDULE"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Manchester       MAN   ON SCHEDULE"
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "London Stansted  STN   ON SCHEDULE"
-        ),
-        11: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Edinburgh        EDI   DE-ICING CARE"
-        ),
-        12: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Glasgow Intl     GLA   ON SCHEDULE"
-        ),
-        13: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "Belfast Intl     BFS   ON SCHEDULE"
-        ),
-        14: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Cardiff Wales    CWL   ON SCHEDULE"
-        ),
+    }
+    for idx, (name, code, city_key, fallback_st) in enumerate(airports):
+        status = _airport_ops_status(weather_by_city, city_key, fallback_st)
+        col = Ctrl.ALPHA_WHITE if idx % 2 == 0 else Ctrl.ALPHA_CYAN
+        rows[7 + idx] = format_coloured_text_row(
+            col, f"{name:<16s} {code}   {status[:14]}"[:39]
+        )
+
+    if weather_by_city:
+        max_w = max(weather_by_city.values(), key=lambda c: c.wind_kmh)
+        min_p = min(weather_by_city.values(), key=lambda c: c.pressure_hpa)
+        flow_l1 = f"Peak UK wind: {max_w.label} {max_w.wind_kmh}km/h ({max_w.wind_dir})."[:39]
+        flow_l2 = f"Lowest barometer: {min_p.label} {min_p.pressure_hpa}mb."[:39]
+    else:
+        flow_l1 = "North Atlantic tracks & UK terminal"
+        flow_l2 = "control sectors operating normally."
+
+    rows.update({
         16: div,
         17: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "NATS UK AIRSPACE FLOW BULLETIN:"
+            Ctrl.ALPHA_YELLOW, "NATS UK AIRSPACE & RUNWAY WX:"
         ),
-        18: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "North Atlantic tracks & UK terminal"
-        ),
-        19: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "control sectors operating normally."
-        ),
+        18: format_coloured_text_row(Ctrl.ALPHA_WHITE, flow_l1),
+        19: format_coloured_text_row(Ctrl.ALPHA_WHITE, flow_l2),
         22: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "RAIL/ROADS 430  SHIPPING 404  MAP 401"
         ),
@@ -728,7 +842,7 @@ def _build_p440_flights() -> str:
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "PASSENGERS: VERIFY WITH CARRIER DESK"
         ),
         24: format_fastext_ol24("Travel", "Shipping", "UK Map", "Wthr 400"),
-    }
+    })
     return build_tti(
         PageSpec(
             page_number=0x440,
@@ -1156,8 +1270,88 @@ def _build_p700_telesoftware_index() -> str:
     )
 
 
+_BBC_BASIC_II_TOKENS: list[tuple[str, int]] = [
+    ("PRINT", 0xF1),
+    ("SOUND", 0xD4),
+    ("MODE", 0xEB),
+    ("NEXT", 0xED),
+    ("READ", 0xF3),
+    ("DATA", 0xDC),
+    ("THEN", 0x8C),
+    ("CHR$", 0xBD),
+    ("VDU", 0xEF),
+    ("FOR", 0xE3),
+    ("TO", 0xB8),
+    ("IF", 0xE7),
+]
+
+_P701_PROGRAM_LINES: list[tuple[int, str]] = [
+    (10, "MODE 7:VDU 23,1,0;0;0;0;"),
+    (20, "FOR R%=1 TO 2"),
+    (30, 'PRINT CHR$(131);CHR$(141);"BBC ";'),
+    (40, 'PRINT "CEEFAX MODE 7 LIVE"'),
+    (50, "NEXT R%"),
+    (60, "FOR I%=1 TO 4:READ P%"),
+    (70, "SOUND 1,-12,P%,6:NEXT I%"),
+    (80, "DATA 100,120,148,168"),
+]
+
+
+def _encode_bbc_basic_ii(lines: list[tuple[int, str]]) -> bytes:
+    """Encode BBC BASIC II source lines into authentic Acorn 6502 tokenized binary."""
+    buf = bytearray()
+    for line_num, stmt in lines:
+        body = bytearray()
+        i = 0
+        in_quote = False
+        in_data = False
+        while i < len(stmt):
+            ch = stmt[i]
+            if ch == '"':
+                in_quote = not in_quote
+                body.append(ord(ch))
+                i += 1
+                continue
+            if not in_quote and not in_data:
+                matched = False
+                for kw, tok in _BBC_BASIC_II_TOKENS:
+                    if stmt.startswith(kw, i):
+                        # Avoid splitting an identifier like R% or PRINTX
+                        after = i + len(kw)
+                        if after < len(stmt) and stmt[after].isalnum() and kw != "CHR$":
+                            continue
+                        body.append(tok)
+                        i = after
+                        if kw == "DATA":
+                            in_data = True
+                        matched = True
+                        break
+                if matched:
+                    continue
+            body.append(ord(ch))
+            i += 1
+        line_len = 4 + len(body)
+        buf.extend([0x0D, (line_num >> 8) & 0xFF, line_num & 0xFF, line_len])
+        buf.extend(body)
+    buf.extend([0x0D, 0xFF])
+    return bytes(buf)
+
+
+def _ccitt_crc16(data: bytes) -> int:
+    """Compute CCITT-16 (poly 0x1021, init 0x0000) used by Acorn telesoftware blocks."""
+    crc = 0x0000
+    for b in data:
+        crc ^= b << 8
+        for _ in range(8):
+            if crc & 0x8000:
+                crc = ((crc << 1) ^ 0x1021) & 0xFFFF
+            else:
+                crc = (crc << 1) & 0xFFFF
+    return crc
+
+
 def _build_p701_telesoftware_block() -> str:
-    """P701: Subpage 1 = BBC BASIC MODE 7 listing; Subpage 2 = 7-bit |A..|Z frame."""
+    """P701: Subpage 1 = BBC BASIC II listing; Subpage 2 = real tokenized |A..|Z block + CRC."""
     div = _div(Ctrl.MOSAIC_RED)
     fl = FastextLinks(0x700, 0x888, 0x198, 0x100, 0x8FF, 0x100)
 
@@ -1170,14 +1364,12 @@ def _build_p701_telesoftware_block() -> str:
             Ctrl.ALPHA_YELLOW, "PROGRAM: CEEFAX1 (BBC B 32K / MODE 7)"
         ),
         4: div,
-        6: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 10 MODE 7:VDU 23,1,0;0;0;0;"),
-        7: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 20 FOR R%=1 TO 2"),
-        8: format_coloured_text_row(Ctrl.ALPHA_GREEN, ' 30 PRINT CHR$(131);CHR$(141);"BBC ";'),
-        9: format_coloured_text_row(Ctrl.ALPHA_GREEN, ' 40 PRINT "CEEFAX MODE 7 LIVE"'),
-        10: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 50 NEXT R%"),
-        11: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 60 READ P%:IF P%=0 THEN END"),
-        12: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 70 SOUND 1,-12,P%,6:GOTO 60"),
-        13: format_coloured_text_row(Ctrl.ALPHA_GREEN, " 80 DATA 100,120,148,168,0"),
+    }
+    for idx_l, (ln, txt) in enumerate(_P701_PROGRAM_LINES):
+        sub1[6 + idx_l] = format_coloured_text_row(
+            Ctrl.ALPHA_GREEN, f" {ln} {txt}"[:39]
+        )
+    sub1.update({
         15: div,
         16: format_coloured_text_row(
             Ctrl.ALPHA_CYAN, "CHR$(141) triggers SAA5050 double"
@@ -1186,7 +1378,7 @@ def _build_p701_telesoftware_block() -> str:
             Ctrl.ALPHA_CYAN, "height on Acorn's IC15 video ULA/ROM."
         ),
         19: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "Raw 7-bit |A telesoftware block: 2/2."
+            Ctrl.ALPHA_YELLOW, "Tokenized |A block + CRC-16 on 2/2."
         ),
         22: format_banner_row(
             Ctrl.ALPHA_RED, Ctrl.ALPHA_YELLOW, "INDEX 700   8085 LAB 888   TEST 198"
@@ -1195,7 +1387,13 @@ def _build_p701_telesoftware_block() -> str:
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "ACORN ANFS / ATS TELESOFTWARE FORMAT"
         ),
         24: format_fastext_ol24("Index700", "8085 Lab", "Test 198", "Main Idx"),
-    }
+    })
+
+    tokenized = _encode_bbc_basic_ii(_P701_PROGRAM_LINES)
+    crc_hex = f"{_ccitt_crc16(tokenized):04X}"
+    hex_str = tokenized.hex().upper()
+    # Chunk all bytes at 36 hex chars/row (<=39 cols with colour byte, <=10 rows max)
+    hex_chunks = [hex_str[i : i + 36] for i in range(0, len(hex_str), 36)]
 
     sub2: dict[int, str] = {
         0: format_header_ol0(0x701, service="CEEFAX 2"),
@@ -1203,50 +1401,29 @@ def _build_p701_telesoftware_block() -> str:
             Ctrl.ALPHA_RED, Ctrl.ALPHA_YELLOW, "TELESOFTWARE 701  DATA BLOCK 01  2/2"
         ),
         2: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, " protocol:BBC-TS-1983  file:CEEFAX1"
+            Ctrl.ALPHA_CYAN, f" protocol:BBC-TS-1983  bytes:{len(tokenized)}"
         ),
         4: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "|ACEEFAX1|01|01|L0800|E0800|"
+            Ctrl.ALPHA_WHITE, "|ACEEFAX1|01|01|L0E00|E0E00|"
         ),
-        5: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "0D000A1D873A9720312C303B303B303B0D"
-        ),
-        6: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "001412E35225FD31B8320D001E1FF18428"
-        ),
-        7: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "313331293B8428313431293B2242424320"
-        ),
-        8: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "223B0D002821F122434545464158204D4F"
-        ),
-        9: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "44452037204C495645220D00320AED5225"
-        ),
-        10: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "0D003C14E350253AE750253D308B800D00"
-        ),
-        11: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "4618D4312C2D31322C50252C363AE53630"
-        ),
-        12: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "0D005016DC3130302C3132302C3134382C"
-        ),
-        13: format_coloured_text_row(
-            Ctrl.ALPHA_GREEN, "3136382C300DFFFF"
-        ),
-        14: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "|Z|CRC=4A9C|EOF|"
-        ),
+    }
+    rr = 5
+    for chunk in hex_chunks[:10]:
+        sub2[rr] = format_coloured_text_row(Ctrl.ALPHA_GREEN, chunk)
+        rr += 1
+    sub2[rr] = format_coloured_text_row(
+        Ctrl.ALPHA_WHITE, f"|Z|CRC={crc_hex}|EOF|"
+    )
+    sub2.update({
         16: div,
         17: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "Each broadcast block carries a 16-bit"
+            Ctrl.ALPHA_YELLOW, "6502 BBC BASIC II tokenized bytecode"
         ),
         18: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "cyclic redundancy check (|Z|CRC=4A9C)."
+            Ctrl.ALPHA_YELLOW, f"with CCITT-16 checksum (|Z|CRC={crc_hex})."
         ),
         20: format_coloured_text_row(
-            Ctrl.ALPHA_CYAN, "Human-readable BASIC listing on 1/2."
+            Ctrl.ALPHA_CYAN, "Source listing 1/2 - save via viewer."
         ),
         22: format_banner_row(
             Ctrl.ALPHA_RED, Ctrl.ALPHA_YELLOW, "INDEX 700   8085 LAB 888   TEST 198"
@@ -1255,7 +1432,7 @@ def _build_p701_telesoftware_block() -> str:
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "ACORN ANFS / ATS TELESOFTWARE FORMAT"
         ),
         24: format_fastext_ol24("Index700", "8085 Lab", "Test 198", "Main Idx"),
-    }
+    })
 
     return build_tti(
         PageSpec(
@@ -1270,7 +1447,9 @@ def _build_p701_telesoftware_block() -> str:
     )
 
 
-def build_heritage_pages(*, offline: bool = False) -> dict[str, str]:
+def build_heritage_pages(
+    *, offline: bool = False, weather_by_city: dict | None = None
+) -> dict[str, str]:
     """Build all historic sections across Magazines 1, 2, 3, 4, 6, and 7."""
     return {
         "P190.tti": _build_p190_almanac(offline=offline),
@@ -1285,8 +1464,8 @@ def build_heritage_pages(*, offline: bool = False) -> dict[str, str]:
         "P370.tti": _build_extra_sport_page(
             370, "RUGBY UNION", BBC_RUGBY_RSS, FALLBACK_RUGBY, 0x660, offline=offline
         ),
-        "P404.tti": _build_p404_shipping_forecast(),
-        "P440.tti": _build_p440_flights(),
+        "P404.tti": _build_p404_shipping_forecast(offline=offline),
+        "P440.tti": _build_p440_flights(weather_by_city=weather_by_city),
         "P605.tti": _build_p605_channel5(offline=offline),
         "P650.tti": _build_p650_community(),
         "P660.tti": _build_p660_racing(),

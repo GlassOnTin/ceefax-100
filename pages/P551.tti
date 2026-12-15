@@ -1,0 +1,32 @@
+DE,Horoscope Zodiac Sign Directory
+DS,inserter
+SP,P551.tti
+PN,55100
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P551  CEEFAX 1 551 Sun 06 DecC16:05/42
+OL,1,E]CCEEFAX STARGAZER   SIGN DIRECTORY 551
+OL,3,CMZODIAC 12-SIGN DIRECTORY              
+OL,4,                                        
+OL,5,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,FSUB SIGN        DATES            PICK  
+OL,7,G 1  ARIES       Mar 21 - Apr 20  101   
+OL,8,F 2  TAURUS      Apr 21 - May 21  401   
+OL,9,G 3  GEMINI      May 22 - Jun 21  888   
+OL,10,F 4  CANCER      Jun 22 - Jul 23  302   
+OL,11,G 5  LEO         Jul 24 - Aug 23  316   
+OL,12,F 6  VIRGO       Aug 24 - Sep 23  102   
+OL,13,G 7  LIBRA       Sep 24 - Oct 23  402   
+OL,14,F 8  SCORPIO     Oct 24 - Nov 22  339   
+OL,15,G 9  SAGITTARIUS Nov 23 - Dec 21  324   
+OL,16,F10  CAPRICORN   Dec 22 - Jan 20  105   
+OL,17,G11  AQUARIUS    Jan 21 - Feb 19  888   
+OL,18,F12  PISCES      Feb 20 - Mar 20  100   
+OL,19,UZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,20,CDial 550 & click any Sign pill to jump!
+OL,22,E]CSTARS 550   LOTTERY 555   RECIPES 558
+OL,23,E]GENTERTAINMENT 500   HOROSCOPES 550   
+OL,24,AStars550BLottery  CEnt 500  FMain Index
+FL,550,555,500,100,8FF,100
