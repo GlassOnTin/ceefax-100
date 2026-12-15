@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 
-from generator.sub_editor import call_gemini_json, to_ceefax_ascii
+from generator.sub_editor import call_llm_json, to_ceefax_ascii
 from generator.tti_builder import (
     Ctrl,
     FastextLinks,
@@ -87,7 +87,7 @@ def generate_daily_horoscope_entries(
             "(Aries through Pisces). Each prediction must be 2 dry, charming "
             "sentences (120-200 chars total), plain ASCII, zero emojis."
         )
-        res = call_gemini_json(prompt, schema)
+        res = call_llm_json(prompt, schema)
         if res and isinstance(res.get("predictions"), list) and len(res["predictions"]) == 12:
             by_sign = {
                 to_ceefax_ascii(x.get("sign", "")).upper(): to_ceefax_ascii(x.get("prediction", ""))

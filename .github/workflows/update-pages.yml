@@ -34,6 +34,8 @@ jobs:
       - name: Regenerate /pages carousel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
         run: |
           python -m generator.broadcast
           pytest generator/tests/test_tti_builder.py -v

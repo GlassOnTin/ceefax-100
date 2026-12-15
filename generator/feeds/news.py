@@ -7,7 +7,7 @@ from typing import Any, Sequence
 
 from generator.sub_editor import (
     WireArticle,
-    call_gemini_json,
+    call_llm_json,
     compress_headline_35,
     fetch_bbc_rss_articles,
     full_headline,
@@ -358,7 +358,7 @@ def fetch_news_bundle(
                 for i, s in enumerate(uk[:6])
             )
         )
-        uk = apply_lead_story_rewrites(uk, call_gemini_json(prompt, schema))
+        uk = apply_lead_story_rewrites(uk, call_llm_json(prompt, schema))
 
     return {
         "uk": uk,

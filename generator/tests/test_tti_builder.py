@@ -936,3 +936,72 @@ class TestEnhancementsGroups1To4:
         assert f"|Z|CRC={crc_hex}|EOF|" in p701_txt
         parsed = parse_and_validate_tti(p701_txt)
         assert len(parsed.subpages) == 2
+
+    def test_grok_structured_output_dispatch(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from unittest.mock import patch
+        from generator.feeds.horoscopes import ZODIAC_SIGNS, build_horoscope_pages
+        from generator.sub_editor import _to_openai_json_schema
+
+        sample = {
+            "type": "OBJECT",
+            "properties": {
+                "predictions": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {"sign": {"type": "STRING"}},
+                        "required": ["sign"],
+                    },
+                }
+            },
+            "required": ["predictions"],
+        }
+        converted = _to_openai_json_schema(sample)
+        assert converted["type"] == "object"
+        assert converted["additionalProperties"] is False
+        assert converted["properties"]["predictions"]["items"]["type"] == "object"
+
+        monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+        monkeypatch.delenv("XAI_API_KEY", raising=False)
+        monkeypatch.setenv("GROK_API_KEY", "xai-test-key")
+        monkeypatch.setenv("CEEFAX_LLM_PROVIDER", "auto")
+
+        mock_reply = {
+            "predictions": [
+                {
+                    "sign": sign,
+                    "prediction": f"{sign.title()} readers should check tea stocks and tidy the radio shack.",
+                }
+                for sign, _, _ in ZODIAC_SIGNS
+            ]
+        }
+
+        class _FakeResp:
+            def __init__(self, body: bytes) -> None:
+                self._body = body
+
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+            def read(self) -> bytes:
+                return self._body
+
+        captured_auth: list[str] = []
+
+        def fake_urlopen(req: object, timeout: float = 20.0) -> _FakeResp:
+            captured_auth.append(getattr(req, "headers", {}).get("Authorization", ""))
+            payload = json.dumps(
+                {"choices": [{"message": {"content": json.dumps(mock_reply)}}]}
+            ).encode("utf-8")
+            return _FakeResp(payload)
+
+        with patch("generator.sub_editor.urllib.request.urlopen", side_effect=fake_urlopen):
+            pages = build_horoscope_pages(use_llm=True)
+
+        assert captured_auth == ["Bearer xai-test-key"]
+        p550 = parse_and_validate_tti(pages["P550.tti"], source_name="P550.tti")
+        assert len(p550.subpages) == 12
+        assert "tea stocks" in render_row_preview(p550.subpages[0].rows[8])

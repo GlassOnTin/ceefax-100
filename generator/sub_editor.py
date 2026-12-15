@@ -1,9 +1,9 @@
 """Ceefax wire-service sub-editor, RSS reader, and BBC article paragraph extractor.
 
-Calls `gemini-3.5-flash-lite` with JSON Schema structured output when
-`GEMINI_API_KEY` is present in the environment, and extracts full multi-paragraph
-article copy directly from BBC RSS item links concurrently when running without
-an API key.
+Supports xAI Grok (`XAI_API_KEY` / `GROK_API_KEY`, default `grok-4-1-fast-non-reasoning`)
+and Google Gemini (`GEMINI_API_KEY`, default `gemini-3.5-flash-lite`) with strict JSON
+Schema structured outputs, falling back to direct concurrent BBC article extraction
+and deterministic generators when no API key is configured.
 """
 
 from __future__ import annotations
@@ -24,6 +24,9 @@ import xml.etree.ElementTree as ET
 from generator.tti_builder import sanitize_teletext_text, wrap_ceefax_text
 
 GEMINI_MODEL = os.environ.get("CEEFAX_GEMINI_MODEL", "gemini-3.5-flash-lite")
+GROK_MODEL = os.environ.get("CEEFAX_GROK_MODEL", "").strip()
+_GROK_DEFAULT_MODELS = ("grok-4-1-fast-non-reasoning", "grok-4-1-fast", "grok-3-mini")
+XAI_CHAT_URL = "https://api.x.ai/v1/chat/completions"
 
 # A story page packs whole paragraphs into rows 4..21 (17 x 39 cells), so the
 # sub-editor is asked for enough copy to fill it rather than 3 short paragraphs.
@@ -59,8 +62,100 @@ class WireArticle:
         return self.headline or self.headline_35
 
 
+def _get_grok_key() -> str:
+    return (
+        os.environ.get("XAI_API_KEY", "").strip()
+        or os.environ.get("GROK_API_KEY", "").strip()
+    )
+
+
 def has_gemini_key() -> bool:
     return bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+
+def has_grok_key() -> bool:
+    return bool(_get_grok_key())
+
+
+def has_llm_key() -> bool:
+    return has_grok_key() or has_gemini_key()
+
+
+def _to_openai_json_schema(node: Any) -> Any:
+    """Convert Gemini-style uppercase JSON schema nodes into OpenAI/xAI Draft-07 schema."""
+    if not isinstance(node, dict):
+        return node
+    out: dict[str, Any] = {}
+    for k, v in node.items():
+        if k == "type" and isinstance(v, str):
+            out[k] = v.lower()
+        elif k == "properties" and isinstance(v, dict):
+            out[k] = {pk: _to_openai_json_schema(pv) for pk, pv in v.items()}
+        elif k == "items":
+            out[k] = _to_openai_json_schema(v)
+        else:
+            out[k] = v
+    if out.get("type") == "object":
+        out.setdefault("additionalProperties", False)
+    return out
+
+
+def call_grok_json(
+    prompt: str,
+    response_schema: dict[str, Any],
+    *,
+    timeout_sec: float = 20.0,
+) -> dict[str, Any] | None:
+    """Request structured JSON from xAI Grok; returns None if unconfigured or on HTTP error."""
+    api_key = _get_grok_key()
+    if not api_key:
+        return None
+
+    models = (GROK_MODEL,) if GROK_MODEL else _GROK_DEFAULT_MODELS
+    oa_schema = _to_openai_json_schema(response_schema)
+
+    for model_id in models:
+        body = {
+            "model": model_id,
+            "temperature": 0.3,
+            "messages": [
+                {"role": "system", "content": CEEFAX_SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "ceefax_output",
+                    "strict": True,
+                    "schema": oa_schema,
+                },
+            },
+        }
+        req = urllib.request.Request(
+            XAI_CHAT_URL,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            choices = payload.get("choices") or []
+            if choices:
+                content = (choices[0].get("message") or {}).get("content", "")
+                if content:
+                    return json.loads(content)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                return None
+            continue
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, TypeError):
+            continue
+    return None
 
 
 def call_gemini_json(
@@ -108,6 +203,40 @@ def call_gemini_json(
                 return json.loads(part["text"])
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
         return None
+    return None
+
+
+def call_llm_json(
+    prompt: str,
+    response_schema: dict[str, Any],
+    *,
+    use_search_grounding: bool = False,
+    timeout_sec: float = 20.0,
+) -> dict[str, Any] | None:
+    """Call the configured structured-output LLM provider (xAI Grok or Google Gemini)."""
+    pref = os.environ.get("CEEFAX_LLM_PROVIDER", "auto").strip().lower()
+    if pref == "gemini":
+        return call_gemini_json(
+            prompt,
+            response_schema,
+            use_search_grounding=use_search_grounding,
+            timeout_sec=timeout_sec,
+        )
+    if pref == "grok":
+        return call_grok_json(prompt, response_schema, timeout_sec=timeout_sec)
+
+    # Auto: try Grok first when XAI/GROK key is configured, else Gemini (with backup fallback)
+    if has_grok_key():
+        res = call_grok_json(prompt, response_schema, timeout_sec=timeout_sec)
+        if res is not None:
+            return res
+    if has_gemini_key():
+        return call_gemini_json(
+            prompt,
+            response_schema,
+            use_search_grounding=use_search_grounding,
+            timeout_sec=timeout_sec,
+        )
     return None
 
 
