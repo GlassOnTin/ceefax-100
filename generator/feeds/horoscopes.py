@@ -84,8 +84,9 @@ def generate_daily_horoscope_entries(
         }
         prompt = (
             f"Write 12 brief 1980s BBC Ceefax daily horoscopes for {label} "
-            "(Aries through Pisces). Each prediction must be 2 dry, charming "
-            "sentences (120-200 chars total), plain ASCII, zero emojis."
+            "(ARIES through PISCES). Return JSON field `sign` in UPPERCASE and "
+            "`prediction` as two complete normal sentence-case English sentences "
+            "(120-185 characters total per sign, plain ASCII, zero emojis)."
         )
         res = call_llm_json(prompt, schema)
         if res and isinstance(res.get("predictions"), list) and len(res["predictions"]) == 12:

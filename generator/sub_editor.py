@@ -35,8 +35,9 @@ CEEFAX_SYSTEM_PROMPT = (
     "Write crisp, dry, factual wire-service British English. "
     "Rules: a story fills one 40x25 screen, so write as many short paragraphs "
     "as will fit (roughly 5-7, each 1-3 sentences and 35-200 characters); "
-    "headlines ALL CAPS up to 110 characters; zero emojis, zero Markdown, "
-    "zero bullet points, zero exclamation marks; "
+    "headlines are ALL CAPS up to 110 characters, while all body paragraphs and "
+    "horoscope predictions MUST be normal mixed sentence case (never ALL CAPS); "
+    "zero emojis, zero Markdown, zero bullet points, zero exclamation marks; "
     "use £ for pounds and numerals for figures."
 )
 
