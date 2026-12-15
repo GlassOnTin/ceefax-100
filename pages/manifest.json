@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-14T10:54:17Z",
+  "generated_at": "2026-12-15T08:06:43Z",
   "page_count": 91,
   "pages": [
     {
@@ -955,7 +955,7 @@
       "page": "601",
       "file": "P601.tti",
       "description": "BBC One Listings",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "601",
         "602",

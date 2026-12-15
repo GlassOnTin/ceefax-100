@@ -18,11 +18,11 @@ OL,8,F 2 Man City      15  8  4  3  30 20  28
 OL,9,G 3 Brighton      15  8  3  4  28 11  27
 OL,10,F 4 Liverpool     15  7  5  3  21 15  26
 OL,11,G 5 Brentford     15  6  7  2  28 13  25
-OL,12,F 6 Leeds         15  6  6  3  19 12  24
-OL,13,G 7 Chelsea       15  7  2  6  30 27  23
-OL,14,F 8 Aston Villa   15  5  7  3  27 23  22
-OL,15,G 9 Newcastle     15  6  4  5  21 20  22
-OL,16,F10 Bournemouth   15  6  4  5  21 21  22
+OL,12,F 6 Hull          15  6  6  3  21 14  24
+OL,13,G 7 Leeds         15  6  6  3  19 12  24
+OL,14,F 8 Chelsea       15  7  2  6  30 27  23
+OL,15,G 9 Aston Villa   15  5  7  3  27 23  22
+OL,16,F10 Newcastle     15  6  4  5  21 20  22
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
@@ -40,8 +40,8 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CPREMIER LEAGUE (11-20)            2/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G11 Hull          14  5  6  3  19 14  21
-OL,8,F12 Spurs         14  5  5  4  16 13  20
+OL,7,G11 Bournemouth   15  6  4  5  21 21  22
+OL,8,F12 Spurs         15  5  5  5  16 15  20
 OL,9,G13 Everton       15  4  6  5  17 21  18
 OL,10,F14 Nottm Forest  15  3  6  6  15 20  15
 OL,11,G15 Coventry      15  5  0 10  16 33  15
