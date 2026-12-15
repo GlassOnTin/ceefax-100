@@ -1,7 +1,8 @@
 /**
  * Progressive-enhancement client-side live layer:
- * 1. Zero-key CORS live UK weather (Open-Meteo) & live UK football scoreboard (ESPN)
- *    refreshed automatically on startup and compiled into `.tti` via Rust/WASM.
+ * 1. Zero-key CORS live UK weather (Open-Meteo), live UK football scoreboard (ESPN)
+ *    and ECB sterling FX (Frankfurter), refreshed automatically on startup and
+ *    compiled into `.tti` via Rust/WASM.
  * 2. Feature-detected Chrome Built-in AI (`LanguageModel` / Gemini Nano) with strict
  *    JSON Schema `responseConstraint` -> WASM `.tti` compiler (zero cloud API keys).
  */
@@ -266,49 +267,11 @@ export async function fetchLiveGbpFxJson(): Promise<string | null> {
 }
 
 /**
- * Fetch live BBC UK News RSS headlines in-browser via CORS (`api.rss2json.com`)
- * so lead news stories (`P104`..`P107`) stay fresh even between 15-min Actions runs.
+ * News pages are rebuilt in the browser by `liveWire.ts`, not from the RSS summary
+ * alone: BBC News RSS is not CORS-readable, so a summary-only refresh would replace a
+ * full multi-paragraph `.tti` story with one sentence. The feeds synced here
+ * (weather, scores, FX) have CORS APIs that carry full data.
  */
-export async function fetchLiveBbcNewsPayloads(): Promise<
-  Array<{ pageHex: string; json: string }>
-> {
-  const url =
-    "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fnews%2Fuk%2Frss.xml";
-  const resp = await fetch(url, { cache: "no-store" });
-  if (!resp.ok) return [];
-  const data = (await resp.json()) as {
-    status?: string;
-    items?: Array<{ title?: string; description?: string }>;
-  };
-  if (data.status !== "ok" || !Array.isArray(data.items)) return [];
-
-  const out: Array<{ pageHex: string; json: string }> = [];
-  const valid = data.items
-    .filter((it) => it.title && it.description && !it.title.toUpperCase().startsWith("WATCH:"))
-    .slice(0, 4);
-
-  valid.forEach((item, idx) => {
-    const pDec = 104 + idx;
-    const pHexNum = parseInt(String(pDec), 16);
-    const nextHexNum = parseInt(String(104 + ((idx + 1) % 11)), 16);
-    const rawDesc = (item.description || "").replace(/<[^>]+>/g, " ").trim();
-    out.push({
-      pageHex: String(pDec),
-      json: JSON.stringify({
-        page_number: pHexNum,
-        category: "BBC LIVE WIRE",
-        headline: (item.title || "UK NEWS").slice(0, 35),
-        paragraphs: [
-          rawDesc.slice(0, 140),
-          "Updated live in your browser from the BBC UK News RSS feed.",
-        ],
-        fastext: [nextHexNum, 0x101, 0x103, 0x100],
-      }),
-    });
-  });
-
-  return out;
-}
 
 const NEWS_JSON_SCHEMA: Record<string, unknown> = {
   type: "object",
@@ -316,12 +279,12 @@ const NEWS_JSON_SCHEMA: Record<string, unknown> = {
   required: ["category", "headline", "paragraphs"],
   properties: {
     category: { type: "string", maxLength: 16 },
-    headline: { type: "string", maxLength: 35 },
+    headline: { type: "string", maxLength: 110 },
     paragraphs: {
       type: "array",
       minItems: 2,
-      maxItems: 3,
-      items: { type: "string", maxLength: 110 },
+      maxItems: 7,
+      items: { type: "string", maxLength: 200 },
     },
   },
 };
@@ -378,7 +341,7 @@ export async function composeLocalAiNewsJson(
   const session = await createNanoSession(onProgress);
   try {
     const out = await session.prompt(
-      `Sub-edit this note into a BBC Ceefax story (ALL-CAPS headline <=35 chars, 2-3 short paragraphs): ${rawNote}`,
+      `Sub-edit this note into a BBC Ceefax story for one screen (ALL-CAPS headline up to 110 characters that states the full story, then 5-7 short paragraphs of 35-200 characters each): ${rawNote}`,
       { responseConstraint: NEWS_JSON_SCHEMA },
     );
     const parsed = JSON.parse(out) as {

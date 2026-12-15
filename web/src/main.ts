@@ -5,7 +5,8 @@
  * (`CeefaxEngine`) to:
  * - 4:3 CRT SAA5050 / Hi-Text 32-colour CLUT canvas + BBC1 In-Vision Studio Clock (`MIX`)
  * - Multi-channel tuner (`CH1` local WASM carousel + `CH2..CH5` live WebSocket VBI streams)
- * - Automatic browser CORS live sync (BBC UK News RSS, Open-Meteo Weather, ESPN Scores, ECB FX)
+ * - Live Wire: the news magazine rebuilt in the browser from the BBC's current RSS feeds
+ * - Automatic browser CORS live sync (Open-Meteo Weather, ESPN Scores, ECB FX)
  * - Optional Chrome Built-in AI (`LanguageModel` / Gemini Nano) on-device sub-editor
  */
 
@@ -16,6 +17,7 @@ import initWasm, {
   compileLiveNewsTti,
   compileLiveScoresTti,
   compileLiveWeatherTti,
+  patchTtiRows,
 } from "./wasm-pkg/ceefax_wasm_core.js";
 import { AudioSynth } from "./audioSynth";
 import { CarouselController, parsePageFromHash } from "./carousel";
@@ -23,11 +25,11 @@ import {
   composeLocalAiHoroscopesJson,
   composeLocalAiNewsJson,
   detectChromeLocalAi,
-  fetchLiveBbcNewsPayloads,
   fetchLiveEspnScoresJson,
   fetchLiveGbpFxJson,
   fetchLiveUkWeatherJson,
 } from "./chromeLiveAi";
+import { customRelay, flattenPatches, runLiveWire, type LiveWireReport } from "./liveWire";
 import { CrtRenderer, PaletteState } from "./crtRenderer";
 import { bindRemoteControls, RemoteAction } from "./remoteControl";
 import { TV_CHANNELS, WebSocketTeletextTuner } from "./wsStreamClient";
@@ -96,6 +98,8 @@ async function bootstrap(): Promise<void> {
   const aiBadge = el<HTMLSpanElement>("ai-availability-badge");
   const liveStatus = el<HTMLSpanElement>("live-status-msg");
   const btnRefreshWeather = el<HTMLButtonElement>("btn-refresh-weather");
+  const chkLiveWireRelays = el<HTMLInputElement>("chk-livewire-relays");
+  const liveNewsMsg = el<HTMLSpanElement>("live-news-msg");
   const btnRegenHoroscopes = el<HTMLButtonElement>("btn-regen-horoscopes");
   const liveComposeBox = el<HTMLDivElement>("live-compose-box");
   const inputCustomHeadline = el<HTMLInputElement>("input-custom-headline");
@@ -442,9 +446,11 @@ async function bootstrap(): Promise<void> {
     audio.playBeep(1318.5, 0.03);
   });
 
-  // Zero-lag browser CORS sync across BBC UK News RSS, Open-Meteo, ESPN Scores, & ECB FX!
+  // Live sync for the feeds a browser can read: the news magazine from the BBC's
+  // RSS feeds, Open-Meteo weather, ESPN scores and ECB FX.
   async function autoSyncLiveCorsFeeds(): Promise<void> {
     const tasks: Array<Promise<void>> = [
+      refreshLiveNews(),
       (async () => {
         const p401Tpl = carousel.getPageTti("401");
         if (!p401Tpl) return;
@@ -470,18 +476,68 @@ async function bootstrap(): Promise<void> {
           mountPageIntoWasm("220");
         }
       })(),
-      (async () => {
-        const stories = await fetchLiveBbcNewsPayloads();
-        for (const st of stories) {
-          carousel.upsertPageTti(st.pageHex, compileLiveNewsTti(st.json));
-          if (!isWebSocketChannel() && carousel.getActivePage() === st.pageHex) {
-            mountPageIntoWasm(st.pageHex);
-          }
-        }
-      })(),
     ];
     await Promise.allSettled(tasks);
   }
+
+  const RELAY_SETTING = "ceefax.live-wire.relays";
+
+  function relaysAllowed(): boolean {
+    try {
+      return window.localStorage.getItem(RELAY_SETTING) !== "0";
+    } catch {
+      return true;
+    }
+  }
+
+  function describeLiveWire(report: LiveWireReport): string {
+    if (!report.feedItems) {
+      return "Live news: the BBC feed relay did not answer, so the broadcast pages stay.";
+    }
+    const parts = [
+      `${report.feedItems} stories in the live feeds`,
+      `${report.keptFromBroadcast} kept in full from the broadcast`,
+      `${report.refetchedInFull} refetched in full`,
+      `${report.refetchedAsSummary} printed from the RSS summary`,
+      `${report.updatedPages.length} pages rebuilt`,
+    ];
+    let text = `Live news: ${parts.join(", ")}.`;
+    if (report.errors.length) {
+      text += ` ${report.errors.join("; ")}.`;
+    }
+    return text;
+  }
+
+  /** Rebuild the news magazine in the browser from the BBC's current RSS feeds. */
+  async function refreshLiveNews(): Promise<void> {
+    if (isWebSocketChannel()) return;
+    liveNewsMsg.textContent = "Live news: reading the BBC feeds...";
+    const ownRelay = customRelay(new URLSearchParams(window.location.search).get("relay") ?? "");
+    const report = await runLiveWire(
+      {
+        getPage: (pageCode) => carousel.getPageTti(pageCode),
+        putPage: (pageCode, tti) => {
+          carousel.upsertPageTti(pageCode, tti);
+          if (carousel.getActivePage() === pageCode) {
+            mountPageIntoWasm(pageCode);
+          }
+        },
+        patchRows: (tti, subpageIndex, patches) =>
+          patchTtiRows(tti, subpageIndex, flattenPatches(patches)),
+      },
+      { allowRelays: chkLiveWireRelays.checked, relays: ownRelay ? [ownRelay] : undefined },
+    );
+    liveNewsMsg.textContent = describeLiveWire(report);
+  }
+
+  chkLiveWireRelays.checked = relaysAllowed();
+  chkLiveWireRelays.addEventListener("change", () => {
+    try {
+      window.localStorage.setItem(RELAY_SETTING, chkLiveWireRelays.checked ? "1" : "0");
+    } catch {
+      // the choice still applies for this visit when storage is blocked
+    }
+  });
 
   window.setTimeout(() => {
     void autoSyncLiveCorsFeeds();
@@ -498,19 +554,19 @@ async function bootstrap(): Promise<void> {
       btnRegenHoroscopes.hidden = false;
       liveComposeBox.hidden = false;
     } else {
-      aiBadge.textContent = `${carousel.getPageCount()} pages + Live BBC/Weather/Scores/FX`;
+      aiBadge.textContent = `${carousel.getPageCount()} pages + Live News/Weather/Scores/FX`;
     }
   })();
 
   btnRefreshWeather.addEventListener("click", async () => {
     btnRefreshWeather.disabled = true;
-    liveStatus.textContent = "Syncing live BBC RSS, UK Weather, Scores & FX...";
+    liveStatus.textContent = "Syncing live news, UK Weather, Scores & FX...";
     try {
       await autoSyncLiveCorsFeeds();
       if (!isWebSocketChannel()) {
         carousel.startHunt("401", 260);
       }
-      liveStatus.textContent = "Synced live BBC News, P401 Weather, P316 Scores & P220 FX.";
+      liveStatus.textContent = "Synced live P401 Weather, P316 Scores & P220 FX.";
       audio.playBeep(1567.98, 0.05);
     } catch (err) {
       liveStatus.textContent = `Refresh failed: ${(err as Error).message}`;

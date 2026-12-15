@@ -1,7 +1,7 @@
 """Broadcast pipeline orchestrator: regenerates `/pages/*.tti` and `manifest.json`.
 
-Generates the full ~50-page BBC Ceefax magazine lineup (100-888) with zero dead
-directory links.
+Generates the full BBC Ceefax magazine lineup (100-888) plus the other-channel
+teletext tribute pages (571-588), with zero dead directory links.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from generator.feeds.heritage import build_heritage_pages
 from generator.feeds.horoscopes import build_horoscope_pages
 from generator.feeds.listings import build_travel_ent_tv_pages
 from generator.feeds.news import build_news_pages, fetch_news_bundle
+from generator.feeds.other_channels import build_other_channel_pages
 from generator.feeds.weather import build_weather_pages, fetch_uk_weather
 from generator.sub_editor import WireArticle
 from generator.tti_builder import (
@@ -70,7 +71,7 @@ def _build_p100_carousel(p100_template: str, top_stories: list[WireArticle]) -> 
         17: pair("ENTERTAINMENT", "500", "TOP 40 CHARTS", "528"),
         18: pair("QUIZ GAME", "540", "JOKES & PUNS", "546"),
         19: pair("HOROSCOPES", "550", "ART GALLERY", "560"),
-        20: pair("CHESS", "568", "TV LISTINGS", "600"),
+        20: pair("OTHER CHANNELS", "571", "TV LISTINGS", "600"),
         21: pair("TELESOFTWARE", "700", "8085 TRIBUTE", "888"),
     }
 
@@ -178,6 +179,7 @@ def _build_p199_az_index() -> str:
         14: pair("LETTERS", "506", "POLITICS", "118"),
         15: pair("LIVE SCORES", "316", "POOLS COUPON", "339"),
         16: pair("LOTTERY", "555", "PREMIER TABLE", "324"),
+        17: pair("ITV/C4 TEXT", "571", "PIXEL PRESS", "586"),
         19: divider,
         22: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "SUBPAGE 3/3 FOR Q-Z DIRECTORY"
@@ -206,6 +208,7 @@ def _build_p199_az_index() -> str:
         14: pair("SCOTLAND NEWS", "160", "WEATHER MAP", "401"),
         15: pair("SHIPPING FCST", "404", "WORLD NEWS", "115"),
         16: pair("SPORT INDEX", "300", "YOUTH NEWS", "570"),
+        17: pair("SOUND CHECK", "587", "ORACLE & 4-TEL", "588"),
         19: divider,
         22: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "ALL 8 MAGAZINES (100-888) ON AIR"
@@ -252,6 +255,7 @@ def generate_full_carousel(
     # Note: listings.py builds P500 (richer version with BBC Arts RSS), P501..503, P526, P555, P430, P600..640
     pages.update(build_travel_ent_tv_pages(offline=offline))
     pages.update(build_feature_pages())
+    pages.update(build_other_channel_pages())
     pages.update(build_heritage_pages(offline=offline))
     pages["P888.tti"] = (TEMPLATES_DIR / "P888_tribute.tti").read_text(encoding="ascii")
 

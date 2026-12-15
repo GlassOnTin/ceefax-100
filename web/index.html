@@ -62,7 +62,7 @@
                 type="button"
                 class="bezel-pill"
                 id="btn-live-drawer"
-                title="Refresh live UK weather or run Chrome on-device Gemini Nano"
+                title="Refresh live news, weather, scores and FX, or run Chrome on-device Gemini Nano"
               >
                 LIVE FEED
               </button>
@@ -121,13 +121,22 @@
           <div class="live-controls">
             <div class="live-row">
               <button type="button" class="mini-btn accent" id="btn-refresh-weather">
-                Refresh Live UK Weather (P401)
+                Refresh Live News, Weather, Scores &amp; FX
               </button>
               <button type="button" class="mini-btn" id="btn-regen-horoscopes" hidden>
                 Regenerate P550 Stars (Local AI)
               </button>
               <span class="live-status" id="live-status-msg">
                 Click any 3-digit number on screen or use the keypad.
+              </span>
+            </div>
+            <div class="live-row">
+              <label class="live-check" for="chk-livewire-relays">
+                <input type="checkbox" id="chk-livewire-relays" checked />
+                Fetch full story text through a public web relay
+              </label>
+              <span class="live-status" id="live-news-msg">
+                Headlines come live from the BBC news feeds.
               </span>
             </div>
             <div class="live-compose" id="live-compose-box" hidden>

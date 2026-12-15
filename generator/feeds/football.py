@@ -7,6 +7,7 @@ import json
 import urllib.error
 import urllib.request
 
+from generator.feeds.news import build_story_rows
 from generator.sub_editor import (
     USER_AGENT,
     WireArticle,
@@ -26,7 +27,6 @@ from generator.tti_builder import (
     format_fastext_ol24,
     format_header_ol0,
     pad_ol_payload,
-    wrap_ceefax_text,
 )
 
 BBC_FOOTBALL_RSS = "https://feeds.bbci.co.uk/sport/football/rss.xml"
@@ -514,26 +514,11 @@ def build_football_pages(*, offline: bool = False) -> dict[str, str]:
         p_hex = int(str(p_dec), 16)
         nxt_dec = 303 + ((i + 1) % 8)
         nxt_hex = int(str(nxt_dec), 16)
-        hl_w = wrap_ceefax_text(st.headline_35, width=37)
-        hl_l = hl_w[0] if hl_w else "FOOTBALL"
         s_rows: dict[int, str] = {
             0: format_header_ol0(p_hex),
             **mast,
-            4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_l}"),
-            5: " " * 40,
-            6: divider,
+            **build_story_rows(st.story_headline(), st.paragraphs),
         }
-        rr = 7
-        for p_i, para in enumerate(st.paragraphs[:3]):
-            fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
-            for wline in wrap_ceefax_text(para, width=38):
-                if rr >= 21:
-                    break
-                s_rows[rr] = format_coloured_text_row(fg, wline)
-                rr += 1
-            if rr < 21:
-                s_rows[rr] = " " * 40
-                rr += 1
         s_rows[22] = format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"FOOTBALL STORY      NEXT PAGE {nxt_dec}"
         )

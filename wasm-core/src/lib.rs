@@ -376,6 +376,14 @@ pub fn compile_live_scores_tti(json_str: &str) -> Result<String, JsValue> {
     tti_generator::generate_scores_tti_from_json(json_str).map_err(|e| JsValue::from_str(&e))
 }
 
+/// Replace whole display rows of one subpage of an existing `.tti` page.
+/// `cells` is a flat `Uint8Array` of 41-byte records: row number then 40 cells.
+#[wasm_bindgen(js_name = patchTtiRows)]
+pub fn patch_tti_rows(tti: &str, subpage_index: u32, cells: &[u8]) -> Result<String, JsValue> {
+    tti_generator::patch_tti_rows_text(tti, subpage_index as usize, cells)
+        .map_err(|e| JsValue::from_str(&e))
+}
+
 #[wasm_bindgen(js_name = compileLiveFxTti)]
 pub fn compile_live_fx_tti(json_str: &str) -> Result<String, JsValue> {
     tti_generator::generate_fx_tti_from_json(json_str).map_err(|e| JsValue::from_str(&e))

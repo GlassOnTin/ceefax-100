@@ -7,9 +7,10 @@
   "scripts": {
     "sync-pages": "node scripts/sync-pages.mjs",
     "dev": "npm run sync-pages && vite",
-    "test": "node scripts/smoke-wasm.mjs",
+    "test": "node scripts/smoke-wasm.mjs && npm run test:live-wire",
     "build": "npm run sync-pages && tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:live-wire": "tsc src/liveWire.ts --outDir node_modules/.cache/ceefax-live-wire-test --module nodenext --moduleResolution nodenext --target es2022 --lib es2022,dom --skipLibCheck && node scripts/live-wire-test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.3",

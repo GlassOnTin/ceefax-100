@@ -280,7 +280,7 @@ def build_travel_ent_tv_pages(*, offline: bool = False) -> dict[str, str]:
         14: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "JOKES/PUNS . 546   HOROSCOPES . 550"),
         15: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "LOTTERY .... 555   RECIPES .... 558"),
         16: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "ART GALLERY  560   CHESS ...... 568"),
-        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEWSROUND .. 570   TELESOFTWARE 700"),
+        17: format_coloured_text_row(Ctrl.ALPHA_YELLOW, "NEWSROUND .. 570   ITV/C4 TEXT  571"),
         19: div_mag,
         20: format_coloured_text_row(Ctrl.ALPHA_CYAN, "BBC1 & BBC2 Fun Palace Features"),
         22: format_banner_row(

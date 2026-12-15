@@ -1,0 +1,24 @@
+DE,Colour Button Quiz score table
+DS,inserter
+SP,P585.tti
+PN,58500
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P585  CEEFAX 1 585 Sun 06 DecC16:05/42
+OL,1,B]@COLOUR BUTTON QUIZ   YOUR SCORE      
+OL,3,R####GTwelve colours pressed.       
+OL,4,R+'GHow many were right the       
+OL,5,R "o?! Gfirst time? Read the table.   
+OL,7,CRight first time: 12  GPerfect pitch.  
+OL,8,CRight first time: 10-11GSharp work.    
+OL,9,CRight first time: 7-9 GNearly there.   
+OL,10,CRight first time: 4-6 GHalfway there.  
+OL,11,CRight first time: 1-3 GA shaky start.  
+OL,12,CRight first time: 0   GNot your day.   
+OL,14,FA new set of twelve questions each day.
+OL,22,E]CRED: PLAY AGAIN FROM QUESTION 1      
+OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
+OL,24,ARestart BIndex 571CJokes 546FQuiz 540  
+FL,572,571,546,540,8FF,100

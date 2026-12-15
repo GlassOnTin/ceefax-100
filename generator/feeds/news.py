@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import re
+from typing import Any, Sequence
+
 from generator.sub_editor import (
     WireArticle,
     call_gemini_json,
     compress_headline_35,
     fetch_bbc_rss_articles,
+    full_headline,
     shorten_index_title,
     to_ceefax_ascii,
 )
 from generator.tti_builder import (
+    COLS,
     Ctrl,
     FastextLinks,
     PageSpec,
@@ -219,6 +224,45 @@ def _pad_articles(items: list[WireArticle], target_len: int, category: str) -> l
     return out
 
 
+def apply_lead_story_rewrites(
+    stories: list[WireArticle],
+    rewrites: dict[str, Any] | None,
+    *,
+    count: int = 6,
+) -> list[WireArticle]:
+    """Replace the first `count` stories with sub-edited copy from a structured reply.
+
+    Every paragraph of the rewrite is kept: the story layout, not the sub-editor,
+    decides how much fits on screen. Stories with no usable paragraphs are left as
+    fetched.
+    """
+    out = list(stories)
+    if not (rewrites and isinstance(rewrites.get("stories"), list)):
+        return out
+    for idx, item in enumerate(rewrites["stories"][:count]):
+        if idx >= len(out) or not isinstance(item, dict):
+            continue
+        paras = [
+            to_ceefax_ascii(str(p)) for p in item.get("paragraphs", []) if str(p).strip()
+        ]
+        if not paras:
+            continue
+        out[idx] = WireArticle(
+            title=out[idx].title,
+            headline_35=compress_headline_35(item.get("headline_35", out[idx].headline_35), 35),
+            headline=full_headline(
+                item.get("headline") or item.get("headline_35") or out[idx].story_headline()
+            ),
+            short_index_35=shorten_index_title(
+                item.get("short_index_35", out[idx].short_index_35), 35
+            ),
+            category=out[idx].category,
+            paragraphs=paras,
+            url=out[idx].url,
+        )
+    return out
+
+
 def fetch_news_bundle(
     *,
     offline: bool = False,
@@ -293,32 +337,28 @@ def fetch_news_bundle(
                     "items": {
                         "type": "OBJECT",
                         "properties": {
+                            "headline": {"type": "STRING"},
                             "headline_35": {"type": "STRING"},
                             "short_index_35": {"type": "STRING"},
                             "paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
                         },
-                        "required": ["headline_35", "short_index_35", "paragraphs"],
+                        "required": ["headline", "headline_35", "short_index_35", "paragraphs"],
                     },
                 }
             },
             "required": ["stories"],
         }
-        prompt = "Polish these 6 lead UK BBC stories into tight 1980s Ceefax wire copy:\n" + "\n".join(
-            f"{i + 1}. {s.title} -- {' '.join(s.paragraphs)}"
-            for i, s in enumerate(uk[:6])
+        prompt = (
+            "Sub-edit these 6 lead UK BBC stories for one Ceefax screen each. For "
+            "every story give an ALL-CAPS headline of at most 110 characters that "
+            "states the full story, a 35-character index line, and 5-7 short "
+            "paragraphs (35-200 characters each) that summarise the whole story:\n"
+            + "\n".join(
+                f"{i + 1}. {s.title} -- {' '.join(s.paragraphs)}"
+                for i, s in enumerate(uk[:6])
+            )
         )
-        res = call_gemini_json(prompt, schema)
-        if res and isinstance(res.get("stories"), list):
-            for idx, item in enumerate(res["stories"][:6]):
-                paras = [to_ceefax_ascii(p) for p in item.get("paragraphs", [])[:3] if p.strip()]
-                if paras:
-                    uk[idx] = WireArticle(
-                        title=uk[idx].title,
-                        headline_35=compress_headline_35(item.get("headline_35", uk[idx].headline_35), 35),
-                        short_index_35=shorten_index_title(item.get("short_index_35", uk[idx].short_index_35), 35),
-                        category=uk[idx].category,
-                        paragraphs=paras,
-                    )
+        uk = apply_lead_story_rewrites(uk, call_gemini_json(prompt, schema))
 
     return {
         "uk": uk,
@@ -327,6 +367,82 @@ def fetch_news_bundle(
         "scitech": scitech,
         "regions": regions,
     }
+
+
+def _leading_sentences(para: str, rows_left: int) -> list[str]:
+    """Wrap the leading whole sentences of `para` that fit in `rows_left` rows."""
+    if rows_left < 1:
+        return []
+    fitted: list[str] = []
+    for sentence in (s for s in re.split(r"(?<=[.!?])\s+", para.strip()) if s):
+        if len(wrap_ceefax_text(" ".join(fitted + [sentence]), width=COLS - 1)) > rows_left:
+            break
+        fitted.append(sentence)
+    return wrap_ceefax_text(" ".join(fitted), width=COLS - 1) if fitted else []
+
+
+STORY_FIRST_ROW = 4  # first row under the BBC blocks masthead
+STORY_LAST_ROW = 21  # rows 22-23 carry the footer banners, row 24 Fastext
+
+
+def build_story_rows(
+    headline: str,
+    paragraphs: Sequence[str],
+    *,
+    first_row: int = STORY_FIRST_ROW,
+    last_row: int = STORY_LAST_ROW,
+    max_headline_rows: int = 3,
+) -> dict[int, str]:
+    """Lay out a story page with a single-height Yellow headline (max 3 rows of
+    39 columns) and whole paragraphs packed in reading order down to `last_row`.
+
+    Double height stays on the index pages; this is the story-page layout used
+    by NMS Ceefax (makenews `newsformat.php`). The first paragraph prints White,
+    the rest Cyan, with one blank row between paragraphs. The first paragraph
+    that will not fit whole is cut at a sentence boundary; when not even its
+    first sentence fits, later paragraphs that fit whole fill the rows that
+    remain.
+    """
+    rows: dict[int, str] = {}
+    r = first_row
+    for line in wrap_ceefax_text(headline, width=COLS - 1)[:max_headline_rows]:
+        rows[r] = format_coloured_text_row(Ctrl.ALPHA_YELLOW, line)
+        r += 1
+
+    colour = Ctrl.ALPHA_WHITE
+    cut_tried = False
+    for para in paragraphs:
+        lines = wrap_ceefax_text(para, width=COLS - 1)
+        if not lines:
+            continue
+        gap = 0 if colour is Ctrl.ALPHA_WHITE else 1  # blank row after the lead
+        if r + gap + len(lines) - 1 > last_row:
+            if not cut_tried:
+                # The first paragraph that will not fit is cut after its leading
+                # whole sentences, which ends the story in reading order.
+                cut_tried = True
+                tail = _leading_sentences(para, last_row - r - gap + 1)
+                if tail:
+                    if gap:
+                        rows[r] = " " * COLS
+                        r += 1
+                    for line in tail:
+                        rows[r] = format_coloured_text_row(colour, line)
+                        r += 1
+                    break
+            # Not even its first sentence fits: a later, shorter paragraph may still
+            # fit whole in the rows that remain.
+            continue
+        if gap:
+            rows[r] = " " * COLS
+            r += 1
+        for line in lines:
+            rows[r] = format_coloured_text_row(colour, line)
+            r += 1
+        colour = Ctrl.ALPHA_CYAN
+        if r > last_row:
+            break
+    return rows
 
 
 def build_story_page(
@@ -339,29 +455,12 @@ def build_story_page(
     p_hex = int(str(page_dec), 16)
     next_hex = int(str(next_dec), 16)
     mast = _news_masthead(mast_kind)
-    divider = f"{esc(Ctrl.MOSAIC_BLUE)}{esc(Ctrl.SEPARATED_MOSAICS)}" + ("," * 38)
-
-    hl_wrapped = wrap_ceefax_text(story.headline_35, width=37)
-    hl_line = hl_wrapped[0] if hl_wrapped else "NEWS BULLETIN"
 
     rows: dict[int, str] = {
         0: format_header_ol0(p_hex),
         **mast,
-        4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_line}"),
-        5: " " * 40,
-        6: divider,
+        **build_story_rows(story.story_headline(), story.paragraphs),
     }
-    r = 7
-    for p_i, para in enumerate(story.paragraphs[:3]):
-        fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
-        for wline in wrap_ceefax_text(para, width=38):
-            if r >= 21:
-                break
-            rows[r] = format_coloured_text_row(fg, wline)
-            r += 1
-        if r < 21:
-            rows[r] = " " * 40
-            r += 1
 
     rows[22] = format_banner_row(
         Ctrl.ALPHA_BLUE,
@@ -610,31 +709,13 @@ def build_news_pages(bundle: dict[str, list[WireArticle]]) -> dict[str, str]:
     sci_mast = _news_masthead("SCI-TECH")
     sci_subs: list[SubpageSpec] = []
     for s_idx, st in enumerate(scitech[:2], start=1):
-        hl_w = wrap_ceefax_text(st.headline_35, width=37)
-        hl_l = hl_w[0] if hl_w else "SCIENCE & TECHNOLOGY"
         s_rows: dict[int, str] = {
             0: format_header_ol0(0x154),
             **sci_mast,
-            4: pad_ol_payload(f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}{hl_l}"),
-            5: " " * 40,
-            6: divider,
+            **build_story_rows(st.story_headline(), st.paragraphs),
         }
-        rr = 7
-        for p_i, para in enumerate(st.paragraphs[:3]):
-            fg = Ctrl.ALPHA_WHITE if p_i == 0 else Ctrl.ALPHA_CYAN
-            for wline in wrap_ceefax_text(para, width=38):
-                if rr >= 20:
-                    break
-                s_rows[rr] = format_coloured_text_row(fg, wline)
-                rr += 1
-            if rr < 20:
-                s_rows[rr] = " " * 40
-                rr += 1
-        s_rows[21] = pad_ol_payload(
-            f"{esc(Ctrl.ALPHA_YELLOW)}SCI-TECH DIGEST{'':20s}{esc(Ctrl.ALPHA_WHITE)}{s_idx}/2"
-        )
         s_rows[22] = format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "8085 LAB & COMPOSITOR ON PAGE 888"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, f"SCI-TECH DIGEST {s_idx}/2   8085 LAB ON 888"
         )
         s_rows[23] = format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "HEADLINES 101  FINANCE 200  MAIN 100"

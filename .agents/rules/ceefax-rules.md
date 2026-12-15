@@ -32,9 +32,10 @@ All code, templates, prompts, and generated `.tti` pages in this repository MUST
 
 ## 4. Authentic 1980s BBC Ceefax Editorial Style & Aesthetic
 - **Typography & Copy**:
-  - Strict **38-character** maximum text wrap on standard coloured lines (39 chars when uncoloured White starts at column `0`; fewer when indented or boxed).
-  - Lead news/sport story headline in **Double-Height White (`0x0D`)** or **Yellow (`0x03` + `0x0D`)** ALL CAPS (1–2 double-height pairs max), followed by crisp wire-service paragraphs separated by single blank rows.
-  - Maximum **3–4 short paragraphs** per news story page.
+  - **Story pages** (one article per page: `P104`–`P119`, `P154`, `P201`–`P203`, `P303`–`P310`, `P501`–`P526`): single-height **Yellow (`0x03`) ALL CAPS headline wrapped at 39 characters** from `OL,4` (3 rows maximum), with body copy starting on the very next row — no blank row and no mosaic divider under the headline. The headline is never cut to fit; up to 117 characters (3 x 39) are kept, ending on a whole word.
+  - Story copy wraps at **39 characters after one colour cell**. The lead paragraph is White, the rest Cyan, with one blank row between paragraphs. Whole paragraphs are packed in reading order down to `OL,21`; a paragraph that will not fit whole is cut after its leading whole sentences. Paragraph count is limited by the screen, not a fixed cap. Rows `22`–`23` carry the footer banners.
+  - **Index pages** (`P100`, `P101`, `P300`, `P302`, `P500`, ...) keep the lead headline in **Double-Height White (`0x0D`)** or **Yellow (`0x03` + `0x0D`)** ALL CAPS (1–2 double-height pairs max); the 35-character index lead line is for these pages and the headline lists.
+  - Strict **38-character** maximum text wrap on indented, boxed, or two-column directory lines.
   - **Zero emojis, zero Markdown, zero curly quotes/Unicode punctuation**, and dry, concise BBC Ceefax sub-editor phrasing (active verbs, UK spelling, numerals for figures, `£` via `#` `0x23`).
 - **Colour Discipline**:
   -BBC1 Ceefax signature palette: White/Blue/Yellow mastheads, Yellow section labels & index titles, White body copy and 3-digit page numbers, Cyan secondary info (scorers, sub-notes, weather map), Green sport mastheads, Red urgent/Fastext accents.
@@ -42,3 +43,4 @@ All code, templates, prompts, and generated `.tti` pages in this repository MUST
 ## 5. Safe Client-Side Live Mode
 - Never embed a cloud `GEMINI_API_KEY` or secret in `/web` or committed files.
 - Browser-side AI generation runs strictly through Chrome's on-device `LanguageModel` API when `LanguageModel.availability()` allows it, constrained by JSON Schema (`responseConstraint`) and validated through the WASM `.tti` generator before display.
+- Live news in the browser (`web/src/liveWire.ts`) fetches BBC pages through public web relays and keeps their text in `localStorage`. It sends only public BBC addresses, embeds no key, never shortens a story the broadcast already carries, and patches a page only in the rows that carry live copy.

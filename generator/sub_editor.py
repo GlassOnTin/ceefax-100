@@ -11,6 +11,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -24,16 +25,23 @@ from generator.tti_builder import sanitize_teletext_text, wrap_ceefax_text
 
 GEMINI_MODEL = os.environ.get("CEEFAX_GEMINI_MODEL", "gemini-3.5-flash-lite")
 
+# A story page packs whole paragraphs into rows 4..21 (17 x 39 cells), so the
+# sub-editor is asked for enough copy to fill it rather than 3 short paragraphs.
 CEEFAX_SYSTEM_PROMPT = (
     "You are a 1980s BBC Ceefax sub-editor in Television Centre. "
     "Write crisp, dry, factual wire-service British English. "
-    "Rules: maximum 3 short paragraphs per story; each paragraph 1-2 short "
-    "sentences (35-115 characters); headlines ALL CAPS <= 35 characters; "
-    "zero emojis, zero Markdown, zero bullet points, zero exclamation marks; "
+    "Rules: a story fills one 40x25 screen, so write as many short paragraphs "
+    "as will fit (roughly 5-7, each 1-3 sentences and 35-200 characters); "
+    "headlines ALL CAPS up to 110 characters; zero emojis, zero Markdown, "
+    "zero bullet points, zero exclamation marks; "
     "use £ for pounds and numerals for figures."
 )
 
 USER_AGENT = "Mozilla/5.0 (compatible; Ceefax100/1.1; +https://github.com/GlassOnTin/ceefax-100)"
+
+# Longest story headline that still fits the 3 rows allowed above body copy
+# (3 rows x 39 characters).
+STORY_HEADLINE_MAX = 117
 
 
 @dataclass
@@ -44,6 +52,11 @@ class WireArticle:
     category: str
     paragraphs: list[str]
     url: str = ""
+    headline: str = ""  # untruncated ALL CAPS headline for story pages
+
+    def story_headline(self) -> str:
+        """Full story headline, falling back to the 35-char index lead line."""
+        return self.headline or self.headline_35
 
 
 def has_gemini_key() -> bool:
@@ -147,6 +160,26 @@ def compress_headline_35(title: str, max_len: int = 35) -> str:
     return wrapped[0][:max_len] if wrapped else "LATEST UK NEWS"
 
 
+def full_headline(title: str, max_len: int = STORY_HEADLINE_MAX) -> str:
+    """Return the untruncated ALL CAPS headline a story page wraps at 39 columns."""
+    clean = to_ceefax_ascii(title)
+    for sep in (" - BBC", " | BBC"):
+        if sep in clean:
+            clean = clean.split(sep, 1)[0].strip()
+    upper = clean.upper()
+    if len(upper) <= max_len:
+        return upper or "LATEST UK NEWS"
+    # Keep as many whole words as the 39-column x 3-row budget allows
+    kept: list[str] = []
+    length = 0
+    for word in upper.split():
+        if kept and length + 1 + len(word) > max_len:
+            break
+        length += len(word) + (1 if kept else 0)
+        kept.append(word)
+    return " ".join(kept) or "LATEST UK NEWS"
+
+
 def shorten_index_title(title: str, max_len: int = 35) -> str:
     clean = to_ceefax_ascii(title)
     for sep in (" - BBC", " | BBC"):
@@ -158,48 +191,175 @@ def shorten_index_title(title: str, max_len: int = 35) -> str:
     return wrapped[0][:max_len] if wrapped else clean[:max_len]
 
 
+def _normalise_for_match(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", text.lower()).split())
+
+
+def _near_duplicate(new: str, existing: str) -> str:
+    """Compare `new` with an accepted paragraph: 'replace', 'skip' or ''."""
+    a, b = _normalise_for_match(new), _normalise_for_match(existing)
+    if not a or not b:
+        return ""
+    if a in b:
+        return "skip"  # new paragraph is contained in the fuller one already kept
+    if b in a:
+        return "replace"  # new paragraph is the fuller version of the kept one
+    wa, wb = set(a.split()), set(b.split())
+    # Similar beyond coincidence: most of the smaller paragraph's vocabulary is
+    # shared (short paragraphs are too easily confused, so a minimum size applies)
+    if min(len(wa), len(wb)) >= 8 and len(wa & wb) / min(len(wa), len(wb)) >= 0.8:
+        return "skip"
+    return ""
+
+
 def split_wire_paragraphs(
     summary: str,
     extra_sentences: list[str] | None = None,
-    max_paras: int = 3,
-    max_para_chars: int = 148,
+    max_paras: int = 12,
 ) -> list[str]:
-    """Fit 2-4 crisp wire paragraphs within a single 40x25 Ceefax screen."""
+    """Collect the wire copy for one story: the RSS summary, then article paragraphs.
+
+    Paragraphs are returned in reading order without the old 3-paragraph /
+    148-character cap; `news.build_story_rows` decides what fits on screen.
+    Near-duplicate paragraphs (the BBC often repeats the RSS summary as the
+    article's opening paragraph) are dropped in favour of the fuller text.
+    """
     candidates: list[str] = []
     for raw in [summary] + (extra_sentences or []):
         clean = to_ceefax_ascii(raw)
         if not clean:
             continue
-        # Trim over-long paragraphs cleanly on a sentence or word boundary
-        if len(clean) > max_para_chars:
-            sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
-            acc = ""
-            for s in sents:
-                if not acc:
-                    acc = s
-                elif len(acc) + 1 + len(s) <= max_para_chars:
-                    acc = f"{acc} {s}"
-                else:
-                    break
-            if len(acc) > max_para_chars:
-                import textwrap
-
-                wrapped = textwrap.wrap(acc, width=max_para_chars - 3, break_on_hyphens=False)
-                acc = (wrapped[0].rstrip(".,;:") + ".") if wrapped else acc[:max_para_chars]
-            clean = acc
-        if clean and clean not in candidates:
+        replaced_at = -1
+        duplicate = False
+        for idx, kept in enumerate(candidates):
+            verdict = _near_duplicate(clean, kept)
+            if verdict == "replace":
+                replaced_at = idx
+                break
+            if verdict == "skip":
+                duplicate = True
+                break
+        if replaced_at >= 0:
+            candidates[replaced_at] = clean
+        elif not duplicate and clean not in candidates:
             candidates.append(clean)
         if len(candidates) >= max_paras:
             break
     return candidates or ["Full details are being compiled by the Ceefax newsroom."]
 
 
-_TEXT_BLOCK_RE = re.compile(
-    r'<div[^>]*data-component="text-block"[^>]*>(.*?)</div>',
-    re.DOTALL | re.IGNORECASE,
+# Elements whose <p> children are navigation, captions or chrome, never body copy.
+_NON_BODY_ANCESTORS = frozenset(
+    {"figcaption", "figure", "header", "footer", "nav", "aside", "button", "table"}
 )
-_P_TAG_RE = re.compile(r"<p[^>]*>(.*?)</p>", re.DOTALL | re.IGNORECASE)
-_STRIP_TAGS_RE = re.compile(r"<[^>]+>")
+_VOID_ELEMENTS = frozenset(
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+     "param", "source", "track", "wbr"}
+)
+# Body-block markers on BBC article pages: current `data-testid="rich-text"`
+# and the legacy `data-component="text-block"` wrapper.
+_BODY_MARKERS = ("rich-text", "text-block")
+_EXTERNAL_LINK_RE = re.compile(r",\s*external\b")
+_BOILERPLATE = (
+    "follow bbc",
+    "sign up for",
+    "listen to the best",
+    "bbc iplayer",
+    "bbc sounds",
+    "watch live",
+    "send your story",
+)
+
+
+class _BbcParagraphParser(HTMLParser):
+    """Record every `<p>` with its ancestor attributes and whether it is in `<article>`.
+
+    The BBC renames its hashed CSS classes regularly, so body copy is identified
+    by stable data attributes and by position inside `<article>`, while captions
+    (`<figcaption>`) and page chrome are excluded structurally.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._stack: list[tuple[str, str]] = []
+        self._article_depth = 0
+        self._capture: list[str] | None = None
+        self._capture_marked = False
+        self._capture_in_article = False
+        self._capture_skip = False
+        self.paragraphs: list[tuple[bool, bool, bool, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_text = " ".join(
+            f"{key}={value}" for key, value in attrs if key and value is not None
+        )
+        if tag == "br":
+            if self._capture is not None:
+                self._capture.append(" ")
+            return
+        if tag in _VOID_ELEMENTS:
+            return
+        self._stack.append((tag, attr_text))
+        if tag == "p" and self._capture is None:
+            self._capture = []
+            self._capture_marked = any(m in a for _, a in self._stack for m in _BODY_MARKERS)
+            self._capture_in_article = self._article_depth > 0
+            self._capture_skip = any(name in _NON_BODY_ANCESTORS for name, _ in self._stack)
+        elif tag == "article":
+            self._article_depth += 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "br" and self._capture is not None:
+            self._capture.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        while self._stack:
+            name, _ = self._stack.pop()
+            if name == "p" and self._capture is not None:
+                # BBC appends a visually-hidden ", external" to off-site links
+                text = " ".join(_EXTERNAL_LINK_RE.sub("", "".join(self._capture)).split())
+                if text:
+                    self.paragraphs.append(
+                        (
+                            self._capture_marked,
+                            self._capture_in_article,
+                            self._capture_skip,
+                            text,
+                        )
+                    )
+                self._capture = None
+            if name == tag:
+                if name == "article" and self._article_depth:
+                    self._article_depth -= 1
+                break
+
+    def handle_data(self, data: str) -> None:
+        if self._capture is not None:
+            self._capture.append(data)
+
+
+def extract_bbc_paragraphs(raw_html: str, *, min_chars: int = 35, limit: int = 12) -> list[str]:
+    """Pull clean prose paragraphs out of a BBC News / Sport article page."""
+    parser = _BbcParagraphParser()
+    try:
+        parser.feed(raw_html)
+        parser.close()
+    except (ValueError, AssertionError):  # malformed markup must not break a fetch
+        return []
+    marked = [text for is_marked, _, skip, text in parser.paragraphs if is_marked and not skip]
+    pool = marked or [text for _, in_article, skip, text in parser.paragraphs if in_article and not skip]
+    paras: list[str] = []
+    for text in pool:
+        plain = to_ceefax_ascii(text)
+        if len(plain) < min_chars:
+            continue
+        low = plain.lower()
+        if any(skip in low for skip in _BOILERPLATE):
+            continue
+        paras.append(plain)
+        if len(paras) >= limit:
+            break
+    return paras
 
 
 def fetch_bbc_article_paragraphs(url: str, timeout: float = 6.0) -> list[str]:
@@ -210,34 +370,9 @@ def fetch_bbc_article_paragraphs(url: str, timeout: float = 6.0) -> list[str]:
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw_html = resp.read().decode("utf-8", errors="ignore")
-        blocks = _TEXT_BLOCK_RE.findall(raw_html)
-        source_chunks = blocks if blocks else [raw_html]
-        paras: list[str] = []
-        for chunk in source_chunks:
-            for p_html in _P_TAG_RE.findall(chunk):
-                plain = to_ceefax_ascii(_STRIP_TAGS_RE.sub("", p_html))
-                if len(plain) < 35:
-                    continue
-                low = plain.lower()
-                if any(
-                    skip in low
-                    for skip in (
-                        "follow bbc",
-                        "sign up for",
-                        "listen to the best",
-                        "bbc iplayer",
-                        "bbc sounds",
-                        "watch live",
-                        "send your story",
-                    )
-                ):
-                    continue
-                paras.append(plain)
-                if len(paras) >= 4:
-                    return paras
-        return paras
     except (urllib.error.URLError, TimeoutError, ValueError):
         return []
+    return extract_bbc_paragraphs(raw_html)
 
 
 def fetch_bbc_rss_articles(
@@ -295,20 +430,15 @@ def fetch_bbc_rss_articles(
 
     articles: list[WireArticle] = []
     for (title, desc, link), body_paras in zip(raw_entries, bodies):
-        paras = split_wire_paragraphs(
-            desc,
-            extra_sentences=body_paras,
-            max_paras=3,
-            max_para_chars=148,
-        )
         articles.append(
             WireArticle(
                 title=to_ceefax_ascii(title),
                 headline_35=compress_headline_35(title, 35),
                 short_index_35=shorten_index_title(title, 35),
                 category=category,
-                paragraphs=paras,
+                paragraphs=split_wire_paragraphs(desc, extra_sentences=body_paras),
                 url=link,
+                headline=full_headline(title),
             )
         )
     return articles

@@ -1,7 +1,7 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-15T08:06:43Z",
-  "page_count": 91,
+  "generated_at": "2026-12-15T22:36:22Z",
+  "page_count": 109,
   "pages": [
     {
       "page": "100",
@@ -937,6 +937,222 @@
         "527",
         "154",
         "100"
+      ]
+    },
+    {
+      "page": "571",
+      "file": "P571.tti",
+      "description": "Other Channels teletext tribute index",
+      "subpages": 1,
+      "fastext": [
+        "572",
+        "586",
+        "587",
+        "588"
+      ]
+    },
+    {
+      "page": "572",
+      "file": "P572.tti",
+      "description": "Colour Button Quiz question 1 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "573",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "573",
+      "file": "P573.tti",
+      "description": "Colour Button Quiz question 2 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "574",
+        "584"
+      ]
+    },
+    {
+      "page": "574",
+      "file": "P574.tti",
+      "description": "Colour Button Quiz question 3 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "584",
+        "575"
+      ]
+    },
+    {
+      "page": "575",
+      "file": "P575.tti",
+      "description": "Colour Button Quiz question 4 of 12",
+      "subpages": 1,
+      "fastext": [
+        "576",
+        "584",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "576",
+      "file": "P576.tti",
+      "description": "Colour Button Quiz question 5 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "577",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "577",
+      "file": "P577.tti",
+      "description": "Colour Button Quiz question 6 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "578",
+        "584"
+      ]
+    },
+    {
+      "page": "578",
+      "file": "P578.tti",
+      "description": "Colour Button Quiz question 7 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "584",
+        "579"
+      ]
+    },
+    {
+      "page": "579",
+      "file": "P579.tti",
+      "description": "Colour Button Quiz question 8 of 12",
+      "subpages": 1,
+      "fastext": [
+        "580",
+        "584",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "580",
+      "file": "P580.tti",
+      "description": "Colour Button Quiz question 9 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "581",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "581",
+      "file": "P581.tti",
+      "description": "Colour Button Quiz question 10 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "582",
+        "584"
+      ]
+    },
+    {
+      "page": "582",
+      "file": "P582.tti",
+      "description": "Colour Button Quiz question 11 of 12",
+      "subpages": 1,
+      "fastext": [
+        "584",
+        "584",
+        "584",
+        "583"
+      ]
+    },
+    {
+      "page": "583",
+      "file": "P583.tti",
+      "description": "Colour Button Quiz question 12 of 12",
+      "subpages": 1,
+      "fastext": [
+        "585",
+        "584",
+        "584",
+        "584"
+      ]
+    },
+    {
+      "page": "584",
+      "file": "P584.tti",
+      "description": "Colour Button Quiz wrong colour page",
+      "subpages": 1,
+      "fastext": [
+        "572",
+        "571",
+        "546",
+        "540"
+      ]
+    },
+    {
+      "page": "585",
+      "file": "P585.tti",
+      "description": "Colour Button Quiz score table",
+      "subpages": 1,
+      "fastext": [
+        "572",
+        "571",
+        "546",
+        "540"
+      ]
+    },
+    {
+      "page": "586",
+      "file": "P586.tti",
+      "description": "Pixel Press games page (Digitiser tribute)",
+      "subpages": 3,
+      "fastext": [
+        "572",
+        "586",
+        "587",
+        "588"
+      ]
+    },
+    {
+      "page": "587",
+      "file": "P587.tti",
+      "description": "Sound Check music page (Planet Sound tribute)",
+      "subpages": 3,
+      "fastext": [
+        "572",
+        "586",
+        "587",
+        "588"
+      ]
+    },
+    {
+      "page": "588",
+      "file": "P588.tti",
+      "description": "ORACLE, Teletext Ltd and 4-Tel history",
+      "subpages": 3,
+      "fastext": [
+        "572",
+        "586",
+        "587",
+        "588"
       ]
     },
     {

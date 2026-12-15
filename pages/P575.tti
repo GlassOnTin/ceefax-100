@@ -1,0 +1,24 @@
+DE,Colour Button Quiz question 4 of 12
+DS,inserter
+SP,P575.tti
+PN,57500
+SC,0000
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P575  CEEFAX 1 575 Sun 06 DecC16:05/42
+OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 4/12    
+OL,3,S(=`0n$GTwelve questions. On every    
+OL,4,S`|l~}<|0Gpage press the COLOUR button  
+OL,5,S"/~}/!Gthat matches your answer.     
+OL,7,GWhich is the longest river in the      
+OL,8,GUnited Kingdom?                        
+OL,10,A[RED]    GSevern                       
+OL,12,B[GREEN]  GThames                       
+OL,14,C[YELLOW] GTrent                        
+OL,16,F[CYAN]   GClyde                        
+OL,19,CA wrong colour sends you back to Q1.   
+OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
+OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
+OL,24,ASevern  BThames   CTrent    FClyde     
+FL,576,584,584,584,8FF,100

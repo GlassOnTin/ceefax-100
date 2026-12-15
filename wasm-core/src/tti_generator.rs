@@ -3,7 +3,7 @@
 //! Accepts structured JSON payloads constrained by JSON Schema in the browser and
 //! packages them into strict 40-column VBIT2 `.tti` pages with zero server dependency.
 
-use crate::tti_parser::{decode_ol_payload, encode_ol_payload, parse_tti, COLS};
+use crate::tti_parser::{decode_ol_payload, encode_ol_payload, parse_tti, COLS, ROWS};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -168,6 +168,51 @@ fn make_banner_row(bg: u8, fg: u8, text: &str) -> String {
     encode_ol_payload(&row)
 }
 
+/// Last row a story page may print body copy on (rows 22-23 are footer banners).
+const STORY_LAST_ROW: usize = 21;
+
+/// Split copy into sentences at `.`, `!` or `?` followed by a space.
+fn split_sentences(text: &str) -> Vec<&str> {
+    let bytes = text.as_bytes();
+    let mut out: Vec<&str> = Vec::new();
+    let mut start = 0usize;
+    for (i, &b) in bytes.iter().enumerate() {
+        if matches!(b, b'.' | b'!' | b'?') && matches!(bytes.get(i + 1), None | Some(b' ')) {
+            out.push(text[start..=i].trim());
+            start = i + 1;
+        }
+    }
+    if start < text.len() {
+        out.push(text[start..].trim());
+    }
+    out.into_iter().filter(|s| !s.is_empty()).collect()
+}
+
+/// Wrap the leading whole sentences of `para` that fit in `rows_left` rows.
+fn leading_sentences_lines(para: &str, rows_left: usize) -> Vec<String> {
+    if rows_left == 0 {
+        return Vec::new();
+    }
+    let clean = sanitize_uk_ascii(para);
+    let mut fitted = String::new();
+    for sentence in split_sentences(&clean) {
+        let candidate = if fitted.is_empty() {
+            sentence.to_string()
+        } else {
+            format!("{fitted} {sentence}")
+        };
+        if wrap_words_38(&candidate, COLS - 1).len() > rows_left {
+            break;
+        }
+        fitted = candidate;
+    }
+    if fitted.is_empty() {
+        Vec::new()
+    } else {
+        wrap_words_38(&fitted, COLS - 1)
+    }
+}
+
 fn make_fastext_row(r: &str, g: &str, y: &str, c: &str) -> String {
     let specs: [(u8, &str, usize); 4] = [(1, r, 8), (2, g, 9), (3, y, 9), (6, c, 10)];
     let mut row = [0x20u8; COLS];
@@ -207,31 +252,62 @@ pub fn generate_news_tti_from_json(json_str: &str) -> Result<String, String> {
         "OL,3,\x1bW\"###\"###\"###\x1bT//////-.-.,,,-..,-,.//////".to_string(),
     ];
 
-    // Double-height headline on Row 4 (max 38 uppercase chars; Row 5 left blank)
-    let hl_lines = wrap_words_38(&payload.headline.to_uppercase(), 37);
-    let lead_hl = hl_lines.first().cloned().unwrap_or_else(|| "LATEST BULLETIN".to_string());
-    let mut r4 = [0x20u8; COLS];
-    r4[0] = 0x03; // Yellow
-    r4[1] = 0x0D; // Double Height
-    for (i, b) in lead_hl.bytes().take(38).enumerate() {
-        r4[2 + i] = b;
+    // Single-height Yellow headline from Row 4 (39 columns, up to 3 rows), with
+    // body copy on the next row: the same story layout as Python
+    // `news.build_story_rows`. Double height is reserved for index pages.
+    let mut cur_row = 4usize;
+    for hl in wrap_words_38(&payload.headline.to_uppercase(), COLS - 1)
+        .into_iter()
+        .take(3)
+    {
+        lines.push(format!("OL,{cur_row},{}", make_row_with_colour(0x03, &hl)));
+        cur_row += 1;
     }
-    lines.push(format!("OL,4,{}", encode_ol_payload(&r4)));
-    lines.push(format!("OL,5,{}", " ".repeat(COLS)));
 
-    let mut cur_row = 7usize;
-    for (p_idx, para) in payload.paragraphs.iter().take(3).enumerate() {
-        let colour = if p_idx == 0 { 0x07 } else { 0x06 }; // White lead para, Cyan follow-ups
-        for wrapped in wrap_words_38(para, 38) {
-            if cur_row >= 22 {
-                break;
-            }
-            lines.push(format!("OL,{cur_row},{}", make_row_with_colour(colour, &wrapped)));
-            cur_row += 1;
+    // Whole paragraphs in reading order down to Row 21: the lead paragraph is
+    // White, the rest Cyan, one blank row between paragraphs. A paragraph that
+    // will not fit whole is cut after its leading whole sentences.
+    let mut colour = 0x07u8; // White
+    let mut cut_tried = false;
+    for para in &payload.paragraphs {
+        let wrapped = wrap_words_38(para, COLS - 1);
+        if wrapped.is_empty() {
+            continue;
         }
-        if cur_row < 22 {
+        let gap = usize::from(colour != 0x07); // blank row after the lead paragraph
+        if cur_row + gap + wrapped.len() > STORY_LAST_ROW + 1 {
+            if !cut_tried {
+                // The first paragraph that will not fit is cut after its leading
+                // whole sentences, which ends the story in reading order.
+                cut_tried = true;
+                let tail = leading_sentences_lines(para, STORY_LAST_ROW + 1 - (cur_row + gap));
+                if !tail.is_empty() {
+                    if gap == 1 {
+                        lines.push(format!("OL,{cur_row},{}", " ".repeat(COLS)));
+                        cur_row += 1;
+                    }
+                    for line in tail {
+                        lines.push(format!("OL,{cur_row},{}", make_row_with_colour(colour, &line)));
+                        cur_row += 1;
+                    }
+                    break;
+                }
+            }
+            // Not even its first sentence fits: a later, shorter paragraph may still
+            // fit whole in the rows that remain.
+            continue;
+        }
+        if gap == 1 {
             lines.push(format!("OL,{cur_row},{}", " ".repeat(COLS)));
             cur_row += 1;
+        }
+        for line in wrapped {
+            lines.push(format!("OL,{cur_row},{}", make_row_with_colour(colour, &line)));
+            cur_row += 1;
+        }
+        colour = 0x06; // Cyan for follow-up paragraphs
+        if cur_row > STORY_LAST_ROW {
+            break;
         }
     }
 
@@ -616,9 +692,169 @@ pub fn generate_horoscopes_tti_from_json(json_str: &str) -> Result<String, Strin
     Ok(out)
 }
 
+/// Replace whole display rows of one subpage in an existing `.tti` page.
+///
+/// `cells` is a flat list of 41-byte records: a row number (`0..=24`) followed
+/// by exactly `COLS` cell bytes (`0x00..=0x7F`). Rows that are not listed stay
+/// as they are; a listed row the page did not carry yet is inserted in row
+/// order before the subpage's Fastext line. Masthead, footer, Fastext links and
+/// Level 2.5 packets are untouched, so the live layer can rewrite only the part
+/// of a broadcast page that carries live copy.
+pub fn patch_tti_rows_text(tti: &str, subpage_index: usize, cells: &[u8]) -> Result<String, String> {
+    const RECORD: usize = COLS + 1;
+    if cells.len() % RECORD != 0 {
+        return Err(format!(
+            "Row patches must be {}-byte records (row + {COLS} cells), got {} bytes",
+            RECORD,
+            cells.len()
+        ));
+    }
+    let mut patches: std::collections::BTreeMap<usize, [u8; COLS]> = std::collections::BTreeMap::new();
+    for record in cells.chunks_exact(RECORD) {
+        let row = record[0] as usize;
+        if row >= ROWS {
+            return Err(format!("Cannot patch row {row}: teletext rows run 0..={}", ROWS - 1));
+        }
+        let mut line = [0x20u8; COLS];
+        line.copy_from_slice(&record[1..]);
+        if let Some(col) = line.iter().position(|&b| b > 0x7F) {
+            return Err(format!("Row {row} cell {col} is not a 7-bit teletext byte"));
+        }
+        patches.insert(row, line);
+    }
+
+    let mut out: Vec<String> = Vec::new();
+    let mut subpage_seen = 0usize; // number of `PN` lines passed so far
+    let mut pending: Vec<(usize, [u8; COLS])> = Vec::new();
+    let mut target_found = false;
+    for line in tti.lines() {
+        if line.starts_with("PN,") {
+            // Whatever is left over belongs to a subpage that has no FL line
+            if subpage_seen == subpage_index + 1 {
+                flush_row_patches(&mut out, &mut pending);
+            }
+            subpage_seen += 1;
+            if subpage_seen == subpage_index + 1 {
+                target_found = true;
+                pending = patches.iter().map(|(&r, &l)| (r, l)).collect();
+            }
+        }
+        if subpage_seen == subpage_index + 1 {
+            if line.starts_with("OL,") {
+                let mut parts = line.splitn(3, ',');
+                let _ol = parts.next();
+                let row_str = parts.next().unwrap_or("");
+                if let Ok(row) = row_str.parse::<usize>() {
+                    if let Some(cells_new) = patches.get(&row) {
+                        out.push(format!("OL,{row},{}", encode_ol_payload(cells_new)));
+                        pending.retain(|(r, _)| *r != row);
+                        continue;
+                    }
+                }
+            } else if line.starts_with("FL,") {
+                flush_row_patches(&mut out, &mut pending);
+            }
+        }
+        out.push(line.to_string());
+    }
+    if subpage_seen == subpage_index + 1 {
+        flush_row_patches(&mut out, &mut pending);
+    }
+    if !target_found {
+        return Err(format!(
+            "Cannot patch subpage {subpage_index}: the page has {subpage_seen} subpages"
+        ));
+    }
+
+    let rendered = out.join("\n") + "\n";
+    parse_tti(&rendered)?;
+    Ok(rendered)
+}
+
+fn flush_row_patches(out: &mut Vec<String>, pending: &mut Vec<(usize, [u8; COLS])>) {
+    pending.sort_by_key(|(row, _)| *row);
+    for (row, cells) in pending.drain(..) {
+        out.push(format!("OL,{row},{}", encode_ol_payload(&cells)));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn patches_rows_of_one_subpage_and_keeps_the_rest() {
+        let tti = generate_news_tti_from_json(
+            &serde_json::json!({
+                "page_number": 260,
+                "category": "UK News",
+                "headline": "Old headline",
+                "paragraphs": ["Old copy."]
+            })
+            .to_string(),
+        )
+        .unwrap();
+        let before = parse_tti(&tti).unwrap();
+        assert_eq!(before.subpages[0].rows[5][1], b'O'); // "Old copy." lead on row 5
+
+        // Blank rows 4..=21 except a one-row headline on row 4 and a lead on row 5
+        let mut flat: Vec<u8> = Vec::new();
+        for row in 4..=21usize {
+            let mut cells = [0x20u8; COLS];
+            if row == 4 {
+                cells[0] = 0x03;
+                for (i, b) in b"NEW HEADLINE".iter().enumerate() {
+                    cells[1 + i] = *b;
+                }
+            }
+            if row == 5 {
+                cells[0] = 0x07;
+                cells[1] = b'X';
+            }
+            flat.push(row as u8);
+            flat.extend_from_slice(&cells);
+        }
+        let patched = patch_tti_rows_text(&tti, 0, &flat).unwrap();
+        let after = parse_tti(&patched).unwrap();
+
+        let text = |row: usize| -> String {
+            after.subpages[0].rows[row]
+                .iter()
+                .map(|&b| if b >= 0x20 { b as char } else { ' ' })
+                .collect::<String>()
+                .trim()
+                .to_string()
+        };
+        assert_eq!(text(4), "NEW HEADLINE");
+        assert_eq!(text(5), "X");
+        for row in 6..=21 {
+            assert!(after.subpages[0].rows[row].iter().all(|&b| b == 0x20), "row {row}");
+        }
+        // Everything outside the patched rows is byte-identical
+        for row in [0, 1, 2, 3, 22, 23, 24] {
+            assert_eq!(before.subpages[0].rows[row], after.subpages[0].rows[row]);
+        }
+        assert_eq!(before.subpages[0].fastext, after.subpages[0].fastext);
+    }
+
+    #[test]
+    fn rejects_malformed_row_patches() {
+        let tti = generate_news_tti_from_json(
+            &serde_json::json!({ "page_number": 260, "category": "UK News", "headline": "H", "paragraphs": ["P"] })
+                .to_string(),
+        )
+        .unwrap();
+        assert!(patch_tti_rows_text(&tti, 0, &[4, 0x07]).is_err()); // not whole 41-byte records
+        let mut bad_row = vec![0u8; 41];
+        bad_row[0] = 25;
+        assert!(patch_tti_rows_text(&tti, 0, &bad_row).is_err()); // row 25 does not exist
+        let mut high_bit = vec![0u8; 41];
+        high_bit[0] = 7;
+        high_bit[1] = 0xFF;
+        assert!(patch_tti_rows_text(&tti, 0, &high_bit).is_err()); // not 7-bit
+        assert!(patch_tti_rows_text(&tti, 3, &[0u8; 41]).is_err()); // no such subpage
+        assert!(patch_tti_rows_text(&tti, 0, &[]).unwrap() == tti); // empty patch is a no-op
+    }
 
     #[test]
     fn generates_valid_news_tti_from_json() {
@@ -635,5 +871,58 @@ mod tests {
         let doc = parse_tti(&tti).unwrap();
         assert_eq!(doc.page_number, 0x101);
         assert_eq!(doc.subpages.len(), 1);
+        let rows = &doc.subpages[0].rows;
+        let is_blank = |row: usize| rows[row].iter().all(|&b| b == 0x20);
+        // Story layout: single-height Yellow headline wrapped over rows 4-5,
+        // then the lead paragraph White, a blank row, the follow-up Cyan.
+        assert_eq!(&rows[4][..5], &[0x03, b'R', b'A', b'I', b'L']);
+        assert!(!rows[4].contains(&0x0D));
+        assert_eq!(rows[5][0], 0x03);
+        assert_eq!(rows[6][0], 0x07);
+        let blank = (7..=21).find(|&r| is_blank(r)).expect("gap before follow-up");
+        assert_eq!(rows[blank + 1][0], 0x06);
+    }
+
+    #[test]
+    fn fills_story_rows_to_21_and_cuts_on_a_sentence() {
+        let long_tail = (1..=12)
+            .map(|n| format!("Sentence number {n} adds a few more words to the copy."))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let json = serde_json::json!({
+            "page_number": 260,
+            "category": "UK News",
+            "headline": "Councils warn adding a BBC levy to council tax could see non-payment rise",
+            "paragraphs": [
+                "The opening paragraph holds two short sentences. Both are kept whole.",
+                long_tail,
+            ]
+        });
+        let doc = parse_tti(&generate_news_tti_from_json(&json.to_string()).unwrap()).unwrap();
+        let rows = &doc.subpages[0].rows;
+
+        let text = |row: usize| -> String {
+            rows[row]
+                .iter()
+                .map(|&b| if b >= 0x20 { b as char } else { ' ' })
+                .collect::<String>()
+                .trim()
+                .to_string()
+        };
+        // Headline wraps onto rows 4-5; body then runs to the bottom of the page.
+        assert!(text(4).starts_with("COUNCILS WARN") && text(5).contains("NON-PAYMENT RISE"));
+        for row in 6..=21 {
+            // Only the single gap between the two paragraphs may be blank.
+            assert!(
+                !text(row).is_empty() || (row < 20 && text(row + 1).starts_with("Sentence number 1")),
+                "story row {row} left blank"
+            );
+            assert!(!rows[row].contains(&0x0D));
+        }
+        assert_eq!(rows[22][0], 0x04); // footer banner still starts on row 22
+        // The second paragraph did not fit whole, so its leading whole sentences
+        // fill rows 20-21 and the page ends at a sentence boundary.
+        assert!(text(21).ends_with('.'), "row 21 ends mid-sentence: {}", text(21));
+        assert!(!text(21).contains("Sentence number 12"));
     }
 }
