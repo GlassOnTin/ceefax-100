@@ -13,12 +13,12 @@ OL,4,S`|l~}<|0Gpage press the COLOUR button
 OL,5,S"/~}/!Gthat matches your answer.     
 OL,7,GWhich metal is liquid at room          
 OL,8,Gtemperature?                           
-OL,10,A[RED]    GGallium                      
-OL,12,B[GREEN]  GLead                         
-OL,14,C[YELLOW] GMercury                      
-OL,16,F[CYAN]   GSodium                       
+OL,10,A[RED]    GSodium                       
+OL,12,B[GREEN]  GGallium                      
+OL,14,C[YELLOW] GLead                         
+OL,16,F[CYAN]   GMercury                      
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AGallium BLead     CMercury  FSodium    
-FL,584,584,578,584,8FF,100
+OL,24,ASodium  BGallium  CLead     FMercury   
+FL,584,584,584,578,8FF,100
