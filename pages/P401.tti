@@ -9,26 +9,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
 OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G6C TO 13C ZV`?0~G 6V%  F         Cloudy
-OL,4,FWIND 15KMHVZj**gppp                 
-OL,5,           ^ZV({5                
-OL,6,            ZV!'~G 7V!                
-OL,7,           ^ZV ~ow1                 
-OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G  8V}                
-OL,10,       ^ZVp|t VxRg0 B   Light rain
-OL,11,       ZVnG 8VtV+"RG 8R               
-OL,12,       ZV+R`4R+|0             
-OL,13,        ZV+%*o!R" S *u  C     Light
-OL,14,             ^ZV`  S*G 11S} C   drizzle
+OL,3,G5C TO 12C ZV`?0~G 5V%  F  Light drizzle
+OL,4,FWIND 13KMHVZj**gppp                 
+OL,5,           ^ZR({5                
+OL,6,            ZR!'~G 6R!B      Clear sky
+OL,7,           ^ZR ~ow1                 
+OL,8,EMainly dry^ZR*y?sp                 
+OL,9,           ^ZRj)"G  7R}                
+OL,10,       ^ZUp|t RxSg0 C       Cloudy
+OL,11,       ZUnG 8UtR+"SG 7S               
+OL,12,       ZU+S`4S+|0             
+OL,13,        ZU+%*o!S" S *u             
+OL,14,             ^ZV`  S*G  8S}            
 OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG 12S}zt         
-OL,17,               ZVj^VG 12S         
-OL,18,             ZVx|^G 13S'         
-OL,19,             ^ZV! +/'iUqp0        
-OL,20,             ^ZV  tG 12U/!        
-OL,21,             ZV zG13V^/s/U/? E    Thick
-OL,22,            ZV8?' "'    "    E  drizzle 
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^VG 12V         
+OL,18,             ZVx|^G 10V'         
+OL,19,             ^ZV! +/'iSqp0        
+OL,20,             ^ZV  tG 12S/!        
+OL,21,             ZV zG 9V^/s/S/?           
+OL,22,            ZV8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@Ds_@|wKpZA`UB_wLs_w}ww]_}_wMDF
@@ -42,26 +42,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C    2/2   
 OL,2,CMIN  DEG C^ZV 4`~|}            G 2/2 
-OL,3,G4C TO 8C  ZV`?0~G 5V%  F         Cloudy
-OL,4,FWIND 15KMHVZj**gppp                 
-OL,5,           ^ZV({5                
-OL,6,            ZV!'~G 4V!                
-OL,7,           ^ZV ~ow1                 
-OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G  6V}                
-OL,10,       ^ZVp|t VxRg0 B   Light rain
-OL,11,       ZVnG 5VtV+"RG 5R               
-OL,12,       ZV+R`4R+|0             
-OL,13,        ZV+%*o!R" S *u  C     Light
-OL,14,             ^ZV`  S*G  5S} C   drizzle
+OL,3,G4C TO 8C  ZV`?0~G 4V%  F  Light drizzle
+OL,4,FWIND 13KMHVZj**gppp                 
+OL,5,           ^ZR({5                
+OL,6,            ZR!'~G 5R!B      Clear sky
+OL,7,           ^ZR ~ow1                 
+OL,8,EMainly dry^ZR*y?sp                 
+OL,9,           ^ZRj)"G  6R}                
+OL,10,       ^ZUp|t RxSg0 C       Cloudy
+OL,11,       ZUnG 5UtR+"SG 4S               
+OL,12,       ZU+S`4S+|0             
+OL,13,        ZU+%*o!S" S *u             
+OL,14,             ^ZV`  S*G  5S}            
 OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG  5S}zt         
-OL,17,               ZVj^VG  7S         
-OL,18,             ZVx|^G  6S'         
-OL,19,             ^ZV! +/'iUqp0        
-OL,20,             ^ZV  tG  8U/!        
-OL,21,             ZV zG 6V^/s/U/? E    Thick
-OL,22,            ZV8?' "'    "    E  drizzle 
+OL,16,             ^ZV'oG  5V}zt         
+OL,17,               ZVj^VG  5V         
+OL,18,             ZVx|^G  7V'         
+OL,19,             ^ZV! +/'iSqp0        
+OL,20,             ^ZV  tG  8S/!        
+OL,21,             ZV zG 5V^/s/S/?           
+OL,22,            ZV8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
