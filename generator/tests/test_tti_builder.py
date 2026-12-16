@@ -1005,3 +1005,14 @@ class TestEnhancementsGroups1To4:
         p550 = parse_and_validate_tti(pages["P550.tti"], source_name="P550.tti")
         assert len(p550.subpages) == 12
         assert "tea stocks" in render_row_preview(p550.subpages[0].rows[8])
+
+    def test_p695_includes_data_sources_subpage(self) -> None:
+        from generator.feeds.heritage import _build_p695_bbc_info
+
+        p695 = parse_and_validate_tti(_build_p695_bbc_info(), source_name="P695.tti")
+        assert len(p695.subpages) == 2
+        sub2_txt = "\n".join(
+            render_row_preview(row) for row in p695.subpages[1].rows.values()
+        )
+        for token in ("BBC RSS", "ESPN", "Open-Meteo", "Env Agency", "Grok", "Bedstead", "VBIT2"):
+            assert token in sub2_txt

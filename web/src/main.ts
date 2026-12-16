@@ -33,6 +33,7 @@ import {
 import { customRelay, flattenPatches, runLiveWire, type LiveWireReport } from "./liveWire";
 import { CrtRenderer, PaletteState } from "./crtRenderer";
 import { bindRemoteControls, RemoteAction } from "./remoteControl";
+import { bindSourcesDialog } from "./sourcesModal";
 import { TV_CHANNELS, WebSocketTeletextTuner } from "./wsStreamClient";
 
 interface LoadedPageMeta {
@@ -90,6 +91,10 @@ async function bootstrap(): Promise<void> {
   const btnCrtFx = el<HTMLButtonElement>("btn-crt-fx");
   const btn8085Drawer = el<HTMLButtonElement>("btn-8085-drawer");
   const btnLiveDrawer = el<HTMLButtonElement>("btn-live-drawer");
+  const btnOpenSources = el<HTMLButtonElement>("btn-open-sources");
+  const btnCloseSources = el<HTMLButtonElement>("btn-close-sources");
+  const sourcesDialog = el<HTMLDialogElement>("sources-dialog");
+  const sourcesDialogBody = el<HTMLDivElement>("sources-dialog-body");
 
   const drawer8085 = el<HTMLElement>("drawer-8085");
   const drawerLive = el<HTMLElement>("drawer-live");
@@ -530,6 +535,33 @@ async function bootstrap(): Promise<void> {
   btnLiveDrawer.addEventListener("click", () => {
     drawerLive.hidden = !drawerLive.hidden;
     btnLiveDrawer.classList.toggle("active", !drawerLive.hidden);
+  });
+
+  bindSourcesDialog({
+    dialog: sourcesDialog,
+    body: sourcesDialogBody,
+    openButton: btnOpenSources,
+    closeButton: btnCloseSources,
+    onJumpToPage: (pageCode) => {
+      if (!tvPoweredOn) {
+        tvPoweredOn = true;
+      }
+      if (isWebSocketChannel()) {
+        switchChannel(0);
+      }
+      if (pageCode === "695") {
+        audio.playBeep(1174.66, 0.03);
+        carousel.jumpImmediate("695");
+        mountPageIntoWasm("695");
+        carousel.setSubpageIndex(1);
+        engine.stageSubpageOn8085(1);
+        window.history.replaceState(null, "", "#page=695/2");
+        updateStatusIndicators();
+        renderContextBar("695");
+        return;
+      }
+      navigateToPage(pageCode);
+    },
   });
 
   chkBusEnable.addEventListener("change", () => {

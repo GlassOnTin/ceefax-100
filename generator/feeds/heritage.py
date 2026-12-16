@@ -1131,10 +1131,11 @@ def _build_p660_racing() -> str:
 
 def _build_p695_bbc_info() -> str:
     div = _div(Ctrl.MOSAIC_BLUE)
-    rows: dict[int, str] = {
+    fl = FastextLinks(0x198, 0x700, 0x888, 0x100, 0x8FF, 0x100)
+    sub1: dict[int, str] = {
         0: format_header_ol0(0x695),
         1: format_banner_row(
-            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC INFORMATION & ENGINEERING 695"
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC INFORMATION & ENGINEERING 695 1/2"
         ),
         3: pad_ol_payload(
             f"{esc(Ctrl.ALPHA_YELLOW)}{esc(Ctrl.DOUBLE_HEIGHT)}ABOUT CEEFAX (1974 - 2012)"
@@ -1169,13 +1170,13 @@ def _build_p695_bbc_info() -> str:
             Ctrl.ALPHA_CYAN, "for Raspberry Pi PAL VBI insertion."
         ),
         17: format_coloured_text_row(
-            Ctrl.ALPHA_YELLOW, "ENGINEERING PAGES:"
+            Ctrl.ALPHA_YELLOW, "ENGINEERING & DATA SOURCES:"
         ),
         18: format_coloured_text_row(
             Ctrl.ALPHA_WHITE, "Receiver Test 198   Telesoftware 700"
         ),
         19: format_coloured_text_row(
-            Ctrl.ALPHA_WHITE, "1980 Intel 8080/8085 Lab Tribute 888"
+            Ctrl.ALPHA_WHITE, "8085 Lab 888  Data Sources: Subpage 2/2"
         ),
         22: format_banner_row(
             Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "TEST 198   MICRO 700   8085 LAB 888"
@@ -1185,16 +1186,76 @@ def _build_p695_bbc_info() -> str:
         ),
         24: format_fastext_ol24("Test 198", "Micro700", "8085 Lab", "Main Idx"),
     }
+    sub2: dict[int, str] = {
+        0: format_header_ol0(0x695),
+        1: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "BBC CEEFAX   DATA SOURCES LIST    2/2"
+        ),
+        2: div,
+        3: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "LIVE FEEDS & PUBLIC APIS:"
+        ),
+        4: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "News/Sport/Ent 100-526: BBC RSS feeds"
+        ),
+        5: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "Football Scores/Tables 316/324: ESPN"
+        ),
+        6: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Weather/Ski/Marine 401-420: Open-Meteo"
+        ),
+        7: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "Floods 430: UK Env Agency   FX 220: ECB"
+        ),
+        8: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Charts 528: Apple Music  TV 600: TVMaze"
+        ),
+        9: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "On This Day 190: Wikimedia API"
+        ),
+        11: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "AI, RELAYS & EDITORIAL PAGES:"
+        ),
+        12: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Lead Copy/Stars 104-109/550: xAI Grok"
+        ),
+        13: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "Browser Sync: rss2json/jina/allorigins"
+        ),
+        14: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Local AI Mode: Chrome Gemini Nano"
+        ),
+        15: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "FTSE 205/Pools 339/Lotto 555/Racing 660"
+        ),
+        16: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "/Fun 540-590/Basic 701: Editorial/Demo"
+        ),
+        18: format_coloured_text_row(
+            Ctrl.ALPHA_YELLOW, "CREDITS: Bedstead CC0; VBIT2; P401 map"
+        ),
+        19: format_coloured_text_row(
+            Ctrl.ALPHA_CYAN, "P Kwan & NJ Dane (MIT); CH2-4 WS relays"
+        ),
+        20: format_coloured_text_row(
+            Ctrl.ALPHA_WHITE, "Click 'Information sources' below TV."
+        ),
+        22: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_YELLOW, "TEST 198   MICRO 700   8085 LAB 888"
+        ),
+        23: format_banner_row(
+            Ctrl.ALPHA_BLUE, Ctrl.ALPHA_WHITE, "CEEFAX 100 DATA PROVENANCE BULLETIN"
+        ),
+        24: format_fastext_ol24("Test 198", "Micro700", "8085 Lab", "Main Idx"),
+    }
     return build_tti(
         PageSpec(
             page_number=0x695,
-            description="BBC Information and Ceefax History",
+            description="BBC Information and Ceefax Data Sources",
             source_path="P695.tti",
             subpages=[
-                SubpageSpec(
-                    rows=rows,
-                    fastext=FastextLinks(0x198, 0x700, 0x888, 0x100, 0x8FF, 0x100),
-                )
+                SubpageSpec(rows=sub1, fastext=fl, cycle_seconds=18),
+                SubpageSpec(rows=sub2, fastext=fl, cycle_seconds=18),
             ],
         )
     )

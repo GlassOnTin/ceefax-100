@@ -13,6 +13,9 @@ import {
   extractTelesoftwarePayload,
 } from "../node_modules/.cache/ceefax-live-wire-test/telesoftware.js";
 import {
+  SOURCE_GROUPS,
+} from "../node_modules/.cache/ceefax-live-wire-test/sourcesCatalog.js";
+import {
   carouselLeadRows,
   entIndexRows,
   extraSportLeadRows,
@@ -132,6 +135,25 @@ assert.deepEqual(wireParagraphs("Summary.", ["Body one is long enough to be kept
   const ts = extractTelesoftwarePayload(p701Raw);
   assert.ok(ts && ts.programBytes.length > 100 && ts.crcValid, "P701 CRC-16 must verify");
 }
+{
+  const manifest = JSON.parse(readFileSync(resolve(here, "../../pages/manifest.json"), "utf8"));
+  const validPages = new Set(manifest.pages.map((p) => p.page));
+  const indexHtml = readFileSync(resolve(here, "../index.html"), "utf8");
+  assert.ok(indexHtml.includes('id="btn-open-sources"'), "Discrete bottom link present in index.html");
+  assert.ok(indexHtml.includes('id="sources-dialog"'), "Sources modal dialog present in index.html");
+  assert.ok(SOURCE_GROUPS.length >= 4);
+  for (const group of SOURCE_GROUPS) {
+    for (const entry of group.entries) {
+      assert.ok(entry.links.length > 0, `${entry.name} must list at least one reference link`);
+      for (const link of entry.links) {
+        assert.match(link.url, /^https?:\/\/.+/, `Invalid source URL for ${link.label}`);
+      }
+      for (const pg of entry.quickJumpPages) {
+        assert.ok(validPages.has(pg), `Sources catalog quick-jump page ${pg} missing in manifest`);
+      }
+    }
+  }
+}
 console.log(
-  `Live wire layout OK: ${patches.length} story rows + Sport/Ent sections verified on P104, P101, P100, P102, P103, P150, P300-340 and P500.`,
+  `Live wire layout OK: ${patches.length} story rows + Sport/Ent sections + Sources catalog verified on P104, P101, P100, P102, P103, P150, P300-340, P500 and P695.`,
 );

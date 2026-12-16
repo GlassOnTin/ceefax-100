@@ -1,6 +1,6 @@
 # Ceefax 100
 
-World System Teletext Level 1 / Level 2.5 viewer and 118-page VBIT2 `.tti` broadcast carousel (`197` subpage frames across magazines `100` to `888`), dedicated to 1980 Intel 8080/85 CRT character-display experiments.
+World System Teletext Level 1 / Level 2.5 viewer and 118-page VBIT2 `.tti` broadcast carousel (`198` subpage frames across magazines `100` to `888`), dedicated to 1980 Intel 8080/85 CRT character-display experiments.
 
 - Live CRT viewer: <https://glassontin.github.io/ceefax-100/>
 - Live carousel manifest: <https://glassontin.github.io/ceefax-100/pages/manifest.json>
@@ -23,7 +23,7 @@ World System Teletext Level 1 / Level 2.5 viewer and 118-page VBIT2 `.tti` broad
 
 ## Repository Layout
 
-- `pages/` holds 118 VBIT2 7-bit ASCII `.tti` files (`197` subpage frames) with zero dead directory or Fastext links across magazines `100` to `888`.
+- `pages/` holds 118 VBIT2 7-bit ASCII `.tti` files (`198` subpage frames) with zero dead directory or Fastext links across magazines `100` to `888`.
 - `wasm-core/` is the Rust/WebAssembly decoder and compositor (`ceefax-wasm-core`). It parses `.tti` and live WebSocket packets, runs both the Mullard SAA5050 Level 1 state machine and ETS 300 706 Level 2.5 (`Packet X/26` G2/diacritics and non-spacing cell colours, `Packet X/28` 32-colour 12-bit RGB CLUT, full-screen/row colour, Hamming `8/4` and `24/18` FEC), compiles browser JSON payloads into `.tti`, and executes a 33-byte Intel 8085A ROM at `0100H` that copies each `24x40` (`960-byte`, `03C0H`) page frame from `4000H` into video RAM at `8000H`.
 - `pages/P571.tti` to `P590.tti` are a tribute to the teletext the other channels carried: ORACLE (ITV, 1975 to 1992), Teletext Ltd (ITV, Channel 4 and S4C, 1993 to 2009) and Channel 4's own 4-Tel. `P571` indexes them: a twelve-question colour-button quiz on `572` to `585` (one question per page, a new set each day, after Channel 4's Bamboozle! which started on page 152), Pixel Press on `586` (after Digitiser), Sound Check on `587` (after Planet Sound), a three-subpage history on `588`, Mega-Zine reader letters on `589` and the Park Avenue teletext soap on `590`. The questions, copy and mosaic artwork are our own.
 - `web/` is the Vite + TypeScript 4:3 CRT viewer using the CC0 Bedstead font, a `CH1` to `CH5` multi-channel tuner (`CH1` local WASM carousel plus live `zxnet` / `nms-ceefax` / `teefax` / `chunkytext` / local `:8765` WebSocket VBI streams), a `LVL 1` / `LVL 2.5` hardware mode switch, an in-vision BBC1 Test Card and Studio Clock (`MIX` / `P150`), an infrared remote, interactive Zodiac jump pills on `P550`, CCITT CRC-16 verified `.bbc`/`.bas` download on `P700`/`P701`, startup live sync across BBC News, Sport, Entertainment, Open-Meteo weather, ESPN scores and ECB FX, and optional Chrome `LanguageModel` (Gemini Nano) local sub-editing.

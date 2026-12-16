@@ -98,6 +98,9 @@ export function bindRemoteControls(
     ) {
       return;
     }
+    if (document.querySelector("dialog[open]")) {
+      return;
+    }
     if (ev.metaKey || ev.ctrlKey || ev.altKey) {
       return;
     }

@@ -1,13 +1,13 @@
-DE,BBC Information and Ceefax History
+DE,BBC Information and Ceefax Data Sources
 DS,inserter
 SP,P695.tti
-PN,69500
-SC,0000
+PN,69501
+SC,0001
 PS,8000
 CT,18,T
 RE,0
 OL,0,  P695  CEEFAX 1 695 Sun 06 DecC16:05/42
-OL,1,D]CBBC INFORMATION & ENGINEERING 695    
+OL,1,D]CBBC INFORMATION & ENGINEERING 695 1/2
 OL,3,CMABOUT CEEFAX (1974 - 2012)            
 OL,4,                                        
 OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -20,10 +20,38 @@ OL,12,CTRANSMITTER & VBIT2 COMPATIBILITY:
 OL,13,FEvery page in this carousel is stored  
 OL,14,Fas pure 7-bit VBIT2 .tti packets ready 
 OL,15,Ffor Raspberry Pi PAL VBI insertion.    
-OL,17,CENGINEERING PAGES:                     
+OL,17,CENGINEERING & DATA SOURCES:            
 OL,18,GReceiver Test 198   Telesoftware 700   
-OL,19,G1980 Intel 8080/8085 Lab Tribute 888   
+OL,19,G8085 Lab 888  Data Sources: Subpage 2/2
 OL,22,D]CTEST 198   MICRO 700   8085 LAB 888  
 OL,23,D]GBBC ENGINEERING INFORMATION DEPT.    
+OL,24,ATest 198BMicro700 C8085 Lab FMain Idx  
+FL,198,700,888,100,8FF,100
+PN,69502
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P695  CEEFAX 1 695 Sun 06 DecC16:05/42
+OL,1,D]CBBC CEEFAX   DATA SOURCES LIST    2/2
+OL,2,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,3,CLIVE FEEDS & PUBLIC APIS:              
+OL,4,GNews/Sport/Ent 100-526: BBC RSS feeds  
+OL,5,FFootball Scores/Tables 316/324: ESPN   
+OL,6,GWeather/Ski/Marine 401-420: Open-Meteo 
+OL,7,FFloods 430: UK Env Agency   FX 220: ECB
+OL,8,GCharts 528: Apple Music  TV 600: TVMaze
+OL,9,FOn This Day 190: Wikimedia API         
+OL,11,CAI, RELAYS & EDITORIAL PAGES:          
+OL,12,GLead Copy/Stars 104-109/550: xAI Grok  
+OL,13,FBrowser Sync: rss2json/jina/allorigins 
+OL,14,GLocal AI Mode: Chrome Gemini Nano      
+OL,15,FFTSE 205/Pools 339/Lotto 555/Racing 660
+OL,16,G/Fun 540-590/Basic 701: Editorial/Demo 
+OL,18,CCREDITS: Bedstead CC0; VBIT2; P401 map 
+OL,19,FP Kwan & NJ Dane (MIT); CH2-4 WS relays
+OL,20,GClick 'Information sources' below TV.  
+OL,22,D]CTEST 198   MICRO 700   8085 LAB 888  
+OL,23,D]GCEEFAX 100 DATA PROVENANCE BULLETIN  
 OL,24,ATest 198BMicro700 C8085 Lab FMain Idx  
 FL,198,700,888,100,8FF,100

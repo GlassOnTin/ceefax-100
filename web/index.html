@@ -221,6 +221,34 @@
       </aside>
     </main>
 
+    <footer class="site-footer" aria-label="Information sources and attribution">
+      <button type="button" class="footer-sources-link" id="btn-open-sources">
+        Information sources &amp; attribution
+      </button>
+    </footer>
+
+    <dialog class="sources-dialog" id="sources-dialog" aria-labelledby="sources-dialog-title">
+      <div class="sources-dialog-frame">
+        <header class="sources-dialog-header">
+          <div>
+            <h2 id="sources-dialog-title">Sources of Information Presented</h2>
+            <p class="sources-dialog-lead">
+              Live public APIs, RSS feeds, relays, AI sub-editing, curated demo copy, and technical credits across Ceefax 100.
+            </p>
+          </div>
+          <div class="sources-dialog-actions">
+            <button type="button" class="mini-btn accent" id="btn-jump-p695" data-source-page="695">
+              P695 Teletext Credits
+            </button>
+            <button type="button" class="mini-btn" id="btn-close-sources" aria-label="Close sources dialog">
+              Close (Esc)
+            </button>
+          </div>
+        </header>
+        <div class="sources-dialog-body" id="sources-dialog-body"></div>
+      </div>
+    </dialog>
+
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
