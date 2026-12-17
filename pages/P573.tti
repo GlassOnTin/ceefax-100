@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 2/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GIn which year did the Channel Tunnel   
-OL,8,Gopen?                                  
-OL,10,A[RED]    G1998                         
-OL,12,B[GREEN]  G2002                         
-OL,14,C[YELLOW] G1990                         
-OL,16,F[CYAN]   G1994                         
+OL,7,GWhich vitamin does skin make in        
+OL,8,Gsunlight?                              
+OL,10,A[RED]    GVitamin D                    
+OL,12,B[GREEN]  GB12                          
+OL,14,C[YELLOW] GVitamin K                    
+OL,16,F[CYAN]   GVitamin C                    
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A1998    B2002     C1990     F1994      
-FL,584,584,584,574,8FF,100
+OL,24,AVitamin BB12      CVitamin KFVitamin C 
+FL,574,584,584,584,8FF,100

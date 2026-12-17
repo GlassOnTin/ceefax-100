@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 12/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GIn which year did BBC Ceefax begin     
-OL,8,Gregular broadcasts?                    
-OL,10,A[RED]    G1968                         
-OL,12,B[GREEN]  G1974                         
-OL,14,C[YELLOW] G1982                         
-OL,16,F[CYAN]   G1985                         
+OL,7,GWhich chess piece can only move        
+OL,8,Gdiagonally?                            
+OL,10,A[RED]    GRook                         
+OL,12,B[GREEN]  GPawn                         
+OL,14,C[YELLOW] GBishop                       
+OL,16,F[CYAN]   GKnight                       
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A1968    B1974     C1982     F1985      
-FL,584,585,584,584,8FF,100
+OL,24,ARook    BPawn     CBishop   FKnight    
+FL,584,584,585,584,8FF,100

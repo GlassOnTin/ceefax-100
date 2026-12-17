@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 5/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich vitamin does skin make in        
-OL,8,Gsunlight?                              
-OL,10,A[RED]    GVitamin K                    
-OL,12,B[GREEN]  GVitamin C                    
-OL,14,C[YELLOW] GVitamin D                    
-OL,16,F[CYAN]   GB12                          
+OL,7,GHow many strings does a standard violin
+OL,8,Ghave?                                  
+OL,10,A[RED]    GFive                         
+OL,12,B[GREEN]  GSix                          
+OL,14,C[YELLOW] GSeven                        
+OL,16,F[CYAN]   GFour                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AVitamin BVitamin CCVitamin DFB12       
-FL,584,584,577,584,8FF,100
+OL,24,AFive    BSix      CSeven    FFour      
+FL,584,584,584,577,8FF,100

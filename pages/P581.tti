@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 10/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich UK city has the postcode EH?     
-OL,10,A[RED]    GExeter                       
-OL,12,B[GREEN]  GHull                         
-OL,14,C[YELLOW] GEly                          
-OL,16,F[CYAN]   GEdinburgh                    
+OL,7,GWhat colour is an aircraft's flight    
+OL,8,Grecorder?                              
+OL,10,A[RED]    GOrange                       
+OL,12,B[GREEN]  GGrey                         
+OL,14,C[YELLOW] GBlue                         
+OL,16,F[CYAN]   GBlack                        
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AExeter  BHull     CEly      FEdinburgh 
-FL,584,584,584,582,8FF,100
+OL,24,AOrange  BGrey     CBlue     FBlack     
+FL,582,584,584,584,8FF,100
