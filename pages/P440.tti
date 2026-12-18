@@ -14,16 +14,16 @@ OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FAIRPORT          CODE  STATUS          
 OL,7,GHeathrow T2-T5   LHR   ON TIME (10C S  
 OL,8,FLondon Gatwick   LGW   ON TIME (10C S  
-OL,9,GManchester       MAN   ON TIME (9C SE  
-OL,10,FLondon Stansted  STN   ON TIME (8C S)  
-OL,11,GEdinburgh        EDI   ON TIME (9C S)  
-OL,12,FGlasgow Intl     GLA   ON TIME (9C S)  
-OL,13,GBelfast Intl     BFS   ON TIME (9C SW  
-OL,14,FCardiff Wales    CWL   ON TIME (10C S  
+OL,9,GManchester       MAN   ON TIME (9C S)  
+OL,10,FLondon Stansted  STN   ON TIME (9C S)  
+OL,11,GEdinburgh        EDI   ON TIME (9C SE  
+OL,12,FGlasgow Intl     GLA   ON TIME (9C SE  
+OL,13,GBelfast Intl     BFS   ON TIME (7C S)  
+OL,14,FCardiff Wales    CWL   ON TIME (8C W)  
 OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CNATS UK AIRSPACE & RUNWAY WX:          
-OL,18,GPeak UK wind: Aberdeen 36km/h (S).     
-OL,19,GLowest barometer: Edinburgh 979mb.     
+OL,18,GPeak UK wind: Aberdeen 32km/h (S).     
+OL,19,GLowest barometer: Edinburgh 977mb.     
 OL,22,D]CRAIL/ROADS 430  SHIPPING 404  MAP 401
 OL,23,D]GPASSENGERS: VERIFY WITH CARRIER DESK 
 OL,24,ATravel  BShipping CUK Map   FWthr 400  
