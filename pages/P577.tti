@@ -11,14 +11,13 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 6/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich Teletext Ltd magazine printed    
-OL,8,Greaders' own letters?                  
-OL,10,A[RED]    GBamboozle!                   
-OL,12,B[GREEN]  GMega-Zine                    
-OL,14,C[YELLOW] GDigitiser                    
-OL,16,F[CYAN]   GPlanet Sound                 
+OL,7,GWhat does a barometer measure?         
+OL,10,A[RED]    GWind speed                   
+OL,12,B[GREEN]  GHeat                         
+OL,14,C[YELLOW] GPressure                     
+OL,16,F[CYAN]   GHumidity                     
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ABamboozlBMega-ZineCDigitiserFPlanet    
-FL,584,578,584,584,8FF,100
+OL,24,AWind    BHeat     CPressure FHumidity  
+FL,584,584,578,584,8FF,100

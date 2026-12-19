@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 1/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich is the longest river in the      
-OL,8,GUnited Kingdom?                        
-OL,10,A[RED]    GSevern                       
-OL,12,B[GREEN]  GThames                       
-OL,14,C[YELLOW] GTrent                        
-OL,16,F[CYAN]   GClyde                        
+OL,7,GWhich English city stands on the River 
+OL,8,GLune?                                  
+OL,10,A[RED]    GLeicester                    
+OL,12,B[GREEN]  GLancaster                    
+OL,14,C[YELLOW] GLeeds                        
+OL,16,F[CYAN]   GLincoln                      
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ASevern  BThames   CTrent    FClyde     
-FL,573,584,584,584,8FF,100
+OL,24,ALeicesteBLancasterCLeeds    FLincoln   
+FL,584,573,584,584,8FF,100
