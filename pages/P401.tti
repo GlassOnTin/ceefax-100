@@ -9,26 +9,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
 OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G5C TO 9C  ZV`?0~G 8V%  F        Drizzle
+OL,3,G4C TO 9C  ZV`?0~G 7V%  F        Drizzle
 OL,4,FWIND 8KMH VZj**gppp                 
 OL,5,           ^ZV({5                
 OL,6,            ZV!'~G 9V!                
 OL,7,           ^ZV ~ow1                 
-OL,8,FThick     ^ZS*y?sp  C  Sunny spells
-OL,9,Fdrizzle   ^ZSj)"G  7S}                
-OL,10,       ^ZVp|t SxSg0               
-OL,11,       ZVnG 8VtS+"SG 6S               
-OL,12,       ZV+S`4S+|0             
-OL,13,        ZV+%*o!S" R *u  BMainly dry
-OL,14,             ^ZU`  R*G  8R}            
-OL,15,             ^ZUk|R            
-OL,16,             ^ZU'oG  5W}zt G  Light
-OL,17,ECloudy        ZUj^RG  8W G   rain
-OL,18,             ZUx|^G  8W'         
-OL,19,             ^ZU! +/'iQqp0        
-OL,20,             ^ZU  tG  8Q/!        
-OL,21,             ZU zG 6U^/s/Q/? A     Rain
-OL,22,            ZU8?' "'    "               
+OL,8,GLight     ^ZS*y?sp  C        Cloudy
+OL,9,Gdrizzle   ^ZSj)"G  7S}                
+OL,10,       ^ZWp|t SxSg0               
+OL,11,       ZWnG 8WtS+"SG 4S               
+OL,12,       ZW+S`4S+|0             
+OL,13,        ZW+%*o!S" R *u  B     Sunny
+OL,14,             ^ZS`  R*G  7R} B    spells
+OL,15,EClear sky   ^ZSk|U            
+OL,16,             ^ZS'oG  4V}zt         
+OL,17,               ZSj^UG  8V         
+OL,18,             ZSx|^G  8V'         
+OL,19,             ^ZS! +/'iVqp0        
+OL,20,             ^ZS  tG  9V/!        
+OL,21,             ZS zG 8S^/s/V/?           
+OL,22,            ZS8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@Ds_@|wKpZA`UB_wLs_w}ww]_}_wMDF
@@ -47,21 +47,21 @@ OL,4,FWIND 8KMH VZj**gppp
 OL,5,           ^ZV({5                
 OL,6,            ZV!'~G 8V!                
 OL,7,           ^ZV ~ow1                 
-OL,8,FThick     ^ZS*y?sp  C  Sunny spells
-OL,9,Fdrizzle   ^ZSj)"G  6S}                
-OL,10,       ^ZVp|t SxSg0               
-OL,11,       ZVnG 6VtS+"SG 4S               
-OL,12,       ZV+S`4S+|0             
-OL,13,        ZV+%*o!S" R *u  BMainly dry
-OL,14,             ^ZU`  R*G  6R}            
-OL,15,             ^ZUk|R            
-OL,16,             ^ZU'oG  4W}zt G  Light
-OL,17,ECloudy        ZUj^RG  7W G   rain
-OL,18,             ZUx|^G  7W'         
-OL,19,             ^ZU! +/'iQqp0        
-OL,20,             ^ZU  tG  8Q/!        
-OL,21,             ZU zG 6U^/s/Q/? A     Rain
-OL,22,            ZU8?' "'    "               
+OL,8,GLight     ^ZS*y?sp  C        Cloudy
+OL,9,Gdrizzle   ^ZSj)"G  6S}                
+OL,10,       ^ZWp|t SxSg0               
+OL,11,       ZWnG 6WtS+"SG 4S               
+OL,12,       ZW+S`4S+|0             
+OL,13,        ZW+%*o!S" R *u  B     Sunny
+OL,14,             ^ZS`  R*G  7R} B    spells
+OL,15,EClear sky   ^ZSk|U            
+OL,16,             ^ZS'oG  4V}zt         
+OL,17,               ZSj^UG  6V         
+OL,18,             ZSx|^G  7V'         
+OL,19,             ^ZS! +/'iVqp0        
+OL,20,             ^ZS  tG  8V/!        
+OL,21,             ZS zG 6S^/s/V/?           
+OL,22,            ZS8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
