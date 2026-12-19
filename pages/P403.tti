@@ -10,23 +10,23 @@ OL,0,  P403  CEEFAX 1 403 Sun 06 DecC16:05/42
 OL,1,D]C11-CITY UK OUTLOOK (1/4)             
 OL,2,FSCOTLAND: INVERNESS, ABERDEEN, EDIN.   
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,4,CINVERNESS  Sun 08:55-15:32  973mb      
-OL,5,G SAT  8 C/ 6 C  4.9mm Thick drizz      
-OL,6,G SUN  8 C/ 1 C  4.9mm Thick drizz      
-OL,7,G MON  4 C/ 0 C  0.9mm Light drizz      
-OL,8,G TUE  7 C/ 4 C  0.0mm Cloudy           
+OL,4,CINVERNESS  Sun 08:55-15:32  976mb      
+OL,5,G SAT  8 C/ 6 C  5.8mm Thick drizz      
+OL,6,G SUN  8 C/-1 C  3.0mm Drizzle          
+OL,7,G MON  5 C/ 0 C  0.8mm Drizzle          
+OL,8,G TUE  6 C/ 4 C  0.0mm Cloudy           
 OL,9,                                        
-OL,10,CABERDEEN   Sun 08:44-15:26  974mb      
-OL,11,G SAT  9 C/ 8 C  8.8mm Thick drizz      
-OL,12,G SUN  9 C/ 2 C  4.9mm Thick drizz      
-OL,13,G MON  4 C/ 0 C  4.5mm Thick drizz      
-OL,14,G TUE  5 C/-2 C  0.0mm Cloudy           
+OL,10,CABERDEEN   Sun 08:44-15:26  976mb      
+OL,11,G SAT  9 C/ 8 C  8.4mm Light rain       
+OL,12,G SUN  9 C/ 2 C  8.4mm Light rain       
+OL,13,G MON  5 C/ 1 C  4.8mm Light rain       
+OL,14,G TUE  5 C/ 0 C  0.0mm Cloudy           
 OL,15,                                        
-OL,16,CEDINBURGH  Sun 08:40-15:38  965mb      
-OL,17,G SAT  8 C/ 7 C  7.9mm Light rain       
-OL,18,G SUN  8 C/ 2 C  6.1mm Light rain       
-OL,19,G MON  3 C/-1 C  2.4mm Snow             
-OL,20,G TUE  5 C/ 0 C  0.0mm Sunny spell      
+OL,16,CEDINBURGH  Sun 08:40-15:38  968mb      
+OL,17,G SAT  8 C/ 6 C  2.3mm Drizzle          
+OL,18,G SUN  8 C/ 2 C  8.3mm Light rain       
+OL,19,G MON  4 C/ 0 C  2.9mm Light rain       
+OL,20,G TUE  6 C/ 2 C  0.0mm Cloudy           
 OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 11-STATION RAIN & SUN OUTLOOK 
 OL,24,AUK Map  BSummary  CShipping FMain Index
@@ -44,23 +44,23 @@ OL,0,  P403  CEEFAX 1 403 Sun 06 DecC16:05/42
 OL,1,D]C11-CITY UK OUTLOOK (2/4)             
 OL,2,FN. IRELAND & NORTH: BFS, NCL, MAN      
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,4,CBELFAST    Sun 08:42-15:58  967mb      
-OL,5,G SAT  9 C/ 7 C  9.5mm Light rain       
-OL,6,G SUN  9 C/ 4 C  5.2mm Thick drizz      
-OL,7,G MON  7 C/ 3 C  5.9mm Light rain       
-OL,8,G TUE  6 C/ 1 C  0.0mm Cloudy           
+OL,4,CBELFAST    Sun 08:42-15:58  973mb      
+OL,5,G SAT  9 C/ 6 C 10.6mm Light rain       
+OL,6,G SUN  9 C/ 4 C  5.8mm Light rain       
+OL,7,G MON  7 C/ 4 C 14.2mm Rain             
+OL,8,G TUE  6 C/ 4 C  0.0mm Cloudy           
 OL,9,                                        
-OL,10,CNEWCASTLE  Sun 08:28-15:38  967mb      
-OL,11,G SAT  8 C/ 4 C  3.7mm Thick drizz      
-OL,12,G SUN  8 C/ 2 C  0.8mm Light drizz      
-OL,13,G MON  4 C/ 0 C  9.0mm Light rain       
-OL,14,G TUE  5 C/ 2 C  0.0mm Cloudy           
+OL,10,CNEWCASTLE  Sun 08:28-15:38  969mb      
+OL,11,G SAT  8 C/ 3 C  1.6mm Drizzle          
+OL,12,G SUN  7 C/ 2 C  3.0mm Light rain       
+OL,13,G MON  2 C/-1 C 16.5mm Rain             
+OL,14,G TUE  6 C/ 2 C  0.0mm Sunny spell      
 OL,15,                                        
-OL,16,CMANCHESTER Sun 08:21-15:50  967mb      
-OL,17,G SAT  9 C/ 4 C  2.0mm Drizzle          
-OL,18,G SUN  7 C/ 2 C  0.2mm Light drizz      
-OL,19,G MON  6 C/ 2 C  5.7mm Thick drizz      
-OL,20,G TUE  6 C/ 2 C  0.0mm Cloudy           
+OL,16,CMANCHESTER Sun 08:21-15:50  970mb      
+OL,17,G SAT  8 C/ 6 C  1.9mm Drizzle          
+OL,18,G SUN  8 C/ 3 C  0.1mm Light drizz      
+OL,19,G MON  6 C/ 1 C 10.2mm Light rain       
+OL,20,G TUE  7 C/ 3 C  0.0mm Cloudy           
 OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 11-STATION RAIN & SUN OUTLOOK 
 OL,24,AUK Map  BSummary  CShipping FMain Index
@@ -79,22 +79,22 @@ OL,1,D]C11-CITY UK OUTLOOK (3/4)
 OL,2,FWALES & MIDLANDS: CDF, STF, CAMB.      
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CCARDIFF    Sun 08:14-16:05  973mb      
-OL,5,G SAT 10 C/ 8 C  9.4mm Rain             
-OL,6,G SUN 10 C/ 5 C  0.8mm Drizzle          
-OL,7,G MON 10 C/ 3 C  7.8mm Light rain       
-OL,8,G TUE  8 C/ 1 C  0.0mm Cloudy           
+OL,5,G SAT 10 C/ 8 C 12.4mm Rain             
+OL,6,G SUN 10 C/ 5 C  0.1mm Light drizz      
+OL,7,G MON 10 C/ 4 C 10.4mm Rain             
+OL,8,G TUE  8 C/ 3 C  0.0mm Cloudy           
 OL,9,                                        
-OL,10,CSTAFFORD   Sun 08:17-15:53  964mb      
-OL,11,G SAT  8 C/ 4 C  2.1mm Thick drizz      
-OL,12,G SUN  7 C/ 2 C  0.2mm Light drizz      
-OL,13,G MON  6 C/ 0 C 11.4mm Light rain       
+OL,10,CSTAFFORD   Sun 08:17-15:53  967mb      
+OL,11,G SAT  8 C/ 4 C  2.4mm Thick drizz      
+OL,12,G SUN  8 C/ 3 C  0.7mm Light drizz      
+OL,13,G MON  6 C/ 0 C  9.9mm Light rain       
 OL,14,G TUE  6 C/ 0 C  0.3mm Light drizz      
 OL,15,                                        
-OL,16,CCAMBRIDGE  Sun 08:05-15:48  975mb      
-OL,17,G SAT 10 C/ 6 C  1.3mm Drizzle          
-OL,18,G SUN  7 C/ 4 C  0.5mm Light drizz      
-OL,19,G MON  6 C/ 2 C 10.3mm Light rain       
-OL,20,G TUE  6 C/ 2 C  2.0mm Thick drizz      
+OL,16,CCAMBRIDGE  Sun 08:05-15:48  977mb      
+OL,17,G SAT  9 C/ 6 C  0.8mm Drizzle          
+OL,18,G SUN  8 C/ 5 C  3.0mm Light rain       
+OL,19,G MON  7 C/ 1 C  5.7mm Thick drizz      
+OL,20,G TUE  7 C/ 2 C  0.0mm Cloudy           
 OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 11-STATION RAIN & SUN OUTLOOK 
 OL,24,AUK Map  BSummary  CShipping FMain Index
@@ -112,20 +112,20 @@ OL,0,  P403  CEEFAX 1 403 Sun 06 DecC16:05/42
 OL,1,D]C11-CITY UK OUTLOOK (4/4)             
 OL,2,FSOUTHERN ENGLAND & SUN/PRESSURE        
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,4,CLONDON     Sun 08:02-15:52  976mb      
-OL,5,G SAT 10 C/ 8 C  4.7mm Light rain       
-OL,6,G SUN  9 C/ 7 C  6.2mm Rain             
-OL,7,G MON  8 C/ 5 C  3.7mm Thick drizz      
-OL,8,G TUE  7 C/ 4 C  0.2mm Light drizz      
+OL,4,CLONDON     Sun 08:02-15:52  977mb      
+OL,5,G SAT 10 C/ 8 C  8.2mm Rain             
+OL,6,G SUN  9 C/ 7 C  0.0mm Cloudy           
+OL,7,G MON  8 C/ 4 C  6.3mm Thick drizz      
+OL,8,G TUE  8 C/ 3 C  0.0mm Cloudy           
 OL,9,                                        
-OL,10,CEXETER     Sun 08:12-16:10  974mb      
-OL,11,G SAT 10 C/ 6 C 17.1mm Rain             
-OL,12,G SUN  9 C/ 7 C  0.8mm Light drizz      
-OL,13,G MON 10 C/ 2 C  4.8mm Drizzle          
-OL,14,G TUE  8 C/-3 C  0.0mm Sunny spell      
+OL,10,CEXETER     Sun 08:12-16:10  972mb      
+OL,11,G SAT 10 C/ 6 C 11.2mm Rain             
+OL,12,G SUN  9 C/ 6 C  0.0mm Cloudy           
+OL,13,G MON 10 C/ 4 C  7.2mm Light rain       
+OL,14,G TUE  9 C/ 4 C  0.0mm Cloudy           
 OL,15,                                        
 OL,16,CUK SUNLIGHT & BAROMETER EXTREMES:      
-OL,17,FPressure: London 976mb / Stafford 964mb
+OL,17,FPressure: Cambridge 977mb / Stafford 96
 OL,18,GDaylight: Inv 08:55-15:32 Lon 08:02-15:
 OL,22,D]CUK MAP 401   SUMMARY 402   SHIP 404  
 OL,23,D]GCEEFAX 11-STATION RAIN & SUN OUTLOOK 
