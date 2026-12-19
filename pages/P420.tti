@@ -12,12 +12,12 @@ OL,3,CMSKIFAX & MOUNTAIN CONDITIONS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FRESORT      CM   FRZ  TMP NW WEATHER   
-OL,7,GCHAMONIX     13 2410   7C  0 Cloudy    
-OL,8,FZERMATT      33 2160   3C  0 Sunny spel
-OL,9,GVAL D'ISERE 126 2130   2C  0 Cloudy    
-OL,10,FST ANTON     32 2240   3C  0 Mainly dry
-OL,11,GCAIRNGORM     0 1390   3C  0 Light driz
-OL,12,FGLENCOE       0 1320   5C  0 Drizzle   
+OL,7,GCHAMONIX     13 2040   5C  0 Light rain
+OL,8,FZERMATT      35 2170   3C  0 Fair      
+OL,9,GVAL D'ISERE 127 2120   1C  0 Fair      
+OL,10,FST ANTON     31 2320   3C  0 Mainly dry
+OL,11,GCAIRNGORM     0 1400   3C  0 Light driz
+OL,12,FGLENCOE       0 1420   6C  0 Light driz
 OL,14,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,15,CFRZ = Freezing level (metres ASL)      
 OL,16,GNW  = 24h snowfall depth (cm)          
@@ -38,14 +38,14 @@ OL,3,CMHOLIDAY SUN & UK COASTS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FRESORT     REGION  NOW MAX UV OUTLOOK  
-OL,7,GTENERIFE   Canary  21C 22C  4 Sun spell
-OL,8,FLANZAROTE  Canary  21C 23C  4 Cloudy   
-OL,9,GFARO       Algarve 16C 18C  3 Sun spell
-OL,10,FPALMA      Majorca 17C 20C  3 Cloudy   
+OL,7,GTENERIFE   Canary  19C 22C  4 Sun spell
+OL,8,FLANZAROTE  Canary  19C 23C  4 Sun spell
+OL,9,GFARO       Algarve 14C 18C  3 Sun spell
+OL,10,FPALMA      Majorca 18C 20C  3 Cloudy   
 OL,11,GVALLETTA   Malta   16C 20C  3 Mainly dr
-OL,12,FATHENS     Greece  14C 16C  3 Sun spell
+OL,12,FATHENS     Greece  13C 16C  3 Sun spell
 OL,13,GTORQUAY    Devon    7C 11C  0 Cloudy   
-OL,14,FB'MOUTH    Dorset   9C 10C  0 Lt drizzl
+OL,14,FB'MOUTH    Dorset   8C 10C  0 Rain     
 OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CAlpine & Highland Skifax report on 1/2.
 OL,18,GFlight operations & UK gateways on 440.

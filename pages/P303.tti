@@ -1,8 +1,8 @@
 DE,Football Story 303
 DS,inserter
 SP,P303.tti
-PN,30301
-SC,0001
+PN,30300
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,56 +10,16 @@ OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CJAISSLE'S IMPROVING NEWCASTLE ARE      
-OL,5,CPREMIER LEAGUE'S BEST AWAY TEAM        
-OL,6,GNewcastle supporters suffered a painful
-OL,7,Gexperience in their last match at St   
-OL,8,GJames' Park with a derby loss to       
-OL,9,GSunderland, but the Magpies' travelling
-OL,10,Gfans are having plenty to celebrate.   
-OL,11,                                        
-OL,12,FA 4-1 win at Brentford on Saturday was 
-OL,13,FNewcastle's fifth away from home this  
-OL,14,Fseason, and no club in the top flight  
-OL,15,Fhas picked up more points on their     
-OL,16,Ftravels than their 16.                 
-OL,17,                                        
-OL,18,FIt has also been the perfect response  
-OL,19,Ffrom Matthias Jaissle's side following 
-OL,20,Fthe 1-0 loss to Sunderland on 6        
-OL,21,FDecember.                              
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 304       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,304,302,316,100,8FF,100
-PN,30302
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: JAISSLE'S IMPROVING NEWCASTLE    
-OL,5,GAfter conceding early to Brentford's   
-OL,6,GDango Ouattara, the game turned when   
-OL,7,GBees goalkeeper Caoimhin Kelleher was  
-OL,8,Gsent off for fouling Joelinton outside 
-OL,9,Gthe penalty area.                      
+OL,4,CGAKPO NETS TWICE AS LIVERPOOL BEAT     
+OL,5,CSPURS TO KEEP PRESSURE ON TOP TWO      
+OL,6,GCody Gakpo's double gives Liverpool a  
+OL,7,G2-1 win over Tottenham in a tightly    
+OL,8,Gcontested fixture, to move third in the
+OL,9,GPremier League.                        
 OL,10,                                        
-OL,11,FBut Newcastle took full advantage with 
-OL,12,FHarvey Barnes scoring the first of his 
-OL,13,Ftwo goals from the following free-kick,
-OL,14,Fwith Joelinton and Matias              
-OL,15,FFernandez-Perdo also on the scoresheet.
-OL,16,                                        
-OL,17,FThat is now seven goals in seven days  
-OL,18,Fon the road, following an easy 3-0 win 
-OL,19,Fat Ipswich Town last Saturday, when    
-OL,20,Fthey scored three times in the opening 
-OL,21,Fnine minutes.                          
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 304       
+OL,11,FMATCH REPORT: Premier League -         
+OL,12,FLiverpool 2-1 Tottenham                
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 304       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,304,302,316,100,8FF,100

@@ -1,8 +1,8 @@
 DE,Football Story 310
 DS,inserter
 SP,P310.tti
-PN,31000
-SC,0000
+PN,31001
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,14 +10,52 @@ OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CRUSSO SCORES HAT-TRICK AS ARSENAL      
-OL,5,CTHRASH INTER                           
-OL,6,GAlessia Russo scores a hat-trick as    
-OL,7,GArsenal thrash Inter Milan in Italy -  
-OL,8,Gbut they still have to settle for a    
-OL,9,Gplace in the Women's Champions League  
-OL,10,Gknockout play-offs.                    
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 303       
+OL,4,CSTEVE MCCLAREN TAKES INTERIM CHARGE OF 
+OL,5,CROTHERHAM AFTER BRUCE SACKING          
+OL,6,GLeague Two strugglers Rotherham United 
+OL,7,Gsack boss Alex Bruce after less than   
+OL,8,Gfive months in charge.                 
+OL,9,                                        
+OL,10,FThe 41-year-old, son of former         
+OL,11,FBirmingham, Hull City and Newcastle    
+OL,12,Fboss Steve, was appointed on a two-year
+OL,13,Fdeal on 30 June for his first role in  
+OL,14,FEFL management.                        
+OL,15,                                        
+OL,16,FThe Millers had suffered two           
+OL,17,Frelegations in three seasons to drop   
+OL,18,Ffrom the Championship to League Two but
+OL,19,Fare now bottom of the fourth tier with 
+OL,20,Fjust three wins from 19 games.         
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 303       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,303,302,316,100,8FF,100
+PN,31002
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: STEVE MCCLAREN TAKES INTERIM     
+OL,5,GThe 3-1 defeat away at Port Vale was   
+OL,6,Gtheir ninth in 19 games this season,   
+OL,7,Gand third in a row, and proved to be   
+OL,8,GBruce's final game in charge.          
+OL,9,                                        
+OL,10,FMcClaren was made Rotherham's head of  
+OL,11,Ffootball in May and will be supported  
+OL,12,Fby Richard Wood while a successor is   
+OL,13,Ffound, the club said.                  
+OL,14,                                        
+OL,15,FIt is McLaren's first role in charge of
+OL,16,Fa club side since he was at the helm at
+OL,17,FQueens Park Rangers between 2018 and   
+OL,18,F2019.                                  
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 303       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,303,302,316,100,8FF,100

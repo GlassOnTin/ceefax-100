@@ -15,9 +15,9 @@ OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G 1 Arsenal       15 10  4  1  25 12  34
 OL,8,F 2 Man City      16  9  4  3  32 21  31
-OL,9,G 3 Brighton      15  8  3  4  28 11  27
-OL,10,F 4 Leeds         16  7  6  3  22 12  27
-OL,11,G 5 Liverpool     15  7  5  3  21 15  26
+OL,9,G 3 Liverpool     16  8  5  3  23 16  29
+OL,10,F 4 Brighton      15  8  3  4  28 11  27
+OL,11,G 5 Leeds         16  7  6  3  22 12  27
 OL,12,F 6 Brentford     16  6  7  3  29 17  25
 OL,13,G 7 Newcastle     16  7  4  5  25 21  25
 OL,14,F 8 Hull          16  6  6  4  22 16  24
@@ -41,7 +41,7 @@ OL,4,CPREMIER LEAGUE (11-20)            2/4
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G11 Aston Villa   15  5  7  3  27 23  22
-OL,8,F12 Spurs         15  5  5  5  16 15  20
+OL,8,F12 Spurs         16  5  5  6  17 17  20
 OL,9,G13 Everton       15  4  6  5  17 21  18
 OL,10,F14 Coventry      16  5  1 10  17 34  16
 OL,11,G15 Nottm Forest  15  3  6  6  15 20  15

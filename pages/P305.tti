@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30501
-SC,0001
+PN,30500
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,52 +10,16 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CDOOR 'EVEN MORE CLOSED' ON ENDRICK EXIT
-OL,5,C- MOURINHO                             
-OL,6,GReal Madrid manager Jose Mourinho says 
-OL,7,GEndrick's chances of leaving the club  
-OL,8,Ghave only got worse after the striker's
-OL,9,Gpublic request to depart.              
+OL,4,CBARNES SCORES TWICE AS NEWCASTLE COME  
+OL,5,CBACK TO THRASH BRENTFORD               
+OL,6,GHarvey Barnes scores twice as Newcastle
+OL,7,GUnited come from behind to beat 10-man 
+OL,8,GBrentford 4-1 at the Gtech Community   
+OL,9,GStadium in the Premier League.         
 OL,10,                                        
-OL,11,FThe 20-year-old Brazil forward says he 
-OL,12,Fwants to leave because of a lack of    
-OL,13,Fplaying time.                          
-OL,14,                                        
-OL,15,FEndrick has been limited to 10         
-OL,16,Fappearances for Real Madrid this       
-OL,17,Fseason, with eight of those coming as a
-OL,18,Fsubstitute.                            
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,306,302,316,100,8FF,100
-PN,30502
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: DOOR 'EVEN MORE CLOSED' ON       
-OL,5,G"If the door was closed before [to him 
-OL,6,Gleaving], it's even more so now," said 
-OL,7,GMourinho prior to his side's La Liga   
-OL,8,Ggame against Deportivo de A Coruna on  
-OL,9,GSunday.                                
-OL,10,                                        
-OL,11,FEndrick said he wanted to leave        
-OL,12,Ffollowing only his second start of the 
-OL,13,Fcampaign in the 3-1 Copa del Rey win at
-OL,14,Fsemi-professional side Real Avila on   
-OL,15,FThursday.                              
-OL,16,                                        
-OL,17,FMourinho insisted a picture he posted  
-OL,18,Fon social media of him hugging Endrick 
-OL,19,Fat a Christmas lunch at Real Madrid was
-OL,20,Fnot staged.                            
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
+OL,11,FMATCH REPORT: Premier League -         
+OL,12,FBrentford 1-4 Newcastle United         
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100
