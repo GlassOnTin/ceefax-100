@@ -15,8 +15,8 @@ OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G 1 Arsenal       15 10  4  1  25 12  34
 OL,8,F 2 Man City      16  9  4  3  32 21  31
-OL,9,G 3 Liverpool     16  8  5  3  23 16  29
-OL,10,F 4 Brighton      15  8  3  4  28 11  27
+OL,9,G 3 Brighton      16  9  3  4  32 11  30
+OL,10,F 4 Liverpool     16  8  5  3  23 16  29
 OL,11,G 5 Leeds         16  7  6  3  22 12  27
 OL,12,F 6 Brentford     16  6  7  3  29 17  25
 OL,13,G 7 Newcastle     16  7  4  5  25 21  25
@@ -42,14 +42,14 @@ OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G11 Aston Villa   15  5  7  3  27 23  22
 OL,8,F12 Spurs         16  5  5  6  17 17  20
-OL,9,G13 Everton       15  4  6  5  17 21  18
-OL,10,F14 Coventry      16  5  1 10  17 34  16
-OL,11,G15 Nottm Forest  15  3  6  6  15 20  15
-OL,12,F16 Fulham        16  2  7  7  15 23  13
-OL,13,G17 Sunderland    15  3  4  8  12 23  13
-OL,14,F18 Ipswich       15  3  3  9  18 31  12
-OL,15,G19 Man Utd       15  2  5  8  19 32  11
-OL,16,F20 C Palace      15  3  2 10  20 36  11
+OL,9,G13 Nottm Forest  16  4  6  6  17 21  18
+OL,10,F14 Everton       16  4  6  6  18 23  18
+OL,11,G15 Coventry      16  5  1 10  17 34  16
+OL,12,F16 Sunderland    16  3  5  8  14 25  14
+OL,13,G17 Fulham        16  2  7  7  15 23  13
+OL,14,F18 C Palace      16  3  3 10  22 38  12
+OL,15,G19 Ipswich       16  3  3 10  18 35  12
+OL,16,F20 Man Utd       15  2  5  8  19 32  11
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
