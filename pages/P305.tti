@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30500
-SC,0000
+PN,30501
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,54 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CBARNES SCORES TWICE AS NEWCASTLE COME  
-OL,5,CBACK TO THRASH BRENTFORD               
-OL,6,GHarvey Barnes scores twice as Newcastle
-OL,7,GUnited come from behind to beat 10-man 
-OL,8,GBrentford 4-1 at the Gtech Community   
-OL,9,GStadium in the Premier League.         
-OL,10,                                        
-OL,11,FMATCH REPORT: Premier League -         
-OL,12,FBrentford 1-4 Newcastle United         
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
+OL,4,CWHY REAL MADRID ARE THRIVING IN EUROPE 
+OL,5,CBUT STUMBLING IN LA LIGA               
+OL,6,GReal Madrid have enjoyed a perfect     
+OL,7,GChampions League run this season, but  
+OL,8,Gare misfiring in La Liga. BBC Sport    
+OL,9,Glooks at why they appear like two      
+OL,10,Gdifferent sides.                       
+OL,11,                                        
+OL,12,FReal Madrid have shown markedly        
+OL,13,Fdifferent sides under Jose Mourinho    
+OL,14,Fthis season, with a perfect Champions  
+OL,15,FLeague record at odds with their       
+OL,16,Finconsistent domestic form.            
+OL,17,                                        
+OL,18,FAs La Liga heads into its winter break,
+OL,19,FLos Blancos sit 11 points behind       
+OL,20,FBarcelona, albeit with a game in hand  
+OL,21,Fagainst Deportivo La Coruna on Sunday. 
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,306,302,316,100,8FF,100
+PN,30502
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: WHY REAL MADRID ARE THRIVING IN  
+OL,5,GHaving dropped valuable points,        
+OL,6,GMourinho's side have allowed their     
+OL,7,Grivals to establish a commanding lead  
+OL,8,Gat the top of the table.               
+OL,9,                                        
+OL,10,FIn Europe, however, it has been a      
+OL,11,Fdifferent story. Madrid have won all   
+OL,12,Fsix of their opening Champions League  
+OL,13,Fmatches, beating Inter Milan, Roma, RB 
+OL,14,FLeipzig, AEK Athens, PSV Eindhoven and 
+OL,15,FArsenal, scoring 22 goals in the       
+OL,16,Fprocess.                               
+OL,17,                                        
+OL,18,FTheir 4-2 victory over the Gunners was 
+OL,19,Fparticularly impressive.               
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100

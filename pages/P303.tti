@@ -1,8 +1,8 @@
 DE,Football Story 303
 DS,inserter
 SP,P303.tti
-PN,30300
-SC,0000
+PN,30301
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,53 @@ OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CGAKPO NETS TWICE AS LIVERPOOL BEAT     
-OL,5,CSPURS TO KEEP PRESSURE ON TOP TWO      
-OL,6,GCody Gakpo's double gives Liverpool a  
-OL,7,G2-1 win over Tottenham in a tightly    
-OL,8,Gcontested fixture, to move third in the
-OL,9,GPremier League.                        
-OL,10,                                        
-OL,11,FMATCH REPORT: Premier League -         
-OL,12,FLiverpool 2-1 Tottenham                
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 304       
+OL,4,CMAN UTD'S JANUARY SIGNINGS NEED        
+OL,5,C'MENTALITY FOR A RELEGATION BATTLE'    
+OL,6,GTony Pulis explains what Manchester    
+OL,7,GUnited boss Mauricio Pochettino needs  
+OL,8,Gfrom any January signings, and why a   
+OL,9,Gtweak in playing style is necessary    
+OL,10,Gtoo.                                   
+OL,11,                                        
+OL,12,FThat was my answer to one chairman who 
+OL,13,Fasked me what I needed from the players
+OL,14,FI wanted to bring into a struggling    
+OL,15,Fclub - and exactly the same will apply 
+OL,16,Fto Manchester United in the January    
+OL,17,Ftransfer window.                       
+OL,18,                                        
+OL,19,FIf it continues, this group of players 
+OL,20,Fwill actually take the club down.      
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 304       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,304,302,316,100,8FF,100
+PN,30302
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: MAN UTD'S JANUARY SIGNINGS NEED  
+OL,5,GIt was never easy finding players with 
+OL,6,Gthe right mentality to come into a     
+OL,7,Grelegation battle - and they are hard  
+OL,8,Gto find today, too - but they would    
+OL,9,Gstill be worth their weight in gold to 
+OL,10,GMauricio Pochettino.                   
+OL,11,                                        
+OL,12,FOne thing is already clear to me from  
+OL,13,FPochettino's first five Premier League 
+OL,14,Fgames in charge. With this group of    
+OL,15,Fplayers an open, possession-based      
+OL,16,Fstrategy will just not work,           
+OL,17,Firrespective of some people connected  
+OL,18,Fto the club still believing it is the  
+OL,19,Fright direction to take.               
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 304       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,304,302,316,100,8FF,100

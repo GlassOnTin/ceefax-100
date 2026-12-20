@@ -1,8 +1,8 @@
 DE,Football Story 307
 DS,inserter
 SP,P307.tti
-PN,30700
-SC,0000
+PN,30701
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,55 @@ OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCOVENTRY EARN LATE POINT TO EXTEND     
-OL,5,CBOURNEMOUTH'S WINLESS RUN              
-OL,6,GSubstitute Tatsuhiro Sakamoto's        
-OL,7,G89th-minute equaliser earns Coventry   
-OL,8,GCity a 1-1 away draw at Bournemouth, as
-OL,9,GMarco Rose's side go six games without 
-OL,10,Ga win in all competitions.             
+OL,4,CSPURS CRYING OUT FOR A GOALSCORER - AND
+OL,5,CA PENALTY                              
+OL,6,GTottenham Hotspur desperately need a   
+OL,7,Ggoalscorer, with Dominic Solanke       
+OL,8,Gmissing a sitter in the defeat at      
+OL,9,GLiverpool and penalties proving        
+OL,10,Gelusive.                               
 OL,11,                                        
-OL,12,FMATCH REPORT: Premier League -         
-OL,13,FBournemouth 1-1 Coventry City          
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 308       
+OL,12,FThe pantheon of great Tottenham Hotspur
+OL,13,Fstrikers conjures iconic names, like   
+OL,14,FJimmy Greaves, Jurgen Klinsmann and    
+OL,15,FHarry Kane.                            
+OL,16,                                        
+OL,17,FThen there are goalscorers of the      
+OL,18,Fcalibre of Bobby Smith and Martin      
+OL,19,FChivers, through to Robbie Keane and   
+OL,20,FJermain Defoe.                         
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 308       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,308,302,316,100,8FF,100
+PN,30702
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: SPURS CRYING OUT FOR A           
+OL,5,GWhat Spurs boss Roberto de Zerbi would 
+OL,6,Ghave given for a striker cut from the  
+OL,7,Gsame cloth as chances went begging at  
+OL,8,GAnfield in Tottenham's 2-1 defeat by   
+OL,9,GLiverpool on Saturday evening.         
+OL,10,                                        
+OL,11,FWhen Andy Robertson teased an inviting 
+OL,12,Fcross into the box, there was no Spurs 
+OL,13,Fplayer on hand. They need a deadly     
+OL,14,Ffinisher, not a dud.                   
+OL,15,                                        
+OL,16,FDominic Solanke's performance was      
+OL,17,Fbookended by two glaring misses -      
+OL,18,Fsliding the ball wide when through on  
+OL,19,Fgoal after 39 seconds, then blazing a  
+OL,20,Fsitter over the bar in the dying       
+OL,21,Fminutes.                               
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 308       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,308,302,316,100,8FF,100
