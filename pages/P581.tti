@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 10/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich is the longest river in the      
-OL,8,GUnited Kingdom?                        
-OL,10,A[RED]    GTrent                        
-OL,12,B[GREEN]  GClyde                        
-OL,14,C[YELLOW] GSevern                       
-OL,16,F[CYAN]   GThames                       
+OL,7,GWho was the first person to walk on the
+OL,8,GMoon?                                  
+OL,10,A[RED]    GAldrin                       
+OL,12,B[GREEN]  GCollins                      
+OL,14,C[YELLOW] GGagarin                      
+OL,16,F[CYAN]   GArmstrong                    
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ATrent   BClyde    CSevern   FThames    
-FL,584,584,582,584,8FF,100
+OL,24,AAldrin  BCollins  CGagarin  FArmstrong 
+FL,584,584,584,582,8FF,100

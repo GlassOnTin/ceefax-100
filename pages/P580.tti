@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 9/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GHow many strings does a standard violin
-OL,8,Ghave?                                  
-OL,10,A[RED]    GSeven                        
-OL,12,B[GREEN]  GFour                         
-OL,14,C[YELLOW] GFive                         
-OL,16,F[CYAN]   GSix                          
+OL,7,GWhich English city stands on the River 
+OL,8,GLune?                                  
+OL,10,A[RED]    GLincoln                      
+OL,12,B[GREEN]  GLeicester                    
+OL,14,C[YELLOW] GLancaster                    
+OL,16,F[CYAN]   GLeeds                        
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ASeven   BFour     CFive     FSix       
-FL,584,581,584,584,8FF,100
+OL,24,ALincoln BLeicesterCLancasterFLeeds     
+FL,584,584,581,584,8FF,100

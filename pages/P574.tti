@@ -11,14 +11,13 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 3/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat colour is an aircraft's flight    
-OL,8,Grecorder?                              
-OL,10,A[RED]    GGrey                         
-OL,12,B[GREEN]  GBlue                         
-OL,14,C[YELLOW] GBlack                        
-OL,16,F[CYAN]   GOrange                       
+OL,7,GWhat is the capital of New Zealand?    
+OL,10,A[RED]    GWellington                   
+OL,12,B[GREEN]  GAuckland                     
+OL,14,C[YELLOW] GHamilton                     
+OL,16,F[CYAN]   GDunedin                      
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AGrey    BBlue     CBlack    FOrange    
-FL,584,584,584,575,8FF,100
+OL,24,AWellingtBAuckland CHamilton FDunedin   
+FL,575,584,584,584,8FF,100

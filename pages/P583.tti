@@ -11,14 +11,13 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 12/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GIn which year did BBC Ceefax begin     
-OL,8,Gregular broadcasts?                    
-OL,10,A[RED]    G1974                         
-OL,12,B[GREEN]  G1982                         
-OL,14,C[YELLOW] G1985                         
-OL,16,F[CYAN]   G1968                         
+OL,7,GWhat is 15% of 200 pounds?             
+OL,10,A[RED]    G15                           
+OL,12,B[GREEN]  G30                           
+OL,14,C[YELLOW] G45                           
+OL,16,F[CYAN]   G60                           
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A1974    B1982     C1985     F1968      
-FL,585,584,584,584,8FF,100
+OL,24,A15      B30       C45       F60        
+FL,584,585,584,584,8FF,100
