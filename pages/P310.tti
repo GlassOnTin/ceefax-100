@@ -1,8 +1,8 @@
 DE,Football Story 310
 DS,inserter
 SP,P310.tti
-PN,31000
-SC,0000
+PN,31001
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,52 @@ OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CBARNES SCORES TWICE AS NEWCASTLE COME  
-OL,5,CBACK TO THRASH BRENTFORD               
-OL,6,GHarvey Barnes scores twice as Newcastle
-OL,7,GUnited come from behind to beat 10-man 
-OL,8,GBrentford 4-1 at the Gtech Community   
-OL,9,GStadium in the Premier League.         
-OL,10,                                        
-OL,11,FMATCH REPORT: Premier League -         
-OL,12,FBrentford 1-4 Newcastle United         
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 303       
+OL,4,CBAYERN CONFIDENT OF NGUMOHA DEAL -     
+OL,5,CMONDAY'S GOSSIP                        
+OL,6,GBayern Munich believe they can convince
+OL,7,GRio Ngumoha to leave Liverpool,        
+OL,8,GJuventus want a permanent Nick         
+OL,9,GWoltemade deal, Atletico Madrid are    
+OL,10,Geyeing Amad Diallo, plus more.         
+OL,11,                                        
+OL,12,FBayern Munich are confident they can   
+OL,13,Flure England winger Rio Ngumoha, 18,   
+OL,14,Faway from Liverpool in either the      
+OL,15,FJanuary or summer transfer window.     
+OL,16,F(Talksport)                            
+OL,17,                                        
+OL,18,FJuventus want to make 24-year-old      
+OL,19,FGermany striker Nick Woltemade's loan  
+OL,20,Fmove from Newcastle permanent at the   
+OL,21,Fend of the season.                     
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 303       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,303,302,316,100,8FF,100
+PN,31002
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: BAYERN CONFIDENT OF NGUMOHA      
+OL,5,G(Gazzetta - in Italian)                
+OL,6,                                        
+OL,7,FAtletico Madrid are keeping a close eye
+OL,8,Fon Manchester United's 24-year-old     
+OL,9,FIvory Coast winger Amad Diallo before  
+OL,10,Fthe January transfer window. (Mundo    
+OL,11,FDeportivo - in Spanish)                
+OL,12,                                        
+OL,13,FChelsea have joined Manchester United, 
+OL,14,FEverton, Newcastle and Crystal Palace  
+OL,15,Fin the race to sign Inter Milan and    
+OL,16,FEngland defender John Stones, 32, in   
+OL,17,FJanuary. (Football Insider)            
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 303       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,303,302,316,100,8FF,100
