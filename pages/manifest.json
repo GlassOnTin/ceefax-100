@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-21T06:37:09Z",
+  "generated_at": "2026-12-21T16:12:16Z",
   "page_count": 118,
   "pages": [
     {
@@ -511,7 +511,7 @@
       "page": "308",
       "file": "P308.tti",
       "description": "Football Story 308",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "309",
         "302",

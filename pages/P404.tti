@@ -8,20 +8,20 @@ CT,18,T
 RE,0
 OL,0,  P404  CEEFAX 1 404 Sun 06 DecC16:05/42
 OL,1,D]CMET OFFICE   SHIPPING FORECAST  1/2  
-OL,2,CSTRONG WINDS: SOLE SHANNON BAILEY      
+OL,2,AGALE WARNINGS: HUMBER SHANNON          
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CVIKING, NORTH UTSIRE, SOUTH UTSIRE     
-OL,5,GN 3 to 4, occ 5. Moderate or rough.    
-OL,6,FModerate (2.2m). Fair. Good vis.       
+OL,5,GS 3 to 4, occ 5. Moderate or rough.    
+OL,6,FModerate (2.0m). Fair. Good vis.       
 OL,8,CFORTIES, CROMARTY, FORTH, TYNE         
-OL,9,GN 2 to 3, occ 4. Moderate or rough.    
-OL,10,FModerate (2.0m). Rain or drizzle.      
+OL,9,GS force 5. Moderate or rough.          
+OL,10,FModerate (1.4m). Fair. Good vis.       
 OL,12,CDOGGER, FISHER, GERMAN BIGHT           
-OL,13,GNW force 4. Moderate or rough.         
-OL,14,FModerate (1.8m). Fair. Good vis.       
+OL,13,GS force 5. Moderate or rough.          
+OL,14,FModerate (1.4m). Fair. Good vis.       
 OL,16,CHUMBER, THAMES, DOVER, WIGHT           
-OL,17,GNW force 5. Slight or moderate.        
-OL,18,FSlight (0.5m). Fair. Good vis.         
+OL,17,GSW 6 to gale 8, gusts 63km/h.          
+OL,18,FSlight (0.7m). Rain or drizzle.        
 OL,20,CWestern & Atlantic areas on 2/2.       
 OL,22,D]CUK MAP 401   SUMMARY 402   TRAVEL 430
 OL,23,D]GMARITIME & OPEN-METEO MARINE LIVE    
@@ -37,17 +37,17 @@ OL,1,D]CMET OFFICE   SHIPPING FORECAST  2/2
 OL,2,FGENERAL SYNOPSIS: LOW SE ICELAND 978 MB
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CPORTLAND, PLYMOUTH, BISCAY, FITZROY    
-OL,5,GSW 4 to 5, occ 6. Moderate or rough.   
-OL,6,FModerate (2.1m). Rain or drizzle.      
+OL,5,GW 6 to 7, occ 8. Rough or very rough.  
+OL,6,FRough (3.0m). Fair. Good vis.          
 OL,8,CSOLE, LUNDY, FASTNET, IRISH SEA        
-OL,9,GS 6 to 7, occ 8. Slight or moderate.   
-OL,10,FSlight (1.0m). Rain or drizzle.        
+OL,9,GNW 6 to 7, occ 8. Moderate or rough.   
+OL,10,FModerate (1.5m). Rain or drizzle.      
 OL,12,CSHANNON, ROCKALL, MALIN, HEBRIDES      
-OL,13,GW 6 to 7, occ 8. Rough or very rough.  
-OL,14,FRough (3.8m). Fair. Good vis.          
+OL,13,GW 7 to gale 8, gusts 73km/h.           
+OL,14,FHigh (7.8m). Rain or drizzle.          
 OL,16,CBAILEY, FAIR ISLE, FAEROES, SE ICELAND 
-OL,17,GS 5 to 6, occ 7. Very rough or high.   
-OL,18,FVery rough (4.0m). Fair. Good vis.     
+OL,17,GE 5 to 6, occ 7. Very rough or high.   
+OL,18,FVery rough (5.4m). Rain or drizzle.    
 OL,20,CRadio 4 LW 198 kHz: 00:48 & 05:20.     
 OL,22,D]CUK MAP 401   SUMMARY 402   RADIO 640 
 OL,23,D]GMARITIME & OPEN-METEO MARINE LIVE    
