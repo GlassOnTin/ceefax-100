@@ -11,14 +11,13 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 2/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich was Teletext Ltd's music         
-OL,8,Gmagazine, launched in 1997?            
-OL,10,A[RED]    GBlue Suede Views             
-OL,12,B[GREEN]  GDigitiser                    
-OL,14,C[YELLOW] GMega-Zine                    
-OL,16,F[CYAN]   GPlanet Sound                 
+OL,7,GWhat is 15% of 200 pounds?             
+OL,10,A[RED]    G30                           
+OL,12,B[GREEN]  G45                           
+OL,14,C[YELLOW] G60                           
+OL,16,F[CYAN]   G15                           
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ABlue    BDigitiserCMega-ZineFPlanet    
-FL,584,584,584,574,8FF,100
+OL,24,A30      B45       C60       F15        
+FL,574,584,584,584,8FF,100

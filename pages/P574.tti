@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 3/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat is the capital of New Zealand?    
-OL,10,A[RED]    GWellington                   
-OL,12,B[GREEN]  GAuckland                     
-OL,14,C[YELLOW] GHamilton                     
-OL,16,F[CYAN]   GDunedin                      
+OL,7,GIn which year did the Channel Tunnel   
+OL,8,Gopen?                                  
+OL,10,A[RED]    G1990                         
+OL,12,B[GREEN]  G1994                         
+OL,14,C[YELLOW] G1998                         
+OL,16,F[CYAN]   G2002                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AWellingtBAuckland CHamilton FDunedin   
-FL,575,584,584,584,8FF,100
+OL,24,A1990    B1994     C1998     F2002      
+FL,584,575,584,584,8FF,100
