@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 3/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GIn which year did the Channel Tunnel   
-OL,8,Gopen?                                  
-OL,10,A[RED]    G1990                         
-OL,12,B[GREEN]  G1994                         
-OL,14,C[YELLOW] G1998                         
-OL,16,F[CYAN]   G2002                         
+OL,7,GWhich channel carried the teletext quiz
+OL,8,GBamboozle!?                            
+OL,10,A[RED]    GSky One                      
+OL,12,B[GREEN]  GITV                          
+OL,14,C[YELLOW] GChannel 4                    
+OL,16,F[CYAN]   GBBC2                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A1990    B1994     C1998     F2002      
-FL,584,575,584,584,8FF,100
+OL,24,ASky One BITV      CChannel 4FBBC2      
+FL,584,584,575,584,8FF,100

@@ -11,17 +11,17 @@ OL,1,D]CMET OFFICE   SHIPPING FORECAST  1/2
 OL,2,AGALE WARNINGS: SHANNON                 
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CVIKING, NORTH UTSIRE, SOUTH UTSIRE     
-OL,5,GSE 6 to 7, occ 8. Moderate or rough.   
-OL,6,FModerate (2.2m). Rain or drizzle.      
+OL,5,GS 5 to 6, occ 7. Moderate or rough.    
+OL,6,FModerate (2.4m). Rain or drizzle.      
 OL,8,CFORTIES, CROMARTY, FORTH, TYNE         
-OL,9,GS 5 to 6, occ 7. Moderate or rough.    
+OL,9,GSE 4 to 5, occ 6. Moderate or rough.   
 OL,10,FModerate (1.6m). Rain or drizzle.      
 OL,12,CDOGGER, FISHER, GERMAN BIGHT           
-OL,13,GS 5 to 6, occ 7. Moderate or rough.    
-OL,14,FModerate (1.4m). Rain or drizzle.      
+OL,13,GSW 3 to 4, occ 5. Moderate or rough.   
+OL,14,FModerate (1.5m). Fair. Good vis.       
 OL,16,CHUMBER, THAMES, DOVER, WIGHT           
-OL,17,GNW 5 to 6, occ 7. Slight or moderate.  
-OL,18,FSlight (1.0m). Rain or drizzle.        
+OL,17,GNW 6 to 7, occ 8. Slight or moderate.  
+OL,18,FSlight (0.8m). Fair. Good vis.         
 OL,20,CWestern & Atlantic areas on 2/2.       
 OL,22,D]CUK MAP 401   SUMMARY 402   TRAVEL 430
 OL,23,D]GMARITIME & OPEN-METEO MARINE LIVE    
@@ -34,20 +34,20 @@ CT,18,T
 RE,0
 OL,0,  P404  CEEFAX 1 404 Sun 06 DecC16:05/42
 OL,1,D]CMET OFFICE   SHIPPING FORECAST  2/2  
-OL,2,FGENERAL SYNOPSIS: LOW SE ICELAND 984 MB
+OL,2,FGENERAL SYNOPSIS: LOW SE ICELAND 987 MB
 OL,3,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,4,CPORTLAND, PLYMOUTH, BISCAY, FITZROY    
-OL,5,GN 6 to 7, occ 8. Rough or very rough.  
-OL,6,FRough (3.1m). Rain or drizzle.         
+OL,5,GNW 6 to 7, occ 8. Rough or very rough. 
+OL,6,FRough (2.7m). Fair. Good vis.          
 OL,8,CSOLE, LUNDY, FASTNET, IRISH SEA        
-OL,9,GNW 5 to 6, occ 7. Moderate or rough.   
+OL,9,GNW 6 to 7, occ 8. Moderate or rough.   
 OL,10,FModerate (1.6m). Fair. Good vis.       
 OL,12,CSHANNON, ROCKALL, MALIN, HEBRIDES      
 OL,13,GW 7 to gale 9, gusts 78km/h.           
-OL,14,FHigh (8.3m). Rain or drizzle.          
+OL,14,FHigh (7.8m). Rain or drizzle.          
 OL,16,CBAILEY, FAIR ISLE, FAEROES, SE ICELAND 
-OL,17,GE 4 to 5, occ 6. Very rough or high.   
-OL,18,FVery rough (4.7m). Fair. Good vis.     
+OL,17,GN 4 to 5, occ 6. Very rough or high.   
+OL,18,FVery rough (4.4m). Fair. Good vis.     
 OL,20,CRadio 4 LW 198 kHz: 00:48 & 05:20.     
 OL,22,D]CUK MAP 401   SUMMARY 402   RADIO 640 
 OL,23,D]GMARITIME & OPEN-METEO MARINE LIVE    

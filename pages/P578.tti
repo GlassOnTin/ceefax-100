@@ -11,14 +11,13 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 7/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich metal is liquid at room          
-OL,8,Gtemperature?                           
-OL,10,A[RED]    GLead                         
-OL,12,B[GREEN]  GMercury                      
-OL,14,C[YELLOW] GSodium                       
-OL,16,F[CYAN]   GGallium                      
+OL,7,GWhat name is given to a group of lions?
+OL,10,A[RED]    GHerd                         
+OL,12,B[GREEN]  GFlock                        
+OL,14,C[YELLOW] GPride                        
+OL,16,F[CYAN]   GPack                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ALead    BMercury  CSodium   FGallium   
-FL,584,579,584,584,8FF,100
+OL,24,AHerd    BFlock    CPride    FPack      
+FL,584,584,579,584,8FF,100

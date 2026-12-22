@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 8/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich channel carried the teletext quiz
-OL,8,GBamboozle!?                            
-OL,10,A[RED]    GSky One                      
-OL,12,B[GREEN]  GITV                          
-OL,14,C[YELLOW] GChannel 4                    
-OL,16,F[CYAN]   GBBC2                         
+OL,7,GHow many legs does a crab have, claws  
+OL,8,Gincluded?                              
+OL,10,A[RED]    GTwelve                       
+OL,12,B[GREEN]  GSix                          
+OL,14,C[YELLOW] GEight                        
+OL,16,F[CYAN]   GTen                          
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ASky One BITV      CChannel 4FBBC2      
-FL,584,584,580,584,8FF,100
+OL,24,ATwelve  BSix      CEight    FTen       
+FL,584,584,584,580,8FF,100
