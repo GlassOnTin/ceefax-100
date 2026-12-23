@@ -10,21 +10,21 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CPREMIER LEAGUE                   1/3   
+OL,4,CCHAMPIONS LEAGUE                 1/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GChelsea         0-2  Aston Villa     FT
-OL,7,F                    Alysson 9, Alysson 
-OL,8,                                        
-OL,9,GBetis           0-0  Como            FT
+OL,6,GBetis           0-0  Como            FT
+OL,7,                                        
+OL,8,GS Bratislava    0-3  Shakhtar        FT
+OL,9,F                    Santana 4, Gomes 5 
 OL,10,                                        
-OL,11,GS Bratislava    0-3  Shakhtar        FT
-OL,12,F                    Santana 4, Gomes 5 
+OL,11,GArsenal         2-4  Real Madrid     FT
+OL,12,Fdegaard 13, Gyoker  Mbappe 2, Diomande 
 OL,13,                                        
-OL,14,GArsenal         2-4  Real Madrid     FT
-OL,15,Fdegaard 13, Gyoker  Mbappe 2, Diomande 
+OL,14,GDortmund        2-1  Inter Milan     FT
+OL,15,FGuirassy 63, Beier  Dimarco 44         
 OL,16,                                        
-OL,17,GDortmund        2-1  Inter Milan     FT
-OL,18,FGuirassy 63, Beier  Dimarco 44         
+OL,17,GLASK Linz       2-2  Fenerbahce      FT
+OL,18,FAdeniran 58, Lang   Guendouzi 26, Gree 
 OL,19,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
@@ -41,20 +41,20 @@ OL,2,Wj $kj $kj 'kT]R j7juju  {4k500
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CCHAMPIONS LEAGUE                 2/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GLASK Linz       2-2  Fenerbahce      FT
-OL,7,FAdeniran 58, Lang   Guendouzi 26, Gree 
+OL,6,GLens            4-0  Bodo/Glimt      FT
+OL,7,FThauvin 20, Ivanov                     
 OL,8,                                        
-OL,9,GLens            4-0  Bodo/Glimt      FT
-OL,10,FThauvin 20, Ivanov                     
+OL,9,GLiverpool       1-2  FC Porto        FT
+OL,10,FWirtz 60            Pepe 80, Sainz 89  
 OL,11,                                        
-OL,12,GLiverpool       1-2  FC Porto        FT
-OL,13,FWirtz 60            Pepe 80, Sainz 89  
+OL,12,GPSV             1-1  Atletico        FT
+OL,13,FPepi 85             Grimaldo 20        
 OL,14,                                        
-OL,15,GPSV             1-1  Atletico        FT
-OL,16,FPepi 85             Grimaldo 20        
+OL,15,GStuttgart       0-1  Lille           FT
+OL,16,F                    Ueda 3             
 OL,17,                                        
-OL,18,GStuttgart       0-1  Lille           FT
-OL,19,F                    Ueda 3             
+OL,18,GFleetwood Town  0-4  Everton         FT
+OL,19,F                    Tarkowski 26, Barr 
 OL,20,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
@@ -69,23 +69,18 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CFA CUP                           3/3   
+OL,4,CPREMIER LEAGUE                   3/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GGuiseley        2-4  Notts County    FT
-OL,7,FWilson 51, Wilson   Smyth 4, Smyth 22  
-OL,8,                                        
-OL,9,GFleetwood Town  0-4  Everton         FT
-OL,10,F                    Tarkowski 26, Barr 
+OL,6,GAston Villa      v   Leeds          FIX
+OL,7,                                        
+OL,8,GEverton          v   Sunderland     FIX
+OL,9,                                        
+OL,10,GFulham           v   Brighton       FIX
 OL,11,                                        
-OL,12,GBirmingham      0-2  West Ham        FT
-OL,13,F                    Mavropanos 42, Aja 
-OL,14,                                        
-OL,15,GBristol City    1-4  Cardiff         FT
-OL,16,FBallard 45+2        Colwill 13, Moylan 
-OL,17,                                        
-OL,18,GMillwall        1-1  Charlton        FT
-OL,19,FCooper 21           Godden 2           
-OL,20,                                        
+OL,12,GIpswich          v   Brentford      FIX
+OL,13,                                        
+OL,14,GSpurs            v   Bournemouth    FIX
+OL,15,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index
