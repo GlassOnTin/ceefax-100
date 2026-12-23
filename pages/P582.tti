@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 11/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat is the capital of New Zealand?    
-OL,10,A[RED]    GHamilton                     
-OL,12,B[GREEN]  GDunedin                      
-OL,14,C[YELLOW] GWellington                   
-OL,16,F[CYAN]   GAuckland                     
+OL,7,GWhich of these island groups lies      
+OL,8,Gfarthest north?                        
+OL,10,A[RED]    GOrkney                       
+OL,12,B[GREEN]  GLewis                        
+OL,14,C[YELLOW] GSkye                         
+OL,16,F[CYAN]   GShetland                     
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AHamiltonBDunedin  CWellingtoFAuckland  
-FL,584,584,583,584,8FF,100
+OL,24,AOrkney  BLewis    CSkye     FShetland  
+FL,584,584,584,583,8FF,100

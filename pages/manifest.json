@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-22T22:36:48Z",
+  "generated_at": "2026-12-23T02:55:19Z",
   "page_count": 118,
   "pages": [
     {
@@ -1029,8 +1029,8 @@
       "description": "Colour Button Quiz question 1 of 12",
       "subpages": 1,
       "fastext": [
-        "573",
         "584",
+        "573",
         "584",
         "584"
       ]
@@ -1042,8 +1042,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "574",
         "584",
+        "574",
         "584"
       ]
     },
@@ -1055,8 +1055,8 @@
       "fastext": [
         "584",
         "584",
-        "575",
-        "584"
+        "584",
+        "575"
       ]
     },
     {
@@ -1065,10 +1065,10 @@
       "description": "Colour Button Quiz question 4 of 12",
       "subpages": 1,
       "fastext": [
+        "576",
         "584",
         "584",
-        "584",
-        "576"
+        "584"
       ]
     },
     {
@@ -1077,8 +1077,8 @@
       "description": "Colour Button Quiz question 5 of 12",
       "subpages": 1,
       "fastext": [
-        "577",
         "584",
+        "577",
         "584",
         "584"
       ]
@@ -1090,8 +1090,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "578",
         "584",
+        "578",
         "584"
       ]
     },
@@ -1103,8 +1103,8 @@
       "fastext": [
         "584",
         "584",
-        "579",
-        "584"
+        "584",
+        "579"
       ]
     },
     {
@@ -1113,10 +1113,10 @@
       "description": "Colour Button Quiz question 8 of 12",
       "subpages": 1,
       "fastext": [
+        "580",
         "584",
         "584",
-        "584",
-        "580"
+        "584"
       ]
     },
     {
@@ -1125,8 +1125,8 @@
       "description": "Colour Button Quiz question 9 of 12",
       "subpages": 1,
       "fastext": [
-        "581",
         "584",
+        "581",
         "584",
         "584"
       ]
@@ -1138,8 +1138,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "582",
         "584",
+        "582",
         "584"
       ]
     },
@@ -1151,8 +1151,8 @@
       "fastext": [
         "584",
         "584",
-        "583",
-        "584"
+        "584",
+        "583"
       ]
     },
     {
@@ -1161,10 +1161,10 @@
       "description": "Colour Button Quiz question 12 of 12",
       "subpages": 1,
       "fastext": [
+        "585",
         "584",
         "584",
-        "584",
-        "585"
+        "584"
       ]
     },
     {

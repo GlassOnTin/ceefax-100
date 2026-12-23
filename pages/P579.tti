@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 8/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GHow many legs does a crab have, claws  
-OL,8,Gincluded?                              
-OL,10,A[RED]    GTwelve                       
-OL,12,B[GREEN]  GSix                          
-OL,14,C[YELLOW] GEight                        
-OL,16,F[CYAN]   GTen                          
+OL,7,GWhich chess piece can only move        
+OL,8,Gdiagonally?                            
+OL,10,A[RED]    GBishop                       
+OL,12,B[GREEN]  GKnight                       
+OL,14,C[YELLOW] GRook                         
+OL,16,F[CYAN]   GPawn                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ATwelve  BSix      CEight    FTen       
-FL,584,584,584,580,8FF,100
+OL,24,ABishop  BKnight   CRook     FPawn      
+FL,580,584,584,584,8FF,100
