@@ -12,17 +12,17 @@ OL,3,CMUK AIRPORT OPERATIONS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FAIRPORT          CODE  STATUS          
-OL,7,GHeathrow T2-T5   LHR   ON TIME (9C SW  
-OL,8,FLondon Gatwick   LGW   ON TIME (9C SW  
-OL,9,GManchester       MAN   ON TIME (9C SW  
-OL,10,FLondon Stansted  STN   ON TIME (8C SW  
-OL,11,GEdinburgh        EDI   ON TIME (9C SW  
-OL,12,FGlasgow Intl     GLA   ON TIME (9C SW  
-OL,13,GBelfast Intl     BFS   ON TIME (10C S  
-OL,14,FCardiff Wales    CWL   ON TIME (10C W  
+OL,7,GHeathrow T2-T5   LHR   ON TIME (12C S  
+OL,8,FLondon Gatwick   LGW   ON TIME (12C S  
+OL,9,GManchester       MAN   ON TIME (12C W  
+OL,10,FLondon Stansted  STN   ON TIME (11C S  
+OL,11,GEdinburgh        EDI   ON TIME (10C W  
+OL,12,FGlasgow Intl     GLA   ON TIME (10C W  
+OL,13,GBelfast Intl     BFS   ON TIME (12C W  
+OL,14,FCardiff Wales    CWL   ON TIME (12C W  
 OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CNATS UK AIRSPACE & RUNWAY WX:          
-OL,18,GPeak UK wind: Edinburgh 22km/h (SW).   
+OL,18,GPeak UK wind: Newcastle 35km/h (W).    
 OL,19,GLowest barometer: Edinburgh 996mb.     
 OL,22,D]CRAIL/ROADS 430  SHIPPING 404  MAP 401
 OL,23,D]GPASSENGERS: VERIFY WITH CARRIER DESK 
