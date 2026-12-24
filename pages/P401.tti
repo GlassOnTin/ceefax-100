@@ -9,26 +9,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
 OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G8C TO 12C ZV`?0~G 8V%  F         Cloudy
-OL,4,FWIND 20KMHVZj**gppp                 
-OL,5,           ^ZS({5                
-OL,6,            ZS!'~G 8S!C      Clear sky
-OL,7,           ^ZS ~ow1                 
+OL,3,G8C TO 11C ZV`?0~G 8V%  F         Cloudy
+OL,4,FWIND 12KMHVZj**gppp                 
+OL,5,           ^ZV({5                
+OL,6,            ZV!'~G 8V!                
+OL,7,           ^ZV ~ow1                 
 OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G 10V}                
+OL,9,           ^ZVj)"G 11V}                
 OL,10,       ^ZVp|t VxVg0               
-OL,11,       ZVnG12VtV+"VG11V               
+OL,11,       ZVnG11VtV+"VG11V               
 OL,12,       ZV+V`4V+|0             
 OL,13,        ZV+%*o!V" V *u             
-OL,14,             ^ZV`  V*G 11V}            
+OL,14,             ^ZV`  V*G  9V}            
 OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG 10S}zt         
-OL,17,               ZVj^VG 11S         
-OL,18,             ZVx|^G 12S'         
-OL,19,             ^ZV! +/'iRqp0        
-OL,20,ESunny spells^ZU  tG 12R/!        
-OL,21,             ZU zG11U^/s/R/? B   Mainly
-OL,22,            ZU8?' "'    "    B      dry 
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^VG  9V         
+OL,18,             ZVx|^G 10V'         
+OL,19,             ^ZV! +/'iVqp0        
+OL,20,CClear sky   ^ZS  tG 10V/!        
+OL,21,             ZS zG 9S^/s/V/?           
+OL,22,            ZS8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@Ds_@|wKpZA`UB_wLs_w}ww]_}_wMDF
@@ -42,26 +42,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C    2/2   
 OL,2,CMIN  DEG C^ZV 4`~|}            G 2/2 
-OL,3,G6C TO 11C ZV`?0~G 8V%  F         Cloudy
-OL,4,FWIND 20KMHVZj**gppp                 
-OL,5,           ^ZS({5                
-OL,6,            ZS!'~G 6S!C      Clear sky
-OL,7,           ^ZS ~ow1                 
+OL,3,G7C TO 11C ZV`?0~G 7V%  F         Cloudy
+OL,4,FWIND 12KMHVZj**gppp                 
+OL,5,           ^ZV({5                
+OL,6,            ZV!'~G 7V!                
+OL,7,           ^ZV ~ow1                 
 OL,8,           ^ZV*y?sp                 
 OL,9,           ^ZVj)"G  9V}                
 OL,10,       ^ZVp|t VxVg0               
-OL,11,       ZVnG11VtV+"VG10V               
+OL,11,       ZVnG11VtV+"VG11V               
 OL,12,       ZV+V`4V+|0             
 OL,13,        ZV+%*o!V" V *u             
 OL,14,             ^ZV`  V*G  9V}            
 OL,15,             ^ZVk|V            
-OL,16,             ^ZV'oG  8S}zt         
-OL,17,               ZVj^VG  9S         
-OL,18,             ZVx|^G 10S'         
-OL,19,             ^ZV! +/'iRqp0        
-OL,20,ESunny spells^ZU  tG 10R/!        
-OL,21,             ZU zG 9U^/s/R/? B   Mainly
-OL,22,            ZU8?' "'    "    B      dry 
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^VG  9V         
+OL,18,             ZVx|^G 10V'         
+OL,19,             ^ZV! +/'iVqp0        
+OL,20,CClear sky   ^ZS  tG 10V/!        
+OL,21,             ZS zG 9S^/s/V/?           
+OL,22,            ZS8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
