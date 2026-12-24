@@ -8,14 +8,14 @@ CT,15,T
 RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
-OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G10C TO 14CZV`?0~G12V%  F         Cloudy
-OL,4,FWIND 17KMHVZj**gppp                 
+OL,2,CNOW  DEG C^ZS 4`~|}            G 1/2 
+OL,3,G12C TO 14CZS`?0~G12S%  C      Clear sky
+OL,4,FWIND 16KMHSZj**gppp                 
 OL,5,           ^ZV({5                
-OL,6,            ZV!'~G10V!                
+OL,6,            ZV!'~G12V!F         Cloudy
 OL,7,           ^ZV ~ow1                 
 OL,8,           ^ZV*y?sp                 
-OL,9,           ^ZVj)"G 13V}                
+OL,9,           ^ZVj)"G 14V}                
 OL,10,       ^ZVp|t VxVg0               
 OL,11,       ZVnG14VtV+"VG13V               
 OL,12,       ZV+V`4V+|0             
@@ -27,7 +27,7 @@ OL,17,               ZVj^VG 12V
 OL,18,             ZVx|^G 13V'         
 OL,19,             ^ZV! +/'iVqp0        
 OL,20,             ^ZV  tG 13V/!        
-OL,21,             ZV zG14V^/s/V/?           
+OL,21,             ZV zG13V^/s/V/?           
 OL,22,            ZV8?' "'    "               
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
@@ -41,11 +41,11 @@ CT,15,T
 RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C    2/2   
-OL,2,CMIN  DEG C^ZV 4`~|}            G 2/2 
-OL,3,G7C TO 11C ZV`?0~G 7V%  F         Cloudy
-OL,4,FWIND 17KMHVZj**gppp                 
+OL,2,CMIN  DEG C^ZS 4`~|}            G 2/2 
+OL,3,G7C TO 11C ZS`?0~G 7S%  C      Clear sky
+OL,4,FWIND 16KMHSZj**gppp                 
 OL,5,           ^ZV({5                
-OL,6,            ZV!'~G 7V!                
+OL,6,            ZV!'~G 7V!F         Cloudy
 OL,7,           ^ZV ~ow1                 
 OL,8,           ^ZV*y?sp                 
 OL,9,           ^ZVj)"G  9V}                
