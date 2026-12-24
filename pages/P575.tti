@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 4/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GHow many pints are in a gallon?        
-OL,10,A[RED]    GEight                        
-OL,12,B[GREEN]  GTen                          
-OL,14,C[YELLOW] GFour                         
-OL,16,F[CYAN]   GSix                          
+OL,7,GIn which year did Teletext Ltd stop    
+OL,8,Gbroadcasting?                          
+OL,10,A[RED]    G2005                         
+OL,12,B[GREEN]  G2009                         
+OL,14,C[YELLOW] G2012                         
+OL,16,F[CYAN]   G1998                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AEight   BTen      CFour     FSix       
-FL,576,584,584,584,8FF,100
+OL,24,A2005    B2009     C2012     F1998      
+FL,584,576,584,584,8FF,100

@@ -13,12 +13,12 @@ OL,4,S`|l~}<|0Gpage press the COLOUR button
 OL,5,S"/~}/!Gthat matches your answer.     
 OL,7,GWhat was Channel 4's own teletext      
 OL,8,Gservice in the 400s called?            
-OL,10,A[RED]    GFasttext                     
-OL,12,B[GREEN]  G4-Tel                        
-OL,14,C[YELLOW] GORACLE                       
-OL,16,F[CYAN]   GCeefax                       
+OL,10,A[RED]    GCeefax                       
+OL,12,B[GREEN]  GFasttext                     
+OL,14,C[YELLOW] G4-Tel                        
+OL,16,F[CYAN]   GORACLE                       
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AFasttextB4-Tel    CORACLE   FCeefax    
-FL,584,581,584,584,8FF,100
+OL,24,ACeefax  BFasttext C4-Tel    FORACLE    
+FL,584,584,581,584,8FF,100

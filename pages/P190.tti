@@ -7,18 +7,20 @@ PS,8000
 CT,16,T
 RE,0
 OL,0,  P190  CEEFAX 1 190 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   ALMANAC 23 DECEMBER 1/2 
+OL,1,D]CBBC CEEFAX   ALMANAC 24 DECEMBER 1/2 
 OL,3,CMON THIS DAY IN HISTORY                
 OL,4,                                        
 OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,CYEAR 583:                              
-OL,8,GYohl Iknal (signature pictured)        
-OL,9,Gacceded to the throne of the Maya      
-OL,10,Gcity-state of Palenque.                
-OL,12,CYEAR 1815:                             
-OL,13,GJane Austen's novel Emma was first     
-OL,14,Gpublished, the last novel released     
-OL,15,Gduring her lifetime.                   
+OL,7,CYEAR 1814:                             
+OL,8,GThe United Kingdom and the United      
+OL,9,GStates signed a peace treaty in Ghent, 
+OL,10,Gpresent-day Belgium, ending the War of 
+OL,11,G1812.                                  
+OL,13,CYEAR 1865:                             
+OL,14,GSix Confederate veterans of the        
+OL,15,GAmerican Civil War founded a social    
+OL,16,Gclub they named the Ku Klux Klan,      
+OL,17,Gwhich later became a white supremacist 
 OL,20,FHistorical Chronicle   Subpage 1/2     
 OL,22,D]CHEADLINES 101  SCI-TECH 154  TEST 198
 OL,23,D]GCEEFAX ALMANAC & ARCHIVE CHRONICLE   
@@ -30,19 +32,19 @@ PS,8000
 CT,16,T
 RE,0
 OL,0,  P190  CEEFAX 1 190 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   ALMANAC 23 DECEMBER 2/2 
+OL,1,D]CBBC CEEFAX   ALMANAC 24 DECEMBER 2/2 
 OL,3,CMON THIS DAY IN HISTORY                
 OL,4,                                        
 OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,CYEAR 1916:                             
-OL,8,GFirst World War: Allied forces gained  
-OL,9,Ga strategic victory at the Battle of   
-OL,10,GMagdhaba on the Sinai Peninsula.       
-OL,12,CYEAR 2008:                             
-OL,13,GThe Guinean military engineered a coup 
-OL,14,Gd'etat, announcing that it planned to  
-OL,15,Grule the country for two years prior   
-OL,16,Gto a new presidential election.        
+OL,7,CYEAR 1918:                             
+OL,8,GForces united in the Kingdom of Serbs, 
+OL,9,GCroats and Slovenes defeated Hungarian 
+OL,10,Gforces to end the occupation of        
+OL,11,GMeimurje.                              
+OL,13,CYEAR 2021:                             
+OL,14,GBurmese military forces killed at      
+OL,15,Gleast 40 civilians during the Mo So    
+OL,16,Gmassacre in Kayah State, Myanmar.      
 OL,20,FHistorical Chronicle   Subpage 2/2     
 OL,22,D]CHEADLINES 101  SCI-TECH 154  TEST 198
 OL,23,D]GCEEFAX ALMANAC & ARCHIVE CHRONICLE   
