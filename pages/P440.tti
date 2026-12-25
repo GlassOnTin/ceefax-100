@@ -12,18 +12,18 @@ OL,3,CMUK AIRPORT OPERATIONS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FAIRPORT          CODE  STATUS          
-OL,7,GHeathrow T2-T5   LHR   ON TIME (13C W  
-OL,8,FLondon Gatwick   LGW   ON TIME (13C W  
-OL,9,GManchester       MAN   ON TIME (12C S  
-OL,10,FLondon Stansted  STN   ON TIME (12C S  
-OL,11,GEdinburgh        EDI   ON TIME (10C S  
-OL,12,FGlasgow Intl     GLA   ON TIME (10C S  
+OL,7,GHeathrow T2-T5   LHR   ON TIME (14C S  
+OL,8,FLondon Gatwick   LGW   ON TIME (14C S  
+OL,9,GManchester       MAN   ON TIME (14C S  
+OL,10,FLondon Stansted  STN   ON TIME (13C S  
+OL,11,GEdinburgh        EDI   ON TIME (9C NE  
+OL,12,FGlasgow Intl     GLA   ON TIME (9C NE  
 OL,13,GBelfast Intl     BFS   ON TIME (13C S  
-OL,14,FCardiff Wales    CWL   ON TIME (12C S  
+OL,14,FCardiff Wales    CWL   ON TIME (13C S  
 OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CNATS UK AIRSPACE & RUNWAY WX:          
-OL,18,GPeak UK wind: Belfast 20km/h (SW).     
-OL,19,GLowest barometer: Edinburgh 1005mb.    
+OL,18,GPeak UK wind: Newcastle 18km/h (SW).   
+OL,19,GLowest barometer: Edinburgh 1006mb.    
 OL,22,D]CRAIL/ROADS 430  SHIPPING 404  MAP 401
 OL,23,D]GPASSENGERS: VERIFY WITH CARRIER DESK 
 OL,24,ATravel  BShipping CUK Map   FWthr 400  
