@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 8/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GOn which ITV page did Digitiser launch 
-OL,8,Gin 1993?                               
-OL,10,A[RED]    GPage 175                     
-OL,12,B[GREEN]  GPage 370                     
-OL,14,C[YELLOW] GPage 480                     
-OL,16,F[CYAN]   GPage 152                     
+OL,7,GBamber Boozler hosted which teletext   
+OL,8,Gquiz?                                  
+OL,10,A[RED]    GKnightmare                   
+OL,12,B[GREEN]  GPlanet Sound                 
+OL,14,C[YELLOW] GBamboozle!                   
+OL,16,F[CYAN]   GTen to One                   
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,APage 175BPage 370 CPage 480 FPage 152  
-FL,584,580,584,584,8FF,100
+OL,24,AKnightmaBPlanet   CBamboozleFTen to One
+FL,584,584,580,584,8FF,100
