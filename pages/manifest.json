@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-26T13:31:26Z",
+  "generated_at": "2026-12-26T18:22:09Z",
   "page_count": 118,
   "pages": [
     {
@@ -511,7 +511,7 @@
       "page": "308",
       "file": "P308.tti",
       "description": "Football Story 308",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "309",
         "302",
@@ -523,7 +523,7 @@
       "page": "309",
       "file": "P309.tti",
       "description": "Football Story 309",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "310",
         "302",
@@ -535,7 +535,7 @@
       "page": "310",
       "file": "P310.tti",
       "description": "Football Story 310",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "303",
         "302",

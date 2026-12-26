@@ -1,8 +1,8 @@
 DE,Football Story 310
 DS,inserter
 SP,P310.tti
-PN,31001
-SC,0001
+PN,31000
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,56 +10,17 @@ OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,C'NOW IT LOOKS A BIT SPICY' - HART ON   
-OL,5,CKEEPERS, TEARS AND TROPHIES            
-OL,6,GJoe Hart has seen and done it all,     
-OL,7,Gwinning trophies in England and        
-OL,8,GScotland and representing his country  
-OL,9,Gat major tournaments. He tells Kelly   
-OL,10,GSomers about his highs and lows.       
+OL,4,CALYSSON DOUBLE HELPS 10-MAN VILLA BEAT 
+OL,5,CCHELSEA TO EXTEND UNBEATEN RUN         
+OL,6,GAlysson scores twice as 10-man Aston   
+OL,7,GVilla extend their unbeaten run to 12  
+OL,8,GPremier League games with victory over 
+OL,9,GChelsea in a dramatic match at Stamford
+OL,10,GBridge.                                
 OL,11,                                        
-OL,12,FJoe Hart loved nothing more than diving
-OL,13,Faround, getting muddy, "fighting and   
-OL,14,Fpunching" in his six-yard box. He was  
-OL,15,Falso pretty good at it.                
-OL,16,                                        
-OL,17,FHart has been speaking to Kelly Somers 
-OL,18,Fas part of the BBC's The Football      
-OL,19,FInterview about those experiences - and
-OL,20,Fhis mixed emotions on his Three Lions  
-OL,21,Fcareer.                                
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 303       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,303,302,316,100,8FF,100
-PN,31002
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: 'NOW IT LOOKS A BIT SPICY' -     
-OL,5,GComing through at Shrewsbury, being    
-OL,6,Gpart of Manchester City's first        
-OL,7,Gtitle-winning Premier League team and  
-OL,8,Gthen having a late career revival at   
-OL,9,GCeltic, the former England goalkeeper  
-OL,10,Gis now a BBC Match of the Day pundit.  
-OL,11,                                        
-OL,12,FThe 39-year-old admits he used to think
-OL,13,Foutfield players were the strange ones 
-OL,14,Fbut now can see goalkeepers can be a   
-OL,15,Fbit weird.                             
-OL,16,                                        
-OL,17,F"I see it more now," he said. "Every   
-OL,18,Fthought process - attack the ball, get 
-OL,19,Fhit by the ball, diving around in the  
-OL,20,Fmud, make a mistake and it goes in.    
-OL,21,FThat was my normal.                    
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 303       
+OL,12,FMATCH REPORT: Premier League - Chelsea 
+OL,13,F0-2 Aston Villa                        
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 303       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,303,302,316,100,8FF,100

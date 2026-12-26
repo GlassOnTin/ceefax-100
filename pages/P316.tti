@@ -12,8 +12,37 @@ OL,2,Wj $kj $kj 'kT]R j7juju  {4k500
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CPREMIER LEAGUE                   1/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GAston Villa     2-0  Leeds           HT
+OL,6,GAston Villa     2-0  Leeds           FT
 OL,7,FJackson 16, Gruev                      
+OL,8,                                        
+OL,9,GEverton         0-2  Sunderland      FT
+OL,10,F                    Angulo 41, Sadiki  
+OL,11,                                        
+OL,12,GFulham          0-4  Brighton        FT
+OL,13,F                    Hinshelwoo 6, Hins 
+OL,14,                                        
+OL,15,GIpswich         0-0  Brentford       FT
+OL,16,                                        
+OL,17,GSpurs           1-0  Bournemouth     FT
+OL,18,FMaddison 12                            
+OL,19,                                        
+OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
+OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
+OL,24,AFootballBTables   CPools    FMain Index
+FL,302,324,339,100,8FF,100
+PN,31602
+SC,0002
+PS,8000
+CT,15,T
+RE,0
+OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CPREMIER LEAGUE                   2/3   
+OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OL,6,GHull            0-1  Liverpool       HT
+OL,7,F                    Mac Allist 45+1    
 OL,8,                                        
 OL,9,GBetis           0-0  Como            FT
 OL,10,                                        
@@ -30,8 +59,8 @@ OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index
 FL,302,324,339,100,8FF,100
-PN,31602
-SC,0002
+PN,31603
+SC,0003
 PS,8000
 CT,15,T
 RE,0
@@ -39,7 +68,7 @@ OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCHAMPIONS LEAGUE                 2/3   
+OL,4,CCHAMPIONS LEAGUE                 3/3   
 OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,GLASK Linz       2-2  Fenerbahce      FT
 OL,7,FAdeniran 58, Lang   Guendouzi 26, Gree 
@@ -56,33 +85,6 @@ OL,17,
 OL,18,GStuttgart       0-1  Lille           FT
 OL,19,F                    Ueda 3             
 OL,20,                                        
-OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
-OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
-OL,24,AFootballBTables   CPools    FMain Index
-FL,302,324,339,100,8FF,100
-PN,31603
-SC,0003
-PS,8000
-CT,15,T
-RE,0
-OL,0,  P316  CEEFAX 1 316 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCARABAO CUP                      3/3   
-OL,5,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,6,GFleetwood Town  0-4  Everton         FT
-OL,7,F                    Tarkowski 26, Barr 
-OL,8,                                        
-OL,9,GBolton          0-0  Burnley         HT
-OL,10,                                        
-OL,11,GSheffield Utd   1-0  Boro            HT
-OL,12,FBrereton D 18                          
-OL,13,                                        
-OL,14,GEverton          v   Sunderland     FIX
-OL,15,                                        
-OL,16,GFulham           v   Brighton       FIX
-OL,17,                                        
 OL,22,D]CLEAGUE TABLES 324   POOLS CHECK 339  
 OL,23,D]GLIVE SCOREBOARD   HEADLINES 302      
 OL,24,AFootballBTables   CPools    FMain Index
