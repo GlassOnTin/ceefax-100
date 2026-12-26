@@ -1,8 +1,8 @@
 DE,Football Story 308
 DS,inserter
 SP,P308.tti
-PN,30800
-SC,0000
+PN,30801
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,55 @@ OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CEVERTON NEED TO FIND WAY OUT OF RUN    
-OL,5,CWE'RE IN - MOYES                       
-OL,6,GDavid Moyes reacts to his side         
-OL,7,Gsuffering a third-straight defeat in   
-OL,8,Gthe Premier League, as Everton are     
-OL,9,Gbeaten 2-0 by Sunderland at the Hill   
-OL,10,GDickinson Stadium.                     
-OL,11,                                        
-OL,12,FMATCH REPORT: Premier League - Everton 
-OL,13,F0-2 Sunderland                         
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 309       
+OL,4,C'ABSOLUTE CALAMITY' - WHERE DOES GRUEV 
+OL,5,CRANK IN LIST OF SHOCKING OWN GOALS?    
+OL,6,GLeeds United's Ilia Gruev scored a     
+OL,7,Gcalamitous own goal in their defeat at 
+OL,8,GAston Villa - where does it rank in the
+OL,9,Glist of shocking own goals?            
+OL,10,                                        
+OL,11,FIt was an own goal worthy of top       
+OL,12,Fbilling in an old-school Christmas DVD 
+OL,13,Fof football bloopers.                  
+OL,14,                                        
+OL,15,FLeeds United's Ilia Gruev was the      
+OL,16,Fcentral character, with England        
+OL,17,Fgoalkeeper James Trafford also playing 
+OL,18,Fa part in a moment of comedy which     
+OL,19,Fhelped earn Aston Villa another three  
+OL,20,Fpoints in a 2-0 win at Villa Park.     
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 309       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,309,302,316,100,8FF,100
+PN,30802
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: 'ABSOLUTE CALAMITY' - WHERE      
+OL,5,GTrafford rolled the ball out to Tarik  
+OL,6,GMuharemovic, who played a square pass  
+OL,7,Gto Gruev about 25 yards out from his   
+OL,8,Ggoal.                                  
+OL,9,                                        
+OL,10,FThe Bulgaria international - making his
+OL,11,Ffirst Premier League start of the      
+OL,12,Fseason - took one touch before firing  
+OL,13,Ftowards his own goal, without looking, 
+OL,14,Fthinking Trafford would be there to    
+OL,15,Fplay it forward.                       
+OL,16,                                        
+OL,17,FIn the grand scheme of shocking own    
+OL,18,Fgoals, it was right up there.          
+OL,19,                                        
+OL,20,F"It was a decisive moment but we are   
+OL,21,Fall human beings.                      
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 309       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,309,302,316,100,8FF,100

@@ -17,14 +17,14 @@ OL,7,G 8 Everton       0-2  Sunderland  1pt
 OL,8,G12 Fulham        0-4  Brighton    1pt  
 OL,9,F16 Ipswich       0-0  Brentford   2pt  
 OL,10,G20 Spurs         1-0  Bournemouth  -   
-OL,11,G24 Hull          0-1  Liverpool   1pt  
-OL,12,F28 Betis         0-0  Como        2pt  
-OL,13,G32 S Bratislava  0-3  Shakhtar    1pt  
-OL,14,G36 Arsenal       2-4  Real Madrid 1pt  
-OL,15,G40 Dortmund      2-1  Inter Milan  -   
+OL,11,C24 Hull          1-1  Liverpool   3pt  
+OL,12,G28 Newcastle     1-2  Man City    1pt  
+OL,13,F32 Betis         0-0  Como        2pt  
+OL,14,G36 S Bratislava  0-3  Shakhtar    1pt  
+OL,15,G40 Arsenal       2-4  Real Madrid 1pt  
 OL,16,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CPTS: Score Draw=3  No-Score=2  Away=1  
-OL,19,CCOUPON CHECK:X 0 SCORE DRAW(S) LISTED  
+OL,19,CCOUPON CHECK:X 1 SCORE DRAW(S) LISTED  
 OL,20,FPress REVEAL on remote for draw count. 
 OL,22,D]CPOOLS PANEL   FOR INFORMATION ONLY   
 OL,23,D]GSCORES 316   TABLES 324   SPORT 302  

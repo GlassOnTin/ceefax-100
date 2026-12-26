@@ -1,8 +1,8 @@
 DE,Football Story 310
 DS,inserter
 SP,P310.tti
-PN,31000
-SC,0000
+PN,31001
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,54 @@ OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CALYSSON DOUBLE HELPS 10-MAN VILLA BEAT 
-OL,5,CCHELSEA TO EXTEND UNBEATEN RUN         
-OL,6,GAlysson scores twice as 10-man Aston   
-OL,7,GVilla extend their unbeaten run to 12  
-OL,8,GPremier League games with victory over 
-OL,9,GChelsea in a dramatic match at Stamford
-OL,10,GBridge.                                
+OL,4,CPOCHETTINO WANTS MAN UTD PLAYERS TO    
+OL,5,CIGNORE TRANSFER RUMOURS                
+OL,6,GManchester United head coach Mauricio  
+OL,7,GPochettino tells his squad not to      
+OL,8,Glisten to transfer rumours, saying his 
+OL,9,G"office is open 24/7" if players are   
+OL,10,Gconcerned about their futures.         
 OL,11,                                        
-OL,12,FMATCH REPORT: Premier League - Chelsea 
-OL,13,F0-2 Aston Villa                        
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 303       
+OL,12,FPochettino has made no secret of his   
+OL,13,Fdesire to bring in signings who can    
+OL,14,Fmake an immediate impact when the      
+OL,15,Ftransfer window opens on Friday, 1     
+OL,16,FJanuary.                               
+OL,17,                                        
+OL,18,FThat has led to speculation Amad Diallo
+OL,19,Fcould leave for old club Sunderland.   
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 303       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,303,302,316,100,8FF,100
+PN,31002
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P310  CEEFAX 1 310 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: POCHETTINO WANTS MAN UTD         
+OL,5,GCentral defender Lisandro Martinez may 
+OL,6,Galso depart before his contract runs   
+OL,7,Gout in the summer, while young defender
+OL,8,GHarry Amass has struggled to make an   
+OL,9,Gimpact with the senior team.           
+OL,10,                                        
+OL,11,FIn addition, Bundesliga giants Bayern  
+OL,12,FMunich are considering whether to make 
+OL,13,Fa move for striker Marcus Rashford.    
+OL,14,                                        
+OL,15,FRashford has created goals in the last 
+OL,16,Ftwo games against Crystal Palace and   
+OL,17,FArsenal following his return from two  
+OL,18,Fmonths out with a hip injury. However, 
+OL,19,FUnited might welcome the opportunity to
+OL,20,Fget their highest earner off the wage  
+OL,21,Fbill.                                  
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 303       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,303,302,316,100,8FF,100
