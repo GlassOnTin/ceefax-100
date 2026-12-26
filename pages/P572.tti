@@ -13,12 +13,12 @@ OL,4,S`|l~}<|0Gpage press the COLOUR button
 OL,5,S"/~}/!Gthat matches your answer.     
 OL,7,GHow many columns wide is a teletext    
 OL,8,Grow?                                   
-OL,10,A[RED]    G48 cols                      
-OL,12,B[GREEN]  G80 cols                      
-OL,14,C[YELLOW] G32 cols                      
-OL,16,F[CYAN]   G40 cols                      
+OL,10,A[RED]    G40 cols                      
+OL,12,B[GREEN]  G48 cols                      
+OL,14,C[YELLOW] G80 cols                      
+OL,16,F[CYAN]   G32 cols                      
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A48 cols B80 cols  C32 cols  F40 cols   
-FL,584,584,584,573,8FF,100
+OL,24,A40 cols B48 cols  C80 cols  F32 cols   
+FL,573,584,584,584,8FF,100

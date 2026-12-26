@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 7/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat name is given to a group of lions?
-OL,10,A[RED]    GFlock                        
-OL,12,B[GREEN]  GPride                        
-OL,14,C[YELLOW] GPack                         
-OL,16,F[CYAN]   GHerd                         
+OL,7,GWhich language has the most native     
+OL,8,Gspeakers?                              
+OL,10,A[RED]    GSpanish                      
+OL,12,B[GREEN]  GHindi                        
+OL,14,C[YELLOW] GMandarin                     
+OL,16,F[CYAN]   GEnglish                      
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AFlock   BPride    CPack     FHerd      
-FL,584,579,584,584,8FF,100
+OL,24,ASpanish BHindi    CMandarin FEnglish   
+FL,584,584,579,584,8FF,100

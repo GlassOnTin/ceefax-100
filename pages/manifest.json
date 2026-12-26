@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-25T20:23:11Z",
+  "generated_at": "2026-12-26T00:20:54Z",
   "page_count": 118,
   "pages": [
     {
@@ -1029,10 +1029,10 @@
       "description": "Colour Button Quiz question 1 of 12",
       "subpages": 1,
       "fastext": [
+        "573",
         "584",
         "584",
-        "584",
-        "573"
+        "584"
       ]
     },
     {
@@ -1041,8 +1041,8 @@
       "description": "Colour Button Quiz question 2 of 12",
       "subpages": 1,
       "fastext": [
-        "574",
         "584",
+        "574",
         "584",
         "584"
       ]
@@ -1054,8 +1054,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "575",
         "584",
+        "575",
         "584"
       ]
     },
@@ -1067,8 +1067,8 @@
       "fastext": [
         "584",
         "584",
-        "576",
-        "584"
+        "584",
+        "576"
       ]
     },
     {
@@ -1077,10 +1077,10 @@
       "description": "Colour Button Quiz question 5 of 12",
       "subpages": 1,
       "fastext": [
+        "577",
         "584",
         "584",
-        "584",
-        "577"
+        "584"
       ]
     },
     {
@@ -1089,8 +1089,8 @@
       "description": "Colour Button Quiz question 6 of 12",
       "subpages": 1,
       "fastext": [
-        "578",
         "584",
+        "578",
         "584",
         "584"
       ]
@@ -1102,8 +1102,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "579",
         "584",
+        "579",
         "584"
       ]
     },
@@ -1115,8 +1115,8 @@
       "fastext": [
         "584",
         "584",
-        "580",
-        "584"
+        "584",
+        "580"
       ]
     },
     {
@@ -1125,10 +1125,10 @@
       "description": "Colour Button Quiz question 9 of 12",
       "subpages": 1,
       "fastext": [
+        "581",
         "584",
         "584",
-        "584",
-        "581"
+        "584"
       ]
     },
     {
@@ -1137,8 +1137,8 @@
       "description": "Colour Button Quiz question 10 of 12",
       "subpages": 1,
       "fastext": [
-        "582",
         "584",
+        "582",
         "584",
         "584"
       ]
@@ -1150,8 +1150,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "583",
         "584",
+        "583",
         "584"
       ]
     },
@@ -1163,8 +1163,8 @@
       "fastext": [
         "584",
         "584",
-        "585",
-        "584"
+        "584",
+        "585"
       ]
     },
     {

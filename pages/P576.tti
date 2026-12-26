@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 5/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GHow many players are in a rugby league 
-OL,8,Gteam?                                  
-OL,10,A[RED]    G15                           
-OL,12,B[GREEN]  G20                           
-OL,14,C[YELLOW] G11                           
-OL,16,F[CYAN]   G13                           
+OL,7,GIn which year did the Channel Tunnel   
+OL,8,Gopen?                                  
+OL,10,A[RED]    G1994                         
+OL,12,B[GREEN]  G1998                         
+OL,14,C[YELLOW] G2002                         
+OL,16,F[CYAN]   G1990                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,A15      B20       C11       F13        
-FL,584,584,584,577,8FF,100
+OL,24,A1994    B1998     C2002     F1990      
+FL,577,584,584,584,8FF,100
