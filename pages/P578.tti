@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 7/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhich language has the most native     
-OL,8,Gspeakers?                              
-OL,10,A[RED]    GSpanish                      
-OL,12,B[GREEN]  GHindi                        
-OL,14,C[YELLOW] GMandarin                     
-OL,16,F[CYAN]   GEnglish                      
+OL,7,GWhich vitamin does skin make in        
+OL,8,Gsunlight?                              
+OL,10,A[RED]    GB12                          
+OL,12,B[GREEN]  GVitamin K                    
+OL,14,C[YELLOW] GVitamin C                    
+OL,16,F[CYAN]   GVitamin D                    
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,ASpanish BHindi    CMandarin FEnglish   
-FL,584,584,579,584,8FF,100
+OL,24,AB12     BVitamin KCVitamin CFVitamin D 
+FL,584,584,584,579,8FF,100

@@ -1,8 +1,8 @@
 DE,Football Story 307
 DS,inserter
 SP,P307.tti
-PN,30701
-SC,0001
+PN,30700
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,56 +10,18 @@ OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CNGUMOHA SHINES BUT ISAK POOR - PLAYER  
-OL,5,CRATINGS FOR HULL V LIVERPOOL           
-OL,6,GHow Hull and Liverpool players rated   
-OL,7,Gafter they played out a 1-1 draw in the
-OL,8,GPremier League.                        
-OL,9,                                        
-OL,10,FJohn Egan cancelled out Alexis Mac     
-OL,11,FAllister's first-half goal as Hull held
-OL,12,FLiverpool to a draw in the Premier     
-OL,13,FLeague.                                
-OL,14,                                        
-OL,15,FHere's how I rated the players and you 
-OL,16,Fcan leave your own ratings below.      
-OL,17,                                        
-OL,18,FKonstantinos Tzolakis: Good save to    
-OL,19,Fdeny Isak in the first half and was    
-OL,20,Fconstantly called into action. Well    
-OL,21,Fbeaten for Mac Allister's header. 6    
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 308       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,308,302,316,100,8FF,100
-PN,30702
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: NGUMOHA SHINES BUT ISAK POOR -   
-OL,5,GBrooke Norton-Cuffy: Defended well down
-OL,6,Gthe right but picked up a yellow card  
-OL,7,Gfor pulling Victor Munoz's shirt and   
-OL,8,Gwill miss Hull's game against Leeds on 
-OL,9,GTuesday. 6                             
-OL,10,                                        
-OL,11,FSemi Ajayi: Part of a back four that   
-OL,12,Fdropped in too much in the first half  
-OL,13,Fbut were much better after the break. 5
-OL,14,                                        
-OL,15,FJohn Egan: Great run and finish to get 
-OL,16,FHull's equaliser but missed a great    
-OL,17,Fchance shortly after. 7                
-OL,18,                                        
-OL,19,FNobel Mendy: Did well on a couple of   
-OL,20,Foccasions defensively but Rio Ngumoha  
-OL,21,Ftook him on for fun all evening.       
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 308       
+OL,4,CEARLY MADDISON STRIKE GIVES SPURS      
+OL,5,CNARROW WIN OVER BOURNEMOUTH            
+OL,6,GJames Maddison scores in back-to-back  
+OL,7,Ggames as Tottenham leapfrog Bournemouth
+OL,8,Ginto 11th in the Premier League, as    
+OL,9,GMarco Rose's side extend their winless 
+OL,10,Grun to seven games across all          
+OL,11,Gcompetitions.                          
+OL,12,                                        
+OL,13,FMATCH REPORT: Premier League -         
+OL,14,FTottenham 1-0 Bournemouth              
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 308       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,308,302,316,100,8FF,100
