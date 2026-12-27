@@ -1,8 +1,8 @@
 DE,Football Story 306
 DS,inserter
 SP,P306.tti
-PN,30600
-SC,0000
+PN,30601
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,15 +10,42 @@ OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CGRUEV HOWLER CONDEMNS LEEDS TO DEFEAT  
-OL,5,CAT VILLA                               
-OL,6,GIlia Gruev's calamitous own goal helps 
-OL,7,GAston Villa to a 2-0 win over Leeds    
-OL,8,GUnited at Villa Park, as Unai Emery's  
-OL,9,Gside leapfrog their opponents into     
-OL,10,Gfifth place in the Premier League      
-OL,11,Gtable.                                 
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 307       
+OL,4,CWHO AM I? PLUS TODAY'S OTHER QUIZZES   
+OL,5,GTest your ball knowledge against       
+OL,6,Gtoday's Who Am I?, Five in Five and    
+OL,7,GBrainteaser.                           
+OL,8,                                        
+OL,9,FGuess the footballer in as few attempts
+OL,10,Fas possible.                           
+OL,11,                                        
+OL,12,FAfter each wrong guess you unlock a new
+OL,13,Fclue. The fewer clues you need to get  
+OL,14,Fthe right answer, the more points you  
+OL,15,Fscore.                                 
+OL,16,                                        
+OL,17,FOnce you're done keep scrolling to beat
+OL,18,Fall three of BBC Sport's daily quizzes.
+OL,19,                                        
+OL,20,FGive us five correct answers inside    
+OL,21,Ffive minutes.                          
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 307       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,307,302,316,100,8FF,100
+PN,30602
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: WHO AM I? PLUS TODAY'S OTHER     
+OL,5,GGuess this fiendishly difficult        
+OL,6,Gquestion. You have five lives before   
+OL,7,Gthe answer is revealed.                
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 307       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,307,302,316,100,8FF,100

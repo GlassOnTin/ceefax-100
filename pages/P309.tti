@@ -1,8 +1,8 @@
 DE,Football Story 309
 DS,inserter
 SP,P309.tti
-PN,30900
-SC,0000
+PN,30901
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,18 +10,54 @@ OL,0,  P309  CEEFAX 1 309 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CIPSWICH END FOUR-MATCH LOSING STREAK   
-OL,5,CWITH GOALLESS DRAW AGAINST BRENTFORD   
-OL,6,GIpswich Town begin life after Gary     
-OL,7,GO'Neil by ending a run of four straight
-OL,8,Gdefeats in the Premier League, with a  
-OL,9,G0-0 draw against Brentford at home in  
-OL,10,Gcaretaker head coach Sone Aluko's first
-OL,11,Ggame at the helm.                      
-OL,12,                                        
-OL,13,FMATCH REPORT: Premier League - Ipswich 
-OL,14,FTown 0-0 Brentford                     
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 310       
+OL,4,CROTHERHAM APOLOGISE AFTER MUSIC PLAYED 
+OL,5,CAS FAN TREATED                         
+OL,6,GRotherham apologise after Christmas    
+OL,7,Gmusic is played over the tannoy during 
+OL,8,Ga medical emergency in Boxing Day's    
+OL,9,Gdefeat by Rochdale.                    
+OL,10,                                        
+OL,11,FRotherham United have apologised after 
+OL,12,FChristmas music was played over the    
+OL,13,Ftannoy while a fan was treated in the  
+OL,14,Fstand during their defeat by Rochdale  
+OL,15,Fon Boxing Day.                         
+OL,16,                                        
+OL,17,FThe League Two game at the New York    
+OL,18,FStadium was delayed for 38 minutes     
+OL,19,Fafter play was stopped in the sixth    
+OL,20,Fminute because of the medical          
+OL,21,Femergency.                             
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 310       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,310,302,316,100,8FF,100
+PN,30902
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P309  CEEFAX 1 309 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: ROTHERHAM APOLOGISE AFTER MUSIC  
+OL,5,GChristmas music was temporarily played 
+OL,6,Gin the stadium while the incident was  
+OL,7,Ghappening.                             
+OL,8,                                        
+OL,9,F"The club would like to sincerely      
+OL,10,Fapologise for the music which played   
+OL,11,Fout over the tannoy during that        
+OL,12,Ftimeframe," Rotherham said in a club   
+OL,13,Fstatement.                             
+OL,14,                                        
+OL,15,FThe club added that they sent their    
+OL,16,F"love and best wishes" to the supporter
+OL,17,Fand thanked fans nearby for raising the
+OL,18,Falarm, and the medical teams and police
+OL,19,Ffor dealing with the incident.         
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 310       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,310,302,316,100,8FF,100

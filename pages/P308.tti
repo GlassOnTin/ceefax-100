@@ -1,8 +1,8 @@
 DE,Football Story 308
 DS,inserter
 SP,P308.tti
-PN,30800
-SC,0000
+PN,30801
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,53 @@ OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CSUNDERLAND WIN AT EVERTON AS PRESSURE  
-OL,5,CMOUNTS ON MOYES                        
-OL,6,GSunderland earn a 2-0 away win over    
-OL,7,GEverton to move four points clear of   
-OL,8,Gthe relegation zone, as David Moyes'   
-OL,9,Gside suffer a third successive defeat  
-OL,10,Gin the Premier League.                 
+OL,4,CROONEY SAYS MOYES CRITICISM IS UNFAIR, 
+OL,5,CBUT CAN HE SURVIVE LATEST SLUMP?       
+OL,6,GBoos greeted the final whistle at      
+OL,7,GEverton as they lost to Sunderland,    
+OL,8,Gextending their winless run to seven   
+OL,9,Ggames, but can David Moyes turn things 
+OL,10,Garound?                                
 OL,11,                                        
-OL,12,FMATCH REPORT: Premier League - Everton 
-OL,13,F0-2 Sunderland                         
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 309       
+OL,12,FEverton boss David Moyes has been here 
+OL,13,Fbefore.                                
+OL,14,                                        
+OL,15,FHis side are in a slump, having failed 
+OL,16,Fto win any of their past seven Premier 
+OL,17,FLeague games, and Saturday's 2-0 home  
+OL,18,Floss to Sunderland leaves them edging  
+OL,19,Fcloser towards the relegation zone.    
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 309       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,309,302,316,100,8FF,100
+PN,30802
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P308  CEEFAX 1 308 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: ROONEY SAYS MOYES CRITICISM IS   
+OL,5,GThe gap is currently a pretty healthy  
+OL,6,Gfive points, but Everton fans are      
+OL,7,Gworried enough by this current slide   
+OL,8,Gthat they greeted the final whistle    
+OL,9,Gagainst the Black Cats with boos.      
+OL,10,                                        
+OL,11,FMoyes brushed off "sacked in the       
+OL,12,Fmorning" chants from some of his own   
+OL,13,Ffans, and when asked by BBC Sport for  
+OL,14,Fhis views on supporters expressing     
+OL,15,Ftheir dissatisfaction, he said: "I     
+OL,16,Ffully understand why.                  
+OL,17,                                        
+OL,18,F"The performance in the first half     
+OL,19,Fdeserved a boo probably. The second    
+OL,20,Fhalf was much better.                  
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 309       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,309,302,316,100,8FF,100

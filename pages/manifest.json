@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-27T07:33:43Z",
+  "generated_at": "2026-12-27T14:47:38Z",
   "page_count": 118,
   "pages": [
     {
@@ -451,7 +451,7 @@
       "page": "303",
       "file": "P303.tti",
       "description": "Football Story 303",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "304",
         "302",
@@ -463,7 +463,7 @@
       "page": "304",
       "file": "P304.tti",
       "description": "Football Story 304",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "305",
         "302",
@@ -475,7 +475,7 @@
       "page": "305",
       "file": "P305.tti",
       "description": "Football Story 305",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "306",
         "302",
@@ -487,7 +487,7 @@
       "page": "306",
       "file": "P306.tti",
       "description": "Football Story 306",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "307",
         "302",
@@ -499,7 +499,7 @@
       "page": "307",
       "file": "P307.tti",
       "description": "Football Story 307",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "308",
         "302",
@@ -511,7 +511,7 @@
       "page": "308",
       "file": "P308.tti",
       "description": "Football Story 308",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "309",
         "302",
@@ -523,7 +523,7 @@
       "page": "309",
       "file": "P309.tti",
       "description": "Football Story 309",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "310",
         "302",

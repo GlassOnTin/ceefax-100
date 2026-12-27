@@ -1,8 +1,8 @@
 DE,Football Story 303
 DS,inserter
 SP,P303.tti
-PN,30300
-SC,0000
+PN,30301
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,54 @@ OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CDOKU SPARES DONNARUMMA'S BLUSHES AS MAN
-OL,5,CCITY BEAT NEWCASTLE                    
-OL,6,GJeremy Doku's brilliant curling effort 
-OL,7,Gcancels out another Gianluigi          
-OL,8,GDonnarumma howler, as Manchester City  
-OL,9,Gdefeat Newcastle United 2-1 to win     
-OL,10,Gback-to-back games in the Premier      
-OL,11,GLeague for the first time since        
-OL,12,GOctober.                               
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 304       
+OL,4,CANOTHER 'HUGE MISTAKE' - EVEN MARESCA  
+OL,5,CSAYS DONNARUMMA MAY NEED REST          
+OL,6,GManchester City boss Enzo Maresca      
+OL,7,Gconcedes goalkeeper Gianluigi          
+OL,8,GDonnarumma may need a rest after making
+OL,9,Ganother error against Newcastle.       
+OL,10,                                        
+OL,11,FManchester City manager Enzo Maresca   
+OL,12,Fhas been unwavering in his support for 
+OL,13,Fgoalkeeper Gianluigi Donnarumma this   
+OL,14,Fseason - but the Italy international's 
+OL,15,Flatest mistake could finally be a      
+OL,16,Fturning point.                         
+OL,17,                                        
+OL,18,FDonnarumma's errors are stacking up now
+OL,19,Fand he was the centre of attention for 
+OL,20,Fall the wrong reasons once more on     
+OL,21,FSaturday.                              
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 304       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,304,302,316,100,8FF,100
+PN,30302
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: ANOTHER 'HUGE MISTAKE' - EVEN    
+OL,5,GJust as his side escaped with three    
+OL,6,Gpoints against Hull last weekend, the  
+OL,7,G27-year-old was bailed out by his      
+OL,8,Gteam-mates again in the hard-fought 2-1
+OL,9,Gvictory against Newcastle.             
+OL,10,                                        
+OL,11,FThe goal that City conceded in the     
+OL,12,Fnorth east resulted from a series of   
+OL,13,FDonnarumma mishaps.                    
+OL,14,                                        
+OL,15,FHe inexplicably threw the ball straight
+OL,16,Fto Jacob Murphy, before stumbling as he
+OL,17,Ftried to retreat to his line and was   
+OL,18,Fthen lobbed from 25 yards out by the   
+OL,19,FNewcastle midfielder.                  
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 304       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,304,302,316,100,8FF,100

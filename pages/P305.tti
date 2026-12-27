@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30500
-SC,0000
+PN,30501
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,56 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CHINSHELWOOD STARS AS BRIGHTON DOMINATE 
-OL,5,CSTRUGGLING FULHAM                      
-OL,6,GJack Hinshelwood scores twice as       
-OL,7,GBrighton dispatch Fulham 4-0 at Craven 
-OL,8,GCottage to move up to second in the    
-OL,9,GPremier League.                        
+OL,4,CWILL RANGERS MOTOR ON AFTER CONTRASTING
+OL,5,CBOXING DAY IN TITLE RACE?              
+OL,6,GRangers open up a four-point lead at   
+OL,7,Gthe top of the Scottish Premiership    
+OL,8,Gwith a 10th successive victory as      
+OL,9,GCeltic slip up.                        
 OL,10,                                        
-OL,11,FMATCH REPORT: Premier League - Fulham  
-OL,12,F0-4 Brighton & Hove Albion             
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
+OL,11,FFew days conjure up more anticipation  
+OL,12,Fin the fixture calendar than Boxing Day
+OL,13,F- rarely has it left both sides of a   
+OL,14,Ftitle tilt with such contrasting       
+OL,15,Femotions.                              
+OL,16,                                        
+OL,17,FRangers ran riot at Rugby Park as they 
+OL,18,Fblew Kilmarnock away with four goals   
+OL,19,Fand showed themselves to be every bit  
+OL,20,Fthe title favourites many now reckon   
+OL,21,Fthey are.                              
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,306,302,316,100,8FF,100
+PN,30502
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: WILL RANGERS MOTOR ON AFTER      
+OL,5,GFour points separate Rangers and       
+OL,6,GCeltic, with the former on a run of 20 
+OL,7,Gdomestic games without defeat and 10   
+OL,8,Gstraight wins, while the latter have   
+OL,9,Gfailed to string more than four wins   
+OL,10,Gtogether at any point this season.     
+OL,11,                                        
+OL,12,FCeltic, meanwhile, dropped ground at   
+OL,13,Fthe top of the table as they rescued a 
+OL,14,Flate point at home against Motherwell  
+OL,15,Fthrough an added-time equaliser.       
+OL,16,                                        
+OL,17,F"If this was the last day of the       
+OL,18,Fwindow, we'd be really happy with what 
+OL,19,Fwe have," said Rangers manager Derek   
+OL,20,FMcInnes to Premier Sports in the       
+OL,21,Faftermath of their win.                
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100
