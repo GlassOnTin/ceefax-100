@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30501
-SC,0001
+PN,30500
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,55 +10,15 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CHEARTS FIND A WAY AMID DERBY BEDLAM AS 
-OL,5,CHIBS' TROUBLES LAID BARE               
-OL,6,GAn X-factor moment from Jordi Altena   
-OL,7,Ghighlights the gulf between Hearts and 
-OL,8,GHibernian in the Edinburgh derby,      
-OL,9,Gwrites Tom English.                    
-OL,10,                                        
-OL,11,FWhen Jordi Altena broke the deadlock in
-OL,12,Fa tumultuous battle at Tynecastle, a   
-OL,13,Ffew gnarled observers of the Edinburgh 
-OL,14,Fderby might have been tempted to bet   
-OL,15,Fthe house there and then on a home win.
-OL,16,                                        
-OL,17,FIn a game of mad intensity and         
-OL,18,Ftremendous narkiness, there wasn't a   
-OL,19,Fwhole lot of guile around until Altena 
-OL,20,Fput away a wondrous free-kick just     
-OL,21,Fafter the hour-mark.                   
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,306,302,316,100,8FF,100
-PN,30502
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: HEARTS FIND A WAY AMID DERBY     
-OL,5,GHearts, by their standards, were poor. 
-OL,6,GThey missed a penalty in the first     
-OL,7,Ghalf, missed from a few yards in the   
-OL,8,Gsecond half, never hit their stride and
-OL,9,Gstill won.                             
-OL,10,                                        
-OL,11,FHibs, for their part, battled gamely   
-OL,12,Fbut didn't have the accuracy or the wit
-OL,13,Fto score. They emptied themselves into 
-OL,14,Fthe contest, but sheer grunt isn't     
-OL,15,Fenough for them these days.            
-OL,16,                                        
-OL,17,FThey are woefully short of pace and    
-OL,18,Fwidth and X-factor, and no amount of   
-OL,19,Fhonest endeavour is going to make up   
-OL,20,Ffor that.                              
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
+OL,4,CJOAO PEDRO SCORES HAT-TRICK AS CHELSEA 
+OL,5,CWIN AT COVENTRY                        
+OL,6,GJoao Pedro's hat-trick fires Chelsea to
+OL,7,Ga deserved win at Coventry to close the
+OL,8,Ggap on the Premier League's top four.  
+OL,9,                                        
+OL,10,FMATCH REPORT: Premier League - Coventry
+OL,11,F1-3 Chelsea                            
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100
