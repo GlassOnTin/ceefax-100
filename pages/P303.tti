@@ -1,8 +1,8 @@
 DE,Football Story 303
 DS,inserter
 SP,P303.tti
-PN,30300
-SC,0000
+PN,30301
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,52 @@ OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CDISASI HEADER EARNS PALACE DESERVED    
-OL,5,CDRAW AGAINST ARSENAL                   
-OL,6,GArsenal are held to a frustrating draw 
-OL,7,Gby struggling Crystal Palace at        
-OL,8,GSelhurst Park, meaning their advantage 
-OL,9,Gat the top of the Premier League is    
-OL,10,Gdown to four points.                   
+OL,4,CEVERTON OWNERS AT HEART OF CRISIS - BUT
+OL,5,CMOYES MUST ALSO TAKE BLAME             
+OL,6,GEverton's absent owners are at the     
+OL,7,Gheart of the club's latest crisis - but
+OL,8,Gmanager David Moyes cannot escape      
+OL,9,Gresponsibility, says chief football    
+OL,10,Gwriter Phil McNulty.                   
 OL,11,                                        
-OL,12,FMATCH REPORT: Crystal Palace 1-1       
-OL,13,FArsenal                                
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 304       
+OL,12,FThe defining image of Everton's season 
+OL,13,Fand one reflecting the mutinous mood of
+OL,14,Ftheir fanbase arrived moments before   
+OL,15,Fthe end of the dismal Boxing Day defeat
+OL,16,Fby Sunderland.                         
+OL,17,                                        
+OL,18,F"We are deeply committed to honouring  
+OL,19,Fthis legacy while contributing         
+OL,20,Fpositively to the community, economy,  
+OL,21,Fand people of this remarkable city."   
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 304       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,304,302,316,100,8FF,100
+PN,30302
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P303  CEEFAX 1 303 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: EVERTON OWNERS AT HEART OF       
+OL,5,GEverton fan 'Blainzy' cast his camera  
+OL,6,Gphone left to right around the         
+OL,7,Gmagnificent Hill Dickinson Stadium to  
+OL,8,Greveal thousands upon thousands of     
+OL,9,Gempty seats, apart from a corner packed
+OL,10,Gfull of celebrating Sunderland fans.   
+OL,11,                                        
+OL,12,FPictures can paint a thousand words and
+OL,13,Fnow they can travel the world in an    
+OL,14,Finstant. The clip of a virtually       
+OL,15,Fdeserted 53,000-capacity arena had been
+OL,16,Fviewed 1.4 million times at the last   
+OL,17,Fcount.                                 
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 304       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,304,302,316,100,8FF,100

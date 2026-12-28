@@ -1,8 +1,8 @@
 DE,Football Story 307
 DS,inserter
 SP,P307.tti
-PN,30700
-SC,0000
+PN,30701
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,52 @@ OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CHOW RASHFORD GAVE MAN UTD SOMETHING    
-OL,5,CDIFFERENT IN NUMBER NINE ROLE          
-OL,6,GDion Dublin talks about how impressive 
-OL,7,GMarcus Rashford was as he got his first
-OL,8,Ggoal back at Manchester United on Match
-OL,9,Gof the Day.                            
+OL,4,CSCORING 1,000 GOALS WOULD TOP WINNING  
+OL,5,CBALLON D'OR - RONALDO                  
+OL,6,GCristiano Ronaldo says scoring 1,000   
+OL,7,Gcompetitive goals would be a greater   
+OL,8,Gachievement than winning the Champions 
+OL,9,GLeague or Ballon d'Or.                 
 OL,10,                                        
-OL,11,FMATCH REPORT: Premier League -         
-OL,12,FManchester United 2-0 Nottingham Forest
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 308       
+OL,11,FThe Al-Nassr forward sits on 992       
+OL,12,Fcompetitive goals and is aiming to     
+OL,13,Fbecome the first player to reach 1,000.
+OL,14,                                        
+OL,15,FSince making his professional debut for
+OL,16,FSporting in August 2002, Ronaldo has   
+OL,17,Fregistered 846 times at club level and 
+OL,18,Fscored a further 146 goals for         
+OL,19,FPortugal.                              
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 308       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,308,302,316,100,8FF,100
+PN,30702
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P307  CEEFAX 1 307 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: SCORING 1,000 GOALS WOULD TOP    
+OL,5,GThe 41-year-old has enjoyed an         
+OL,6,Gillustrious career, winning 38 major   
+OL,7,Gtrophies for club and country,         
+OL,8,Gincluding five Champions League titles.
+OL,9,                                        
+OL,10,FHe has also been recognised            
+OL,11,Findividually, winning the Ballon d'Or  
+OL,12,Fon five occasions, but believes        
+OL,13,Freaching 1,000 goals would be his      
+OL,14,Fgreatest achievement.                  
+OL,15,                                        
+OL,16,F"For sure 1,000 goals will come - but  
+OL,17,Fenjoy, day by day. This is the         
+OL,18,Fapproach," Ronaldo said at the Globe   
+OL,19,FSoccer Awards.                         
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 308       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,308,302,316,100,8FF,100

@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30500
-SC,0000
+PN,30501
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,15 +10,53 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CJOAO PEDRO SCORES HAT-TRICK AS CHELSEA 
-OL,5,CWIN AT COVENTRY                        
-OL,6,GJoao Pedro's hat-trick fires Chelsea to
-OL,7,Ga deserved win at Coventry to close the
-OL,8,Ggap on the Premier League's top four.  
+OL,4,CSUNDERLAND GREAT KERR DIES AGED 79     
+OL,5,GFormer Sunderland captain Bobby Kerr   
+OL,6,Gdies at the age of 79.                 
+OL,7,                                        
+OL,8,FKerr captained the club to FA Cup glory
+OL,9,Fin 1973 when Sunderland, then a Second 
+OL,10,FDivision side, famously beat holders   
+OL,11,FLeeds United 1-0 thanks to a goal from 
+OL,12,FIan Porterfield in one of the          
+OL,13,Fcompetition's greatest-ever shocks.    
+OL,14,                                        
+OL,15,FIn total, Kerr made 433 appearances in 
+OL,16,F16 years between 1963 and 1979 for     
+OL,17,FSunderland, scoring 69 goals from      
+OL,18,Fmidfield.                              
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,306,302,316,100,8FF,100
+PN,30502
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: SUNDERLAND GREAT KERR DIES AGED  
+OL,5,GHe also captained the side that won    
+OL,6,Gpromotion to the First Division in     
+OL,7,G1976, further cementing his place in   
+OL,8,Gthe club's folklore.                   
 OL,9,                                        
-OL,10,FMATCH REPORT: Premier League - Coventry
-OL,11,F1-3 Chelsea                            
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
+OL,10,F"It is with great sadness that we have 
+OL,11,Flearned of Bobby's passing. My thoughts
+OL,12,Fand deepest sympathies are with his    
+OL,13,Ffamily and friends," Sunderland's      
+OL,14,Fexecutive chairman Kyril Louis-Dreyfus 
+OL,15,Ftold the club website.                 
+OL,16,                                        
+OL,17,F"We are incredibly proud of everything 
+OL,18,FBobby achieved in a Sunderland shirt.  
+OL,19,FHe will always be remembered with      
+OL,20,Fimmense affection and respect by       
+OL,21,Feveryone connected with the club."     
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100

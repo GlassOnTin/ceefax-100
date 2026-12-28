@@ -1,8 +1,8 @@
 DE,Football Story 306
 DS,inserter
 SP,P306.tti
-PN,30600
-SC,0000
+PN,30601
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,17 +10,56 @@ OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CSHOULD ARSENAL'S GOAL HAVE BEEN RULED  
-OL,5,COUT FOR HANDBALL?                      
-OL,6,GMatch of the Day pundits Dion Dublin   
-OL,7,Gand Martin Keown dissect the           
-OL,8,Gcontroversy in the build up to Kyle    
-OL,9,GHavertz's goal for Arsenal at Crystal  
-OL,10,GPalace.                                
+OL,4,CSUTTON'S PREDICTIONS V SUPERSTAR DJ    
+OL,5,CPAUL OAKENFOLD                         
+OL,6,GBBC Sport football expert Chris Sutton 
+OL,7,Gtakes on superstar DJ Paul Oakenfold,  
+OL,8,Gplus the BBC readers and AI, with his  
+OL,9,Gpredictions for the midweek Premier    
+OL,10,GLeague fixtures.                       
 OL,11,                                        
-OL,12,FMATCH REPORT: Premier League - Crystal 
-OL,13,FPalace 1-1 Arsenal                     
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 307       
+OL,12,FAston Villa are on the longest unbeaten
+OL,13,Frun in the Premier League this season -
+OL,14,F13 games, starting in September - and  
+OL,15,Fthey will leapfrog Liverpool to move   
+OL,16,Ffourth if they beat the Reds on        
+OL,17,FWednesday.                             
+OL,18,                                        
+OL,19,FJulian Fijma's remix of Paul Oakenfold 
+OL,20,F& Grace's dance classic, Not Over Yet, 
+OL,21,Fis out now.                            
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 307       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,307,302,316,100,8FF,100
+PN,30602
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: SUTTON'S PREDICTIONS V           
+OL,5,G"I love the dynamics of this game      
+OL,6,Gbecause Villa will play and build from 
+OL,7,Gthe back - that's what they do," said  
+OL,8,GBBC Sport football expert Chris Sutton.
+OL,9,                                        
+OL,10,F"Liverpool, under Andoni Iraola, will  
+OL,11,Fpress - and something has got to give. 
+OL,12,FThere are going to be a few goals in   
+OL,13,Fthis one."                             
+OL,14,                                        
+OL,15,FSutton is making predictions for all   
+OL,16,F380 Premier League games this season,  
+OL,17,Fagainst AI, BBC Sport readers and a    
+OL,18,Fvariety of guests.                     
+OL,19,                                        
+OL,20,FDo you agree with their predictions?   
+OL,21,FYou can pick your own below.           
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 307       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,307,302,316,100,8FF,100
