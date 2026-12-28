@@ -11,13 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 9/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat does a barometer measure?         
-OL,10,A[RED]    GHeat                         
-OL,12,B[GREEN]  GPressure                     
-OL,14,C[YELLOW] GHumidity                     
-OL,16,F[CYAN]   GWind speed                   
+OL,7,GWho was the first person to walk on the
+OL,8,GMoon?                                  
+OL,10,A[RED]    GCollins                      
+OL,12,B[GREEN]  GGagarin                      
+OL,14,C[YELLOW] GArmstrong                    
+OL,16,F[CYAN]   GAldrin                       
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AHeat    BPressure CHumidity FWind speed
-FL,584,581,584,584,8FF,100
+OL,24,ACollins BGagarin  CArmstrongFAldrin    
+FL,584,584,581,584,8FF,100
