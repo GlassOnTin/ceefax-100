@@ -9,26 +9,26 @@ RE,0
 OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   UK LIVE TEMP C   1/2   
 OL,2,CNOW  DEG C^ZV 4`~|}            G 1/2 
-OL,3,G5C TO 12C ZV`?0~G 5V%  F         Cloudy
-OL,4,FWIND 18KMHVZj**gppp                 
-OL,5,           ^ZR({5                
-OL,6,            ZR!'~G 5R!B  Light drizzle
-OL,7,           ^ZR ~ow1                 
-OL,8,           ^ZU*y?sp  E    Light rain
-OL,9,           ^ZUj)"G  7U}                
-OL,10,       ^ZSp|t UxVg0               
-OL,11,       ZSnG 9StU+"VG 9V               
-OL,12,       ZS+V`4V+|0             
-OL,13,        ZS+%*o!V" S *u  C     Sunny
-OL,14,             ^ZV`  S*G  9S} C    spells
-OL,15,AMainly dry  ^ZVk|Q            
-OL,16,             ^ZV'oG 10W}zt G  Clear
-OL,17,               ZVj^QG 10W G    sky
-OL,18,             ZVx|^G 11W'         
-OL,19,             ^ZV! +/'iSqp0        
-OL,20,             ^ZV  tG 10S/!        
-OL,21,             ZV zG12V^/s/S/?           
-OL,22,            ZV8?' "'    "               
+OL,3,G4C TO 11C ZV`?0~G 4V%  F         Cloudy
+OL,4,FWIND 16KMHVZj**gppp                 
+OL,5,           ^ZV({5                
+OL,6,            ZV!'~G 4V!                
+OL,7,           ^ZV ~ow1                 
+OL,8,           ^ZV*y?sp                 
+OL,9,           ^ZVj)"G  7V}                
+OL,10,       ^ZSp|t VxSg0 C Sunny spells
+OL,11,       ZSnG 8StV+"SG 8S               
+OL,12,       ZS+S`4S+|0             
+OL,13,        ZS+%*o!S" R *u  BLight rain
+OL,14,             ^ZV`  R*G 10R}            
+OL,15,             ^ZVk|V            
+OL,16,             ^ZV'oG 10V}zt         
+OL,17,               ZVj^VG 11V         
+OL,18,             ZVx|^G 11V'         
+OL,19,             ^ZV! +/'iUqp0        
+OL,20,             ^ZV  tG 11U/!        
+OL,21,             ZV zG11V^/s/U/? E    Light
+OL,22,            ZV8?' "'    "    E  drizzle 
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@Ds_@|wKpZA`UB_wLs_w}ww]_}_wMDF
@@ -43,25 +43,25 @@ OL,0,  P401  CEEFAX 1 401 Sun 06 DecC16:05/42
 OL,1,D]CBBC WEATHER   TONIGHT MIN C    2/2   
 OL,2,CMIN  DEG C^ZV 4`~|}            G 2/2 
 OL,3,G3C TO 9C  ZV`?0~G 3V%  F         Cloudy
-OL,4,FWIND 18KMHVZj**gppp                 
-OL,5,           ^ZR({5                
-OL,6,            ZR!'~G 3R!B  Light drizzle
-OL,7,           ^ZR ~ow1                 
-OL,8,           ^ZU*y?sp  E    Light rain
-OL,9,           ^ZUj)"G  4U}                
-OL,10,       ^ZSp|t UxVg0               
-OL,11,       ZSnG 6StU+"VG 6V               
-OL,12,       ZS+V`4V+|0             
-OL,13,        ZS+%*o!V" S *u  C     Sunny
-OL,14,             ^ZV`  S*G  7S} C    spells
-OL,15,AMainly dry  ^ZVk|Q            
-OL,16,             ^ZV'oG  7W}zt G  Clear
-OL,17,               ZVj^QG  6W G    sky
-OL,18,             ZVx|^G  9W'         
-OL,19,             ^ZV! +/'iSqp0        
-OL,20,             ^ZV  tG  7S/!        
-OL,21,             ZV zG 9V^/s/S/?           
-OL,22,            ZV8?' "'    "               
+OL,4,FWIND 16KMHVZj**gppp                 
+OL,5,           ^ZV({5                
+OL,6,            ZV!'~G 4V!                
+OL,7,           ^ZV ~ow1                 
+OL,8,           ^ZV*y?sp                 
+OL,9,           ^ZVj)"G  5V}                
+OL,10,       ^ZSp|t VxSg0 C Sunny spells
+OL,11,       ZSnG 6StV+"SG 7S               
+OL,12,       ZS+S`4S+|0             
+OL,13,        ZS+%*o!S" R *u  BLight rain
+OL,14,             ^ZV`  R*G  8R}            
+OL,15,             ^ZVk|V            
+OL,16,             ^ZV'oG  8V}zt         
+OL,17,               ZVj^VG  6V         
+OL,18,             ZVx|^G  9V'         
+OL,19,             ^ZV! +/'iUqp0        
+OL,20,             ^ZV  tG  7U/!        
+OL,21,             ZV zG 9V^/s/U/? E    Light
+OL,22,            ZV8?' "'    "    E  drizzle 
 OL,23,D]C402 SUMMARY  403 5-DAY  404 SHIPPING 
 OL,24,ASummary B5-Day    CShipping FMain Index
 OL,28,@@@@@@@r_@|wKpZA`UB_wLs_w}ww]_}_wMDF
