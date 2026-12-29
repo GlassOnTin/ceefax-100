@@ -9,20 +9,20 @@ RE,0
 OL,0,  P568  CEEFAX 1 568 Sun 06 DecC16:05/42
 OL,1,D]CBBC CEEFAX   CHESS COLUMN 568        
 OL,2,CDAILY PROBLEM: WHITE TO MATE IN TWO    
-OL,3,FWhite: Kg1, Qe1, Nf4, Nf6 (UPPER)      
-OL,4,GBlack: Kh8, Rg8, Pawns g7, h7 (lower)  
-OL,6,G  8 : .  .  .  .  .  .  r  k :         
-OL,7,G  7 : .  .  .  .  .  .  p  p :         
-OL,8,F  6 : .  .  .  .  .  N  .  . :         
-OL,9,G  5 : .  .  .  .  .  .  .  . :         
-OL,10,F  4 : .  .  .  .  .  N  .  . :         
-OL,11,G  3 : .  .  .  .  .  .  .  . :         
+OL,3,FWhite: Kf6, Re3, Bd5, Ng5 (UPPER)      
+OL,4,GBlack: Kh8, Bg8, Pawn h7 (lower)       
+OL,6,G  8 : .  .  .  .  .  .  b  k :         
+OL,7,G  7 : .  .  .  .  .  .  .  p :         
+OL,8,F  6 : .  .  .  .  .  K  .  . :         
+OL,9,F  5 : .  .  .  B  .  .  N  . :         
+OL,10,G  4 : .  .  .  .  .  .  .  . :         
+OL,11,F  3 : .  .  .  .  R  .  .  . :         
 OL,12,G  2 : .  .  .  .  .  .  .  . :         
-OL,13,F  1 : .  .  .  .  Q  .  K  . :         
+OL,13,G  1 : .  .  .  .  .  .  .  . :         
 OL,14,C      a  b  c  d  e  f  g  h           
 OL,16,CPress REVEAL for key move & mates:     
-OL,17,BXKEY: 1.Ng6+! hxg6 (only reply:        
-OL,18,BXh-file opened!) 2.Qh4++ checkmate!    
+OL,17,BXKEY: 1.Re8! (pins bishop on g8:       
+OL,18,BX1...h6 or h5 2.Rxg8++ checkmate!)     
 OL,20,FFlipbook 561        Art Gallery 560    
 OL,22,D]CQUIZ 540   FLIP 561   GALLERY 560    
 OL,23,D]GCEEFAX CHESS   BRITISH CHESS FED.    
@@ -30,14 +30,14 @@ OL,24,AQuiz 540BJokes 546CArt 560  FEnt 500
 OL,28,@@@@@@@pTtav~cdaGUD_wLs_w}ww]_}_wM@@
 OL,26,@nD@FCIG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`J
 OL,26,AXCIY@J[cH\@J^C@^`CoD@FcHG`JICIJ@KLcHM`J
-OL,26,BOCIP@KRcHS`JUCIV@KXcHY@J[CI\@J^C@^`CpD@
+OL,26,BOCIP@KRcHS`JUCIV@KXcHY`J[CI\@J^C@^`CpD@
 OL,26,CFCIG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`IXCI
 OL,26,DY@K[cH\`J^C@^@CqD@FcHG`JICIJ@KLcHM`JOCI
-OL,26,EP@KRcHS`JUCIV@KXcHY`J[CI\@K^C@^`CrD@FCI
-OL,26,FG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`IXCIY@K
-OL,26,G[cH\`J^C@^@CsD@FcHG`JICIJ@KLcHM`JOCIP@K
-OL,26,HRcHS`JUCIV@KXcHY`J[CI\@K^C@^`CtD@FCIG@K
+OL,26,EP`IRcHS`JUCIV@KXcHY`I[CI\@K^C@^@CrD@FCI
+OL,26,FG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`JXCIY@K
+OL,26,G[cH\`J^C@^`CsD@FcHG`JICIJ@KLcHM`JOCIP@K
+OL,26,HRcHS`IUCIV@KXcHY`J[CI\@K^C@^@CtD@FCIG@K
 OL,26,IIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`JXCIY@K[cH
 OL,26,J\`J^C@^`CuD@FcHG`JICIJ@KLcHM`JOCIP@KRcH
-OL,26,KS`IUCIV@KXcHY`I[CI\@K^C@^@C_@_@_@_@
+OL,26,KS`JUCIV@KXcHY`J[CI\@K^C@^`C_@_@_@_@
 FL,540,546,560,500,8FF,100
