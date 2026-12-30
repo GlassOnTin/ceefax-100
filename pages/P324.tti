@@ -14,15 +14,15 @@ OL,4,CPREMIER LEAGUE (TOP 10)           1/4
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,7,G 1 Arsenal       17 11  5  1  29 15  38
-OL,8,F 2 Man City      17 10  4  3  34 22  34
-OL,9,G 3 Brighton      17 10  3  4  36 11  33
-OL,10,F 4 Liverpool     17  8  6  3  24 17  30
-OL,11,G 5 Aston Villa   17  7  7  3  31 23  28
-OL,12,F 6 Leeds         17  7  6  4  22 14  27
+OL,8,F 2 Man City      18 10  5  3  34 22  35
+OL,9,G 3 Brighton      18 10  4  4  37 12  34
+OL,10,F 4 Leeds         18  8  6  4  27 14  30
+OL,11,G 5 Liverpool     17  8  6  3  24 17  30
+OL,12,F 6 Aston Villa   17  7  7  3  31 23  28
 OL,13,G 7 Brentford     17  6  8  3  29 17  26
 OL,14,F 8 Chelsea       17  8  2  7  33 30  26
-OL,15,G 9 Hull          17  6  7  4  23 17  25
-OL,16,F10 Newcastle     17  7  4  6  26 23  25
+OL,15,G 9 Newcastle     17  7  4  6  26 23  25
+OL,16,F10 Hull          18  6  7  5  23 22  25
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
@@ -40,10 +40,10 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CPREMIER LEAGUE (11-20)            2/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G11 Spurs         17  6  5  6  18 17  23
+OL,7,G11 Spurs         18  6  6  6  19 18  24
 OL,8,F12 Bournemouth   17  6  5  6  22 23  23
-OL,9,G13 Nottm Forest  17  4  6  7  17 23  18
-OL,10,F14 Everton       17  4  6  7  18 25  18
+OL,9,G13 Everton       18  4  7  7  18 25  19
+OL,10,F14 Nottm Forest  17  4  6  7  17 23  18
 OL,11,G15 Sunderland    17  4  5  8  16 25  17
 OL,12,F16 Coventry      17  5  1 11  18 37  16
 OL,13,G17 Man Utd       17  3  5  9  23 35  14
@@ -67,18 +67,18 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CEFL CHAMPIONSHIP (TOP 12)         3/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G 1 Boro          23 13  6  4  41 25  45
-OL,8,F 2 Wolves        23 12  7  4  40 26  43
-OL,9,G 3 West Brom     23 12  7  4  34 20  43
-OL,10,F 4 Stoke         23 13  3  7  33 27  42
-OL,11,G 5 Birmingham    23 11  6  6  39 26  39
-OL,12,F 6 Swansea       23 10  6  7  37 30  36
-OL,13,G 7 West Ham      23  9  8  6  45 29  35
-OL,14,F 8 Southampton   23 11  6  6  41 29  35
-OL,15,G 9 Sheffield Utd 23  9  8  6  34 26  35
-OL,16,F10 Wrexham       23  9  8  6  28 25  35
-OL,17,G11 Norwich City  23  9  6  8  45 34  33
-OL,18,F12 QPR           23  8  9  6  32 27  33
+OL,7,G 1 Boro          24 14  6  4  44 27  48
+OL,8,F 2 Stoke         24 14  3  7  36 27  45
+OL,9,G 3 Wolves        24 12  8  4  40 26  44
+OL,10,F 4 West Brom     24 12  7  5  34 26  43
+OL,11,G 5 Birmingham    24 11  6  7  42 30  39
+OL,12,F 6 West Ham      24 10  8  6  48 29  38
+OL,13,G 7 Swansea       24 10  7  7  39 32  37
+OL,14,F 8 Norwich City  24 10  6  8  46 34  36
+OL,15,G 9 Sheffield Utd 24  9  9  6  36 28  36
+OL,16,F10 Southampton   24 11  6  7  41 32  35
+OL,17,G11 Wrexham       24  9  8  7  28 26  35
+OL,18,F12 QPR           24  8 10  6  34 29  34
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
@@ -96,18 +96,18 @@ OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
 OL,4,CEFL CHAMPIONSHIP (13-24)          4/4  
 OL,5,F                  P  W  D  L   F  A Pts
 OL,6,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,G13 Bolton        23 10  3 10  36 41  33
-OL,8,F14 Portsmouth    23  8  6  9  27 28  30
-OL,9,G15 Blackburn     23  8  5 10  31 36  29
-OL,10,F16 Cardiff       23  7  7  9  40 42  28
-OL,11,G17 Charlton      23  7  7  9  24 32  28
-OL,12,F18 Millwall      23  7  6 10  31 36  27
-OL,13,G19 Lincoln City  23  5  7 11  22 37  22
-OL,14,F20 Watford       23  5  6 12  26 42  21
-OL,15,G21 Derby         23  4  8 11  21 38  20
-OL,16,F22 Bristol City  23  5  5 13  21 42  20
-OL,17,G23 Burnley       23  2 11 10  31 45  17
-OL,18,F24 Preston       23  3  7 13  23 39  16
+OL,7,G13 Bolton        24 10  3 11  38 44  33
+OL,8,F14 Blackburn     24  9  5 10  32 36  32
+OL,9,G15 Cardiff       24  8  7  9  44 45  31
+OL,10,F16 Millwall      24  8  6 10  35 38  30
+OL,11,G17 Portsmouth    24  8  6 10  29 32  30
+OL,12,F18 Charlton      24  7  7 10  24 33  28
+OL,13,G19 Watford       24  5  7 12  26 42  22
+OL,14,F20 Lincoln City  24  5  7 12  22 38  22
+OL,15,G21 Derby         24  4  9 11  23 40  21
+OL,16,F22 Burnley       24  3 11 10  32 45  20
+OL,17,G23 Bristol City  24  5  5 14  21 45  20
+OL,18,F24 Preston       24  4  7 13  29 39  19
 OL,21,RZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,22,D]CSCORES 316   SATURDAY POOLS 339      
 OL,23,D]GHEADLINES 302   MAIN INDEX 100       
