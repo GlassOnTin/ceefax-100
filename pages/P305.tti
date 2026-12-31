@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30501
-SC,0001
+PN,30500
+SC,0000
 PS,8000
 CT,18,T
 RE,0
@@ -10,55 +10,17 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CTHE 'NEXT VAN DIJK' THRIVING AFTER     
-OL,5,CBARCA AND CHELSEA SETBACKS             
-OL,6,GXavier Mbuyamba is rebuilding his      
-OL,7,Gcareer with LASK after overcoming      
-OL,8,Gadversity at Barcelona and Chelsea.    
-OL,9,                                        
-OL,10,FXavier Mbuyamba gets emotional when he 
-OL,11,Fhears the Champions League anthem.     
-OL,12,                                        
-OL,13,FThe 24-year-old is living the dream he 
-OL,14,Fand his three brothers cherished, but  
-OL,15,Fhis journey to the pinnacle of European
-OL,16,Ffootball has been fraught with         
-OL,17,Fchallenges.                            
-OL,18,                                        
-OL,19,FBut alongside the highs came the       
-OL,20,Fchallenges.                            
-OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
-OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
-OL,24,ANext    BFootball CScores   FMain Index
-FL,306,302,316,100,8FF,100
-PN,30502
-SC,0002
-PS,8000
-CT,18,T
-RE,0
-OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
-OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
-OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
-OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CCONT: THE 'NEXT VAN DIJK' THRIVING     
-OL,5,GIt started with a senior debut at 16   
-OL,6,Gfor his hometown club in the           
-OL,7,GNetherlands before moves to Barcelona  
-OL,8,Gand Chelsea as a teenager.             
-OL,9,                                        
-OL,10,FMbuyamba experienced injuries and      
-OL,11,Frelegation as well as being diagnosed  
-OL,12,Fwith cardiac arrhythmia -              
-OL,13,Firregularities in his heartbeat - that 
-OL,14,Fsidelined him for a couple of months.  
-OL,15,                                        
-OL,16,F"I definitely didn't envision my career
-OL,17,Fthe way it is now," Mbuyamba says.     
-OL,18,                                        
-OL,19,F"Everything can happen and I am still  
-OL,20,Fnot done. I still want to keep going   
-OL,21,Fand reach even higher levels."         
-OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
+OL,4,CARSENAL EXTEND LEAD AT THE TOP AFTER   
+OL,5,CFIGHTING BACK TO BEAT FULHAM           
+OL,6,GArsenal come from behind to beat Fulham
+OL,7,G2-1 at Craven Cottage to move six      
+OL,8,Gpoints clear at the top of the Premier 
+OL,9,GLeague, as Fulham suffer a fourth      
+OL,10,Gsuccessive defeat.                     
+OL,11,                                        
+OL,12,FMATCH REPORT: Premier League - Fulham  
+OL,13,F1-2 Arsenal                            
+OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100

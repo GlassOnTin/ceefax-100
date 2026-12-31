@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 6/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat was Channel 4's own teletext      
-OL,8,Gservice in the 400s called?            
-OL,10,A[RED]    GFasttext                     
-OL,12,B[GREEN]  G4-Tel                        
-OL,14,C[YELLOW] GORACLE                       
-OL,16,F[CYAN]   GCeefax                       
+OL,7,GIn which year did the Channel Tunnel   
+OL,8,Gopen?                                  
+OL,10,A[RED]    G2002                         
+OL,12,B[GREEN]  G1990                         
+OL,14,C[YELLOW] G1994                         
+OL,16,F[CYAN]   G1998                         
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AFasttextB4-Tel    CORACLE   FCeefax    
-FL,584,578,584,584,8FF,100
+OL,24,A2002    B1990     C1994     F1998      
+FL,584,584,578,584,8FF,100

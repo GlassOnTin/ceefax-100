@@ -1,6 +1,6 @@
 {
   "service": "CEEFAX 1",
-  "generated_at": "2026-12-30T21:21:39Z",
+  "generated_at": "2026-12-31T01:48:04Z",
   "page_count": 118,
   "pages": [
     {
@@ -451,7 +451,7 @@
       "page": "303",
       "file": "P303.tti",
       "description": "Football Story 303",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "304",
         "302",
@@ -463,7 +463,7 @@
       "page": "304",
       "file": "P304.tti",
       "description": "Football Story 304",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "305",
         "302",
@@ -475,7 +475,7 @@
       "page": "305",
       "file": "P305.tti",
       "description": "Football Story 305",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "306",
         "302",
@@ -487,7 +487,7 @@
       "page": "306",
       "file": "P306.tti",
       "description": "Football Story 306",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "307",
         "302",
@@ -499,7 +499,7 @@
       "page": "307",
       "file": "P307.tti",
       "description": "Football Story 307",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "308",
         "302",
@@ -511,7 +511,7 @@
       "page": "308",
       "file": "P308.tti",
       "description": "Football Story 308",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "309",
         "302",
@@ -523,7 +523,7 @@
       "page": "309",
       "file": "P309.tti",
       "description": "Football Story 309",
-      "subpages": 2,
+      "subpages": 1,
       "fastext": [
         "310",
         "302",
@@ -535,7 +535,7 @@
       "page": "310",
       "file": "P310.tti",
       "description": "Football Story 310",
-      "subpages": 1,
+      "subpages": 2,
       "fastext": [
         "303",
         "302",
@@ -1029,8 +1029,8 @@
       "description": "Colour Button Quiz question 1 of 12",
       "subpages": 1,
       "fastext": [
-        "573",
         "584",
+        "573",
         "584",
         "584"
       ]
@@ -1042,8 +1042,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "574",
         "584",
+        "574",
         "584"
       ]
     },
@@ -1055,8 +1055,8 @@
       "fastext": [
         "584",
         "584",
-        "575",
-        "584"
+        "584",
+        "575"
       ]
     },
     {
@@ -1065,10 +1065,10 @@
       "description": "Colour Button Quiz question 4 of 12",
       "subpages": 1,
       "fastext": [
+        "576",
         "584",
         "584",
-        "584",
-        "576"
+        "584"
       ]
     },
     {
@@ -1077,8 +1077,8 @@
       "description": "Colour Button Quiz question 5 of 12",
       "subpages": 1,
       "fastext": [
-        "577",
         "584",
+        "577",
         "584",
         "584"
       ]
@@ -1090,8 +1090,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "578",
         "584",
+        "578",
         "584"
       ]
     },
@@ -1103,8 +1103,8 @@
       "fastext": [
         "584",
         "584",
-        "579",
-        "584"
+        "584",
+        "579"
       ]
     },
     {
@@ -1113,10 +1113,10 @@
       "description": "Colour Button Quiz question 8 of 12",
       "subpages": 1,
       "fastext": [
+        "580",
         "584",
         "584",
-        "584",
-        "580"
+        "584"
       ]
     },
     {
@@ -1125,8 +1125,8 @@
       "description": "Colour Button Quiz question 9 of 12",
       "subpages": 1,
       "fastext": [
-        "581",
         "584",
+        "581",
         "584",
         "584"
       ]
@@ -1138,8 +1138,8 @@
       "subpages": 1,
       "fastext": [
         "584",
-        "582",
         "584",
+        "582",
         "584"
       ]
     },
@@ -1151,8 +1151,8 @@
       "fastext": [
         "584",
         "584",
-        "583",
-        "584"
+        "584",
+        "583"
       ]
     },
     {
@@ -1161,10 +1161,10 @@
       "description": "Colour Button Quiz question 12 of 12",
       "subpages": 1,
       "fastext": [
+        "585",
         "584",
         "584",
-        "584",
-        "585"
+        "584"
       ]
     },
     {
