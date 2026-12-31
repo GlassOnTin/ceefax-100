@@ -1,8 +1,8 @@
 DE,Football Story 306
 DS,inserter
 SP,P306.tti
-PN,30600
-SC,0000
+PN,30601
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,15 +10,55 @@ OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CNOTTINGHAM FOREST FIGHT BACK TO SNATCH 
-OL,5,CDRAW AGAINST NEWCASTLE                 
-OL,6,GNottingham Forest come from 2-0 behind 
-OL,7,Gto draw with Newcastle United in a     
-OL,8,Gfour-goal thriller at St James' Park.  
+OL,4,CTRANSFER SAGAS AND WONDER KIDS - YOUNG 
+OL,5,CPLAYERS TO WATCH IN 2027               
+OL,6,GFrom wonder kids to transfer sagas, BBC
+OL,7,GSport takes a look at the young players
+OL,8,Gto keep an eye on in 2027.             
 OL,9,                                        
-OL,10,FMATCH REPORT: Premier League -         
-OL,11,FNewcastle 2-2 Nottingham Forest        
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 307       
+OL,10,FWonderkids, breakthrough talents and   
+OL,11,Feven some messy transfer business -    
+OL,12,F2027 is set to see the next generation 
+OL,13,Fof young talent begin to find their    
+OL,14,Ffeet.                                  
+OL,15,                                        
+OL,16,FAge: 16 Club: Free agent Nationality:  
+OL,17,FEngland Position: Forward              
+OL,18,                                        
+OL,19,FJJ Gabriel's story has been making     
+OL,20,Fheadline news for several months now.  
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 307       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,307,302,316,100,8FF,100
+PN,30602
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P306  CEEFAX 1 306 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: TRANSFER SAGAS AND WONDER KIDS   
+OL,5,GFrom former Manchester United academy  
+OL,6,Gstar JJ Gabriel's expected move to Real
+OL,7,GMadrid to Cavan Sullivan's four-years  
+OL,8,Gin the making move to Manchester City  
+OL,9,Gand some of the game's most exciting   
+OL,10,Gyoung talents are making moves in the  
+OL,11,GPremier League.                        
+OL,12,                                        
+OL,13,FTipped to be the next big thing to come
+OL,14,Fout of Manchester United's academy,    
+OL,15,Fwhich he joined aged 10, the           
+OL,16,F16-year-old played against Atletico    
+OL,17,FMadrid on United's pre-season tour     
+OL,18,                                        
+OL,19,FHe was then expected to become the     
+OL,20,Fclub's youngest debutant in September's
+OL,21,FCarabao Cup tie against Brighton.      
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 307       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,307,302,316,100,8FF,100

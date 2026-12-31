@@ -1,8 +1,8 @@
 DE,Football Story 309
 DS,inserter
 SP,P309.tti
-PN,30900
-SC,0000
+PN,30901
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,18 +10,52 @@ OL,0,  P309  CEEFAX 1 309 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CBROOKS HELPS BOURNEMOUTH BEAT CRYSTAL  
-OL,5,CPALACE TO END WINLESS RUN              
-OL,6,GDavid Brooks scores his first Premier  
-OL,7,GLeague goal in 12 months to help       
-OL,8,GBournemouth beat Crystal Palace 2-0 at 
-OL,9,GSelhurst Park in the Premier League, to
-OL,10,Gend a run of seven games without a win 
-OL,11,Gacross all competitions.               
+OL,4,CWHO HAS MADE TROY'S PREMIER LEAGUE TEAM
+OL,5,COF THE WEEK?                           
+OL,6,GAfter every round of Premier League    
+OL,7,Gmatches this season, Troy Deeney gives 
+OL,8,Gus his team of the week. Do you agree  
+OL,9,Gwith his choices?                      
+OL,10,                                        
+OL,11,FAfter every round of Premier League    
+OL,12,Fmatches this season, BBC football      
+OL,13,Fpundit Troy Deeney will give you his   
+OL,14,Fteam and manager of the week.          
+OL,15,                                        
+OL,16,FHere are this week's choices. Do you   
+OL,17,Fagree? Give us your thoughts using the 
+OL,18,Fcomments form at the bottom of this    
+OL,19,Fpage.                                  
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 310       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,310,302,316,100,8FF,100
+PN,30902
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P309  CEEFAX 1 309 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: WHO HAS MADE TROY'S PREMIER      
+OL,5,GGeronimo Rulli (Manchester City): Gets 
+OL,6,Gin for the fact he replaced Gianluigi  
+OL,7,GDonnarumma and was under pressure, but 
+OL,8,Gcame up with big moments and big saves.
+OL,9,GHe looked really assured with the ball 
+OL,10,Gat his feet and was able to keep       
+OL,11,GEverton out even though they dominated.
 OL,12,                                        
-OL,13,FMATCH REPORT: Premier League - Crystal 
-OL,14,FPalace 0-2 Bournemouth                 
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 310       
+OL,13,FPiero Hincapie (Arsenal): Has he been  
+OL,14,FArsenal's best player this month? Keeps
+OL,15,Fcoming in with really good             
+OL,16,Fperformances. Riccardo Calafiori looked
+OL,17,Flike he had nailed this position, but  
+OL,18,Fnow he doesn't get minutes. Hincapie   
+OL,19,Fwas very good.                         
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 310       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,310,302,316,100,8FF,100
