@@ -7,19 +7,20 @@ PS,8000
 CT,16,T
 RE,0
 OL,0,  P190  CEEFAX 1 190 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   ALMANAC 31 DECEMBER 1/2 
+OL,1,D]CBBC CEEFAX   ALMANAC 01 JANUARY 1/2  
 OL,3,CMON THIS DAY IN HISTORY                
 OL,4,                                        
 OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,CYEAR 1759:                             
-OL,8,GArthur Guinness signed a 9,000-year    
-OL,9,Glease at #45 per annum to the St.      
-OL,10,GJames's Gate Brewery in Dublin to      
-OL,11,Gbegin brewing a stout, Guinness.       
-OL,13,CYEAR 1907:                             
-OL,14,GNew York City held its first annual    
-OL,15,Gball drop event in Times Square as     
-OL,16,Gpart of New Year's Eve celebrations.   
+OL,7,CYEAR 1068:                             
+OL,8,GHaving been pardoned by Eudokia        
+OL,9,GMakrembolitissa, the regent of the     
+OL,10,GByzantine Empire, for attempting to    
+OL,11,Gusurp the throne, Romanos IV Diogenes  
+OL,13,CYEAR 1801:                             
+OL,14,GItalian astronomer Giuseppe Piazzi     
+OL,15,Gdiscovered the dwarf planet Ceres,     
+OL,16,Gnaming it after the Roman goddess of   
+OL,17,Gagriculture and of motherly love.      
 OL,20,FHistorical Chronicle   Subpage 1/2     
 OL,22,D]CHEADLINES 101  SCI-TECH 154  TEST 198
 OL,23,D]GCEEFAX ALMANAC & ARCHIVE CHRONICLE   
@@ -31,20 +32,20 @@ PS,8000
 CT,16,T
 RE,0
 OL,0,  P190  CEEFAX 1 190 Sun 06 DecC16:05/42
-OL,1,D]CBBC CEEFAX   ALMANAC 31 DECEMBER 2/2 
+OL,1,D]CBBC CEEFAX   ALMANAC 01 JANUARY 2/2  
 OL,3,CMON THIS DAY IN HISTORY                
 OL,4,                                        
 OL,5,TZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-OL,7,CYEAR 1965:                             
-OL,8,GCentral African military officers led  
-OL,9,Gby Jean-Bedel Bokassa began a coup     
-OL,10,Gd'etat against the government of       
-OL,11,GPresident David Dacko.                 
-OL,13,CYEAR 2006:                             
-OL,14,GWar in Somalia: Transitional Federal   
-OL,15,GGovernment forces attacked the last    
-OL,16,Gstronghold of the Islamic Courts Union 
-OL,17,Gin the town of Jilib.                  
+OL,7,CYEAR 1928:                             
+OL,8,GJoseph Stalin's personal secretary,    
+OL,9,GBoris Bazhanov, crossed the Iranian    
+OL,10,Gborder and defected from the Soviet    
+OL,11,GUnion.                                 
+OL,13,CYEAR 2019:                             
+OL,14,GThe NASA space probe New Horizons flew 
+OL,15,Gby the trans-Neptunian object          
+OL,16,GArrokoth, making it the farthest       
+OL,17,Gobject visited by a spacecraft.        
 OL,20,FHistorical Chronicle   Subpage 2/2     
 OL,22,D]CHEADLINES 101  SCI-TECH 154  TEST 198
 OL,23,D]GCEEFAX ALMANAC & ARCHIVE CHRONICLE   

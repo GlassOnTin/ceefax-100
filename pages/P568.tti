@@ -9,33 +9,33 @@ RE,0
 OL,0,  P568  CEEFAX 1 568 Sun 06 DecC16:05/42
 OL,1,D]CBBC CEEFAX   CHESS COLUMN 568        
 OL,2,CDAILY PROBLEM: WHITE TO MATE IN TWO    
-OL,3,FWhite: Kd8, Qg4, Rf8, Bd4 (UPPER)      
-OL,4,GBlack: Kh6, Rf6, Pawns d5, e6 (lower)  
-OL,6,F  8 : .  .  .  K  .  R  .  . :         
-OL,7,G  7 : .  .  .  .  .  .  .  . :         
-OL,8,G  6 : .  .  .  .  p  r  .  k :         
-OL,9,G  5 : .  .  .  p  .  .  .  . :         
-OL,10,F  4 : .  .  .  B  .  .  Q  . :         
+OL,3,FWhite: Kd7, Qe8, Rd5, Bg8 (UPPER)      
+OL,4,GBlack: Kh6, Pawns f4, f7 (lower)       
+OL,6,F  8 : .  .  .  .  Q  .  B  . :         
+OL,7,F  7 : .  .  .  K  .  p  .  . :         
+OL,8,G  6 : .  .  .  .  .  .  .  k :         
+OL,9,F  5 : .  .  .  R  .  .  .  . :         
+OL,10,G  4 : .  .  .  .  .  p  .  . :         
 OL,11,G  3 : .  .  .  .  .  .  .  . :         
 OL,12,G  2 : .  .  .  .  .  .  .  . :         
 OL,13,G  1 : .  .  .  .  .  .  .  . :         
 OL,14,C      a  b  c  d  e  f  g  h           
 OL,16,CPress REVEAL for key move & mates:     
-OL,17,BXKEY: 1.Bxf6! (decisive rook capture:  
-OL,18,BX1...Kh7 2.Qg7++; 1...e5/d4 2.Rh8++)   
+OL,17,BXKEY: 1.Qe5! (centralising zugzwang:   
+OL,18,BX1...Kg6/f3 2.Qg5++; 1...f6 2.Qxf6++)  
 OL,20,FFlipbook 561        Art Gallery 560    
 OL,22,D]CQUIZ 540   FLIP 561   GALLERY 560    
 OL,23,D]GCEEFAX CHESS   BRITISH CHESS FED.    
 OL,24,AQuiz 540BJokes 546CArt 560  FEnt 500   
 OL,28,@@@@@@@pTtav~cdaGUD_wLs_w}ww]_}_wM@@
-OL,26,@nD@FCIG@KIcHJ`JLCIM@KOcHP`IRCIS@KUcHV`I
-OL,26,AXCIY@K[cH\`J^C@^@CoD@FcHG`JICIJ@KLcHM`J
-OL,26,BOCIP@KRcHS`JUCIV@KXcHY`J[CI\@K^C@^`CpD@
-OL,26,CFCIG@KIcHJ`JLCIM@KOcHP`JRCIS@JUcHV@JXCI
+OL,26,@nD@FCIG@KIcHJ`JLCIM@KOcHP`JRCIS`IUcHV`J
+OL,26,AXCIY`I[cH\`J^C@^@CoD@FcHG`JICIJ@KLcHM`J
+OL,26,BOCIP`IRcHS`JUCIV@JXcHY`J[CI\@K^C@^@CpD@
+OL,26,CFCIG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`JXCI
 OL,26,DY@K[cH\@J^C@^`CqD@FcHG`JICIJ@KLcHM`JOCI
-OL,26,EP@JRcHS`JUCIV@KXcHY`J[CI\@K^C@^`CrD@FCI
-OL,26,FG@KIcHJ`JLCIM@KOcHP`IRCIS@KUcHV`JXCIY`I
-OL,26,G[cH\`J^C@^@CsD@FcHG`JICIJ@KLcHM`JOCIP@K
+OL,26,EP`IRcHS`JUCIV@KXcHY`J[CI\@K^C@^@CrD@FCI
+OL,26,FG@KIcHJ`JLCIM@KOcHP`JRCIS@KUcHV@JXCIY@K
+OL,26,G[cH\`J^C@^`CsD@FcHG`JICIJ@KLcHM`JOCIP@K
 OL,26,HRcHS`JUCIV@KXcHY`J[CI\@K^C@^`CtD@FCIG@K
 OL,26,IIcHJ`JLCIM@KOcHP`JRCIS@KUcHV`JXCIY@K[cH
 OL,26,J\`J^C@^`CuD@FcHG`JICIJ@KLcHM`JOCIP@KRcH

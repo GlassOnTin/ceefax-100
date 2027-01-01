@@ -11,14 +11,14 @@ OL,1,C]@COLOUR BUTTON QUIZ  QUESTION 12/12
 OL,3,S(=`0n$GTwelve questions. On every    
 OL,4,S`|l~}<|0Gpage press the COLOUR button  
 OL,5,S"/~}/!Gthat matches your answer.     
-OL,7,GWhat colour is an aircraft's flight    
-OL,8,Grecorder?                              
-OL,10,A[RED]    GOrange                       
-OL,12,B[GREEN]  GGrey                         
-OL,14,C[YELLOW] GBlue                         
-OL,16,F[CYAN]   GBlack                        
+OL,7,GWhich Teletext Ltd magazine printed    
+OL,8,Greaders' own letters?                  
+OL,10,A[RED]    GBamboozle!                   
+OL,12,B[GREEN]  GMega-Zine                    
+OL,14,C[YELLOW] GDigitiser                    
+OL,16,F[CYAN]   GPlanet Sound                 
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,AOrange  BGrey     CBlue     FBlack     
-FL,585,584,584,584,8FF,100
+OL,24,ABamboozlBMega-ZineCDigitiserFPlanet    
+FL,584,585,584,584,8FF,100
