@@ -13,12 +13,12 @@ OL,4,S`|l~}<|0Gpage press the COLOUR button
 OL,5,S"/~}/!Gthat matches your answer.     
 OL,7,GWhich sign of the zodiac covers 21     
 OL,8,GMarch to 19 April?                     
-OL,10,A[RED]    GPisces                       
-OL,12,B[GREEN]  GTaurus                       
-OL,14,C[YELLOW] GGemini                       
-OL,16,F[CYAN]   GAries                        
+OL,10,A[RED]    GAries                        
+OL,12,B[GREEN]  GPisces                       
+OL,14,C[YELLOW] GTaurus                       
+OL,16,F[CYAN]   GGemini                       
 OL,19,CA wrong colour sends you back to Q1.   
 OL,22,E]CCHANNEL 4'S DAILY COLOUR QUIZ WAS 152
 OL,23,E]GTRIBUTE INDEX 571   BRAINBOX QUIZ 540
-OL,24,APisces  BTaurus   CGemini   FAries     
-FL,584,584,584,574,8FF,100
+OL,24,AAries   BPisces   CTaurus   FGemini    
+FL,574,584,584,584,8FF,100
