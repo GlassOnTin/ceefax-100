@@ -12,12 +12,12 @@ OL,3,CMSKIFAX & MOUNTAIN CONDITIONS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FRESORT      CM   FRZ  TMP NW WEATHER   
-OL,7,GCHAMONIX     30 1280   2C  3 Rain      
-OL,8,FZERMATT      72 1680  -1C  4 Light snow
-OL,9,GVAL D'ISERE 182 1790  -4C 24 Snow      
-OL,10,FST ANTON     45 1290  -2C  6 Light snow
-OL,11,GCAIRNGORM     5  500  -3C  1 Light driz
-OL,12,FGLENCOE       7  480   0C  4 Cloudy    
+OL,7,GCHAMONIX     36 1210   0C  3 Fair      
+OL,8,FZERMATT      64 1770   1C  3 Sunny spel
+OL,9,GVAL D'ISERE 173 1840  -3C 20 Fair      
+OL,10,FST ANTON     45 1330  -2C  5 Light snow
+OL,11,GCAIRNGORM     5  500  -3C  2 Cloudy    
+OL,12,FGLENCOE       8  480   0C  2 Sunny spel
 OL,14,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,15,CFRZ = Freezing level (metres ASL)      
 OL,16,GNW  = 24h snowfall depth (cm)          
@@ -38,14 +38,14 @@ OL,3,CMHOLIDAY SUN & UK COASTS
 OL,4,                                        
 OL,5,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,6,FRESORT     REGION  NOW MAX UV OUTLOOK  
-OL,7,GTENERIFE   Canary  15C 23C  5 Mainly dr
-OL,8,FLANZAROTE  Canary  17C 21C  5 Mainly dr
-OL,9,GFARO       Algarve 12C 17C  3 Sun spell
-OL,10,FPALMA      Majorca 12C 18C  2 Sun spell
-OL,11,GVALLETTA   Malta   10C 18C  3 Mainly dr
-OL,12,FATHENS     Greece  13C 17C  3 Cloudy   
-OL,13,GTORQUAY    Devon    3C  6C  0 Mainly dr
-OL,14,FB'MOUTH    Dorset   2C  6C  0 Mainly dr
+OL,7,GTENERIFE   Canary  23C 23C  5 Mainly dr
+OL,8,FLANZAROTE  Canary  20C 20C  5 Mainly dr
+OL,9,GFARO       Algarve 17C 18C  3 Cloudy   
+OL,10,FPALMA      Majorca 17C 18C  2 Sun spell
+OL,11,GVALLETTA   Malta   17C 17C  3 Sun spell
+OL,12,FATHENS     Greece  17C 17C  3 Sun spell
+OL,13,GTORQUAY    Devon    6C  7C  0 Lt drizzl
+OL,14,FB'MOUTH    Dorset   6C  6C  0 Cloudy   
 OL,16,VZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 OL,17,CAlpine & Highland Skifax report on 1/2.
 OL,18,GFlight operations & UK gateways on 440.

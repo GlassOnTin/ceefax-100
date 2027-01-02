@@ -1,8 +1,8 @@
 DE,Football Story 305
 DS,inserter
 SP,P305.tti
-PN,30500
-SC,0000
+PN,30501
+SC,0001
 PS,8000
 CT,18,T
 RE,0
@@ -10,16 +10,54 @@ OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
 OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
 OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
 OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
-OL,4,CLEEDS BEAT STRUGGLING EVERTON TO JUMP  
-OL,5,CINTO TOP FOUR                          
-OL,6,GDominic Calvert-Lewin scores against   
-OL,7,Ghis former side as Leeds United cruise 
-OL,8,Gpast struggling Everton to go fourth in
-OL,9,Gthe Premier League and pile more       
-OL,10,Gpressure on David Moyes.               
-OL,11,                                        
-OL,12,FMATCH REPORT: Leeds United 3-1 Everton 
-OL,22,D]CFOOTBALL STORY   NEXT PAGE 306       
+OL,4,CMY FAMILY RECEIVED DEATH THREATS -     
+OL,5,CCALVERT-LEWIN                          
+OL,6,GLeeds United striker Dominic           
+OL,7,GCalvert-Lewin says that his family     
+OL,8,Greceived death threats when he left    
+OL,9,GEverton in 2025.                       
+OL,10,                                        
+OL,11,FCalvert-Lewin has been in brilliant    
+OL,12,Fform this season and scored his 12th   
+OL,13,FPremier League goal of the campaign as 
+OL,14,FLeeds easily beat Everton 3-1.         
+OL,15,                                        
+OL,16,FThe England international scored 71    
+OL,17,Ftimes for Everton before moving to     
+OL,18,FElland Road on a free transfer.        
+OL,19,                                        
+OL,20,FManager Daniel Farke said his striker  
+OL,21,Fshowed a cool head after scoring again.
+OL,22,D]CFOOTBALL (1/2)   NEXT PAGE 306       
+OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
+OL,24,ANext    BFootball CScores   FMain Index
+FL,306,302,316,100,8FF,100
+PN,30502
+SC,0002
+PS,8000
+CT,18,T
+RE,0
+OL,0,  P305  CEEFAX 1 305 Sun 06 DecC16:05/42
+OL,1,Wj#3kj#3kj#3kT]R h<h<|h<|(|$|l4|l4| |   
+OL,2,Wj $kj $kj 'kT]R j7juju  {4k500  
+OL,3,W"###"###"###T///-.-,,-,,/,/,,.,-.,.,.//
+OL,4,CCONT: MY FAMILY RECEIVED DEATH         
+OL,5,GAsked if he enjoyed scoring against his
+OL,6,Gformer club, he told Sky Sports: "I did
+OL,7,Gyeah."                                 
+OL,8,                                        
+OL,9,FThe 29-year-old added: "It was a       
+OL,10,Fdifficult ending to my Everton career, 
+OL,11,FI was there a long time. For me, this  
+OL,12,Fis football. When I left it was        
+OL,13,Fdifficult because my wife put out a    
+OL,14,Fpost on Instagram supporting me and she
+OL,15,Freceived a lot of backlash for that.   
+OL,16,                                        
+OL,17,F"My family received death threats and  
+OL,18,Fthings like that, so for me today it   
+OL,19,Fwas more than football.                
+OL,22,D]CFOOTBALL (2/2)   NEXT PAGE 306       
 OL,23,D]GHEADLINES 302  SCORES 316  TABLES 324
 OL,24,ANext    BFootball CScores   FMain Index
 FL,306,302,316,100,8FF,100
